@@ -30,16 +30,21 @@ h1,h2,h3{line-height:1.25;margin:.2em 0 .5em}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-size:1.05rem;white-space:nowrap}
 .logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--primary),#7c3aed);color:#fff;font-weight:800}
 .nav{display:flex;gap:4px;margin-left:auto}
+#refreshBtn{font-size:20px;line-height:1}
 .nav a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:500}
 .nav a:hover{background:var(--primary-soft);color:var(--text)}
 .nav a.active{background:var(--primary-soft);color:var(--primary)}
-.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--text);width:38px;height:38px;border-radius:10px}
+.icon-btn{flex-shrink:0;border:1px solid var(--line);background:var(--card);color:var(--text);width:38px;height:38px;border-radius:10px}
 .menu-btn{display:none}
 @media (max-width:720px){
   .menu-btn{display:block}
   .nav{display:none;position:absolute;top:58px;left:0;right:0;flex-direction:column;background:var(--card);border-bottom:1px solid var(--line);padding:8px}
   .nav.open{display:flex}
-  .topbar .icon-btn#themeBtn{margin-left:auto}
+  .topbar .icon-btn#refreshBtn{margin-left:auto}
+}
+@media (max-width:400px){
+  .topbar{gap:6px;padding-left:12px;padding-right:12px}
+  .brand{gap:7px;font-size:.92rem}
 }
 body.exam-mode .topbar{display:none}
 

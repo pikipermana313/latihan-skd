@@ -463,6 +463,11 @@
     }
   }
   window.addEventListener('hashchange', function () { route(); if (location.hash !== '#/ujian') window.scrollTo({ top: 0 }); });
+  document.getElementById('refreshBtn').onclick = function () {
+    if (navigator.onLine === false) return toast('Tidak ada internet. Coba lagi saat tersambung.');
+    toast('Memuat versi terbaru…');
+    location.reload();
+  };
   document.getElementById('themeBtn').onclick = function () {
     var d = document.documentElement, dark = d.dataset.theme !== 'dark';
     if (dark) d.dataset.theme = 'dark'; else delete d.dataset.theme;
