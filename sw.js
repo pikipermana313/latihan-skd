@@ -1,7 +1,7 @@
 /* Service worker: situs tetap bisa dibuka tanpa internet.
  * Strategi: ambil dari jaringan dulu (selalu versi terbaru saat online),
  * jika gagal pakai salinan tersimpan. */
-var CACHE = 'latihan-skd-v1';
+var CACHE = 'latihan-skd-v2';
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return fetch('./precache.json').then(function (r) { return r.json(); }).then(function (list) { return c.addAll(list); });

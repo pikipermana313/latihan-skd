@@ -33,7 +33,10 @@ window.SKD = {
       level: 'Sulit', tag: 'Buatan analisis' },
     { id: 'p8', nama: 'Paket 8', judul: 'SKD Sekolah Kedinasan 2026',
       desc: 'Mengikuti KepmenPANRB 406/2026 untuk sekolah kedinasan: TIU memuat analogi kata dan figural ketidaksamaan; konteks taruna, praja, dan kehidupan asrama. Dinilai dengan ambang batas kedinasan.',
-      level: 'Sedang', tag: 'Kedinasan', kedinasan: true, pg: { TWK: 65, TIU: 80, TKP: 156 } }
+      level: 'Sedang', tag: 'Kedinasan', kedinasan: true, pg: { TWK: 65, TIU: 80, TKP: 156 } },
+    { id: 'p9', nama: 'Paket 9', judul: 'Studi Kasus CPNS 674',
+      desc: 'Soal studi kasus baru mengikuti KepmenPANRB 674/2026: TWK dan TKP berbasis situasi kerja, TIU dengan penalaran induktif, analitis, dan figural.',
+      level: 'Sulit', tag: 'Buatan analisis' }
   ],
   soal: {},
   add: function (id, list) { (this.soal[id] = this.soal[id] || []).push.apply(this.soal[id], list); }
