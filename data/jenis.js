@@ -12,7 +12,7 @@
 (function () {
   SKD.jenis = [];
   SKD.jenisBerkas = {};            // id jenis -> true bila ada berkas data/j/<id>.js
-  ['num-campuran', 'num-pangkat', 'num-persen', 'num-statistik', 'num-bilangan'].forEach(function (i) { SKD.jenisBerkas[i] = true; });   // jenis yang sudah punya berkas soal
+  ['num-campuran', 'num-pangkat', 'num-persen', 'num-statistik', 'num-bilangan', 'kuan-nilai', 'kuan-variabel', 'kuan-bangun'].forEach(function (i) { SKD.jenisBerkas[i] = true; });   // jenis yang sudah punya berkas soal
   function J(id, topik, n, ciri, cara, trik, kw, opsi, contoh) {
     SKD.jenis.push({ id: id, topik: topik, n: n, ciri: ciri, cara: cara.split('|'), trik: trik ? trik.split('|') : [], kw: kw || '', d: /d/.test(opsi || ''), lama: /l/.test(opsi || ''), contoh: contoh || '' });
   }
