@@ -1,0 +1,22 @@
+SKD.add('j-der-fibo', [
+{"b": "TIU", "t": "Deret & pola", "q": "3, 3, 9, 15, 33, ....", "o": ["81", "48", "64", "66", "63"], "k": "E", "e": "Setiap suku = suku sebelumnya + 2 × suku dua sebelumnya: 33 + 2 × 15 = 63.", "lv": "sulit"},
+{"b": "TIU", "t": "Deret & pola", "q": "Deret bilangan: 1, 1, 2, 3, 5, ..., dengan setiap suku mulai suku ketiga adalah jumlah dua suku sebelumnya. Suku ke-10 adalah", "o": ["56", "34", "89", "55", "54"], "k": "D", "e": "Teruskan: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55. Suku ke-10 = 55.", "lv": "sulit"},
+{"b": "TIU", "t": "Deret & pola", "q": "1, 3, 3, 9, 27, ....", "o": ["244", "243", "242", "729", "245"], "k": "B", "e": "Setiap suku = hasil kali dua suku sebelumnya: 9 × 27 = 243.", "lv": "setara"},
+{"b": "TIU", "t": "Deret & pola", "q": "2, 4, 8, 14, 22, ....", "o": ["32", "34", "31", "30", "33"], "k": "A", "e": "Setiap suku = 2 × suku sebelumnya − suku dua sebelumnya + 2: 2 × 22 − 14 + 2 = 32.", "lv": "sulit"},
+{"b": "TIU", "t": "Deret & pola", "q": "2, 3, 4, 9, 16, 29, ....", "o": ["54", "49", "55", "45", "58"], "k": "A", "e": "Setiap suku = jumlah tiga suku sebelumnya: 9 + 16 + 29 = 54.", "lv": "sulit"},
+{"b": "TIU", "t": "Deret & pola", "q": "5, 4, 9, 13, 22, ....", "o": ["34", "36", "31", "35", "44"], "k": "D", "e": "13 + 22 = 35.", "lv": "setara"},
+{"b": "TIU", "t": "Deret & pola", "q": "2, 4, 8, 16, 32, ....", "o": ["65", "48", "80", "63", "64"], "k": "E", "e": "Setiap suku = suku sebelumnya + 2 × suku dua sebelumnya: 32 + 2 × 16 = 64.", "lv": "sulit"},
+{"b": "TIU", "t": "Deret & pola", "q": "3, 3, 8, 13, 23, 38, ....", "o": ["53", "64", "63", "61", "65"], "k": "C", "e": "Setiap suku = jumlah dua suku sebelumnya + 2: 38 + 23 + 2 = 63.", "lv": "sulit"},
+{"b": "TIU", "t": "Deret & pola", "q": "Deret bilangan: 2, 5, 7, 12, 19, ..., dengan setiap suku mulai suku ketiga adalah jumlah dua suku sebelumnya. Suku ke-9 adalah", "o": ["130", "132", "131", "81", "212"], "k": "C", "e": "Teruskan: 2, 5, 7, 12, 19, 31, 50, 81, 131. Suku ke-9 = 131.", "lv": "sulit"},
+{"b": "TIU", "t": "Deret & pola", "q": "3, 4, 7, 11, 18, .... Suku ke-7 adalah", "o": ["48", "29", "46", "47", "76"], "k": "D", "e": "Teruskan: 3, 4, 7, 11, 18, 29, 47. Suku ke-7 = 47.", "lv": "setara"},
+{"b": "TIU", "t": "Deret & pola", "q": "1, 5, 11, 27, 65, ....", "o": ["158", "157", "195", "141", "92"], "k": "B", "e": "Setiap suku = 2 × suku sebelumnya + suku dua sebelumnya: 2 × 65 + 27 = 157.", "lv": "sulit"},
+{"b": "TIU", "t": "Deret & pola", "q": "1, 3, 5, 9, 17, 31, ....", "o": ["62", "58", "53", "57", "48"], "k": "D", "e": "Setiap suku = jumlah tiga suku sebelumnya: 9 + 17 + 31 = 57.", "lv": "sulit"},
+{"b": "TIU", "t": "Deret & pola", "q": "2, 1, 2, 2, 4, ....", "o": ["8", "16", "9", "6", "7"], "k": "A", "e": "Setiap suku = hasil kali dua suku sebelumnya: 2 × 4 = 8.", "lv": "setara"},
+{"b": "TIU", "t": "Deret & pola", "q": "5, 6, 11, 17, 28, .... Suku ke-7 adalah", "o": ["72", "45", "73", "118", "74"], "k": "C", "e": "Teruskan: 5, 6, 11, 17, 28, 45, 73. Suku ke-7 = 73.", "lv": "setara"},
+{"b": "TIU", "t": "Deret & pola", "q": "0, 1, 1, 2, ?, 5, 8, 13", "o": ["2", "4", "3", "5", "1"], "k": "C", "e": "Pola Fibonacci: 1 + 2 = 3.", "lv": "setara"},
+{"b": "TIU", "t": "Deret & pola", "q": "3, 8, 11, 19, 30, 49, ....", "o": ["78", "68", "98", "80", "79"], "k": "E", "e": "Setiap suku = jumlah dua suku sebelumnya: 30 + 49 = 79.", "lv": "setara"},
+{"b": "TIU", "t": "Deret & pola", "q": "89, 55, 34, 21, 13, 8, ....", "o": ["5", "16", "9", "7", "6"], "k": "A", "e": "Setiap suku = suku dua sebelumnya dikurangi suku sebelumnya: 13 − 8 = 5.", "lv": "setara"},
+{"b": "TIU", "t": "Deret & pola", "q": "144, 89, 55, 34, 21, 13, ....", "o": ["26", "9", "14", "12", "8"], "k": "E", "e": "Setiap suku = suku dua sebelumnya dikurangi suku sebelumnya: 21 − 13 = 8.", "lv": "setara"},
+{"b": "TIU", "t": "Deret & pola", "q": "1, 1, 2, 3, 5, 8, ?, 21", "o": ["12", "13", "11", "15", "14"], "k": "B", "e": "Pola Fibonacci: 5 + 8 = 13.", "lv": "setara"},
+{"b": "TIU", "t": "Deret & pola", "q": "1, 3, 7, 17, 41, ....", "o": ["100", "99", "89", "123", "58"], "k": "B", "e": "Setiap suku = 2 × suku sebelumnya + suku dua sebelumnya: 2 × 41 + 17 = 99.", "lv": "sulit"}
+]);
