@@ -1,7 +1,7 @@
 /* Service worker: situs tetap bisa dibuka tanpa internet.
  * Strategi: tanya server dulu (selalu versi terbaru saat online),
  * jika gagal pakai salinan tersimpan. */
-var CACHE = 'latihan-skd-v7';
+var CACHE = 'latihan-skd-v8';
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return fetch('./precache.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (list) {
