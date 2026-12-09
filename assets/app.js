@@ -217,36 +217,6 @@
     $app.querySelectorAll('[data-lat]').forEach(function (b) { b.onclick = function () { var p = paketById(b.dataset.lat); startSession({ mode: 'latihan', title: p.nama + ' · ' + p.judul, pid: p.id, refs: refsOf(p.id) }); }; });
   }
 
-  function pageHome() {
-    setNav('home');
-    var to = history.filter(function (r) { return r.full && r.mode === 'simulasi'; }), n = to.length;
-    function rata(k) { return n ? Math.round(to.reduce(function (m, r) { return m + r.sc[k]; }, 0) / n) : null; }
-    var best = to.reduce(function (m, r) { return Math.max(m, r.sc.total); }, 0), nLulus = to.filter(function (r) { return r.lulus; }).length;
-    var dijawab = {};
-    history.forEach(function (r) { r.refs.forEach(function (ref, i) { if (r.ans[i] != null && ref.indexOf('lat-') !== 0) dijawab[ref] = 1; }); });
-    function stat(v, label) { return '<div class="card stat"><b>' + v + '</b><span>' + label + '</span></div>'; }
-    var perSec = SEC.map(function (bg) {
-      var v = rata(bg), max = { TWK: 150, TIU: 175, TKP: 225 }[bg];
-      return '<div class="card"><span class="badge ' + bg + '">' + bg + '</span><h3 style="margin:8px 0">' + (v == null ? '–' : v) + ' <span class="muted small">rata-rata / ' + max + '</span></h3>' +
-        '<div class="bar"><span style="width:' + ((v || 0) / max * 100) + '%;background:var(--' + bg.toLowerCase() + ')"></span><i class="pg" style="left:' + (PG[bg] / max * 100) + '%"></i></div>' +
-        '<div class="small muted" style="margin-top:6px">Ambang batas ' + PG[bg] + (v == null ? '' : v >= PG[bg] ? ' · <b style="color:var(--ok)">memenuhi</b>' : ' · <b style="color:var(--bad)">kurang ' + (PG[bg] - v) + '</b>') + '</div></div>';
-    }).join('');
-    var resume = active ? '<div class="card resume"><div style="flex:1"><b>Sesi belum selesai:</b> ' + h(active.title) + '<div class="muted small">' + Object.keys(active.ans).length + '/' + active.refs.length + ' dijawab' + (active.deadline ? ' · sisa waktu ' + fmtTime(active.deadline - Date.now()) : '') + '</div></div><a class="btn primary" href="#/ujian">Lanjutkan</a><button class="btn ghost" id="dropActive">Buang</button></div>' : '';
-    var recent = history.slice(0, 3).map(histRow).join('');
-    function menu(no, href, judul, isi, tombol) { return '<a class="card menu-card" href="' + href + '"><span class="menu-no">' + no + '</span><h3>' + judul + '</h3><p class="muted small">' + isi + '</p><b class="small">' + tombol + ' →</b></a>'; }
-    $app.innerHTML = '<h1>Latihan SKD CPNS</h1>' + resume +
-      '<div class="section-title"><h2>1. Status belajar</h2><a href="#/analisis">Analisis & riwayat lengkap →</a></div>' +
-      '<div class="grid g4">' + stat(n, 'try out selesai') + stat(n ? rata('total') : '–', 'rata-rata nilai (maks 550)') + stat(n ? best : '–', 'nilai terbaik') + stat(n ? nLulus + '/' + n : '–', 'lulus ambang batas') + '</div>' +
-      '<div class="grid g3" style="margin-top:16px">' + perSec + '</div>' +
-      '<p class="muted small">Soal pernah dijawab: <b>' + Object.keys(dijawab).length + '</b> dari ' + allRefs().length + ' · sesi tersimpan: <b>' + history.length + '</b>. Nilai di atas hanya dihitung dari Simulasi CAT lengkap.</p>' +
-      (recent ? '<div class="card" style="padding:6px 12px;overflow:auto"><table class="tbl">' + histHead() + recent + '</table></div>' : '') +
-      '<div class="section-title"><h2>Menu belajar</h2></div><div class="grid g3">' +
-      menu(2, '#/materi', 'Pembahasan Jenis Soal', 'Penjelasan, trik cepat, dan latihan tiap jenis soal TWK, TIU, dan TKP.', 'Pelajari & latihan') +
-      menu(3, '#/paket', 'Kerjakan Try Out', availablePaket().length + ' paket soal lengkap (110 soal, 100 menit) dan simulasi acak.', 'Pilih paket') +
-      menu(4, '#/panduan', 'Panduan SKD CPNS', 'Aturan, ambang batas, strategi, dan cara memakai situs.', 'Baca panduan') +
-      '</div>' + footer();
-    var d = document.getElementById('dropActive'); if (d) d.onclick = function () { confirmBox('Buang sesi?', 'Jawaban pada sesi ini akan hilang.', 'Buang', function () { active = null; save('skd-active', null); route(); }, true); };
-  }
   function histHead() { return '<tr><th>Tanggal</th><th>Sesi</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th></th></tr>'; }
   function histRow(r) {
     var pg = pgOf(r.pid);
@@ -265,35 +235,6 @@
       [['TWK', 30], ['TIU', 35], ['TKP', 45]].forEach(function (x) { refs = refs.concat(shuffle(all.filter(function (r) { return Q(r).b === x[0]; })).slice(0, x[1])); });
       startSession({ mode: 'simulasi', title: 'Simulasi Acak Campuran', refs: refs });
     };
-  }
-
-  function pageTopik(pre) {
-    setNav('materi');
-    var st = pageTopik.st = pageTopik.st || { b: 'TIU', t: {}, n: 10 };
-    if (pre) { st.b = pre.b; st.t = {}; st.t[pre.t] = 1; }
-    var subs = subtopics(st.b);
-    var wrongRefs = wrongPool();
-    $app.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/materi">← Pembahasan Jenis Soal</a></div><h1>Latihan per Topik</h1><p class="muted">Pilih bagian dan subtopik yang ingin diasah. Soal diambil acak dari semua paket, dan pembahasan langsung muncul setiap kali kamu menjawab.</p>' +
-      '<div class="card"><label class="field">Bagian</label><div class="chips" style="margin:8px 0 18px">' + SEC.map(function (b) { return '<button class="chip ' + (st.b === b ? 'on' : '') + '" data-b="' + b + '">' + b + ' — ' + SEC_NAME[b] + '</button>'; }).join('') + '</div>' +
-      '<label class="field">Subtopik <span class="muted small" style="font-weight:400">(kosongkan = semua)</span></label><div class="chips" style="margin:8px 0 18px">' + subs.map(function (s) { return '<button class="chip ' + (st.t[s.t] ? 'on' : '') + '" data-t="' + h(s.t) + '">' + h(s.t) + ' <span class="muted">(' + s.n + ')</span></button>'; }).join('') + '</div>' +
-      '<label class="field" style="max-width:220px">Jumlah soal<select id="nSel">' + [5, 10, 15, 20, 30].map(function (n) { return '<option ' + (st.n === n ? 'selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
-      '<div class="btn-row" style="margin-top:18px"><button class="btn primary" id="goT">Mulai latihan</button></div></div>' +
-      '<div class="card" style="margin-top:16px"><h3>Ulangi soal yang pernah salah</h3><p class="muted">' + (wrongRefs.length ? 'Ada <b>' + wrongRefs.length + '</b> soal yang pernah kamu jawab salah (TKP: poin di bawah 4). Kerjakan lagi sampai benar.' : 'Belum ada. Soal yang kamu jawab salah akan terkumpul di sini.') + '</p><button class="btn" id="goW"' + (wrongRefs.length ? '' : ' disabled') + '>Latih soal salah</button></div>' + footer();
-    $app.querySelectorAll('[data-b]').forEach(function (b) { b.onclick = function () { st.b = b.dataset.b; st.t = {}; pageTopik(); }; });
-    $app.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { if (st.t[b.dataset.t]) delete st.t[b.dataset.t]; else st.t[b.dataset.t] = 1; b.classList.toggle('on'); }; });
-    document.getElementById('nSel').onchange = function () { st.n = +this.value; };
-    document.getElementById('goT').onclick = function () {
-      var keys = Object.keys(st.t);
-      var pool = allRefs().filter(function (r) { var q = Q(r); return q.b === st.b && (!keys.length || st.t[q.t]); });
-      var refs = shuffle(pool).slice(0, st.n);
-      startSession({ mode: 'latihan', title: 'Latihan ' + st.b + (keys.length ? ' · ' + keys.join(', ') : ''), refs: refs });
-    };
-    document.getElementById('goW').onclick = function () { startSession({ mode: 'latihan', title: 'Ulangi Soal Salah', refs: shuffle(wrongRefs).slice(0, 30) }); };
-  }
-  function wrongPool() {
-    var last = {};
-    history.slice().reverse().forEach(function (r) { r.refs.forEach(function (ref, i) { var q = Q(ref), a = r.ans[i]; if (!q || a == null) return; last[ref] = q.b === 'TKP' ? pointsFor(q, a) >= 4 : a === q.k; }); });
-    return Object.keys(last).filter(function (k) { return !last[k] && k.indexOf('lat-') !== 0; });
   }
 
   function findRec(id) { return history.filter(function (r) { return r.id === id; })[0]; }
@@ -323,7 +264,7 @@
     var ag = document.getElementById('again'); if (ag) ag.onclick = function () { var p = paketById(r.pid); startSession({ mode: r.mode, title: p.nama + ' · ' + p.judul, pid: p.id, refs: refsOf(p.id) }); };
   }
   function bindLatihTopik() {
-    $app.querySelectorAll('[data-lt]').forEach(function (b) { b.onclick = function () { var x = b.dataset.lt.split('|'); location.hash = '#/topik'; setTimeout(function () { pageTopik({ b: x[0], t: x[1] }); }, 0); }; });
+    $app.querySelectorAll('[data-lt]').forEach(function (b) { b.onclick = function () { var x = b.dataset.lt.split('|'); location.hash = '#/latihan/' + (SKD.topikOfT(x[0], x[1]) || ''); }; });
   }
 
   function pageBahas(id) {
@@ -382,52 +323,6 @@
     document.getElementById('clearH').onclick = function () { confirmBox('Hapus semua riwayat?', 'Seluruh skor dan data analisis di browser ini akan dihapus permanen.', 'Hapus', function () { history = []; save('skd-history', history); route(); }, true); };
   }
 
-  /* ---------- Halaman Pembahasan ---------- */
-  var bahan = { b: 'TWK', kisi: false };
-  function latRefs(id) { return (SKD.soal['lat-' + id] || []).map(function (_, i) { return 'lat-' + id + ':' + i; }); }
-  function kisiBadge(m) { return m.kisi ? '<span class="badge ok">Kisi-kisi Kepmen 674</span>' : '<span class="badge warn">Di luar kisi-kisi</span>'; }
-  function soalBahas(ref, no) {
-    var q = Q(ref);
-    var opts = q.o.map(function (o, i) {
-      var key = q.b === 'TKP' ? q.p[i] === 5 : L[i] === q.k;
-      return '<div class="opt' + (key ? ' key' : '') + '"><span class="L">' + L[i] + '</span><span class="opt-body">' + (q.fig ? Figural.opt(q.fig, i) : o) + '</span>' + (q.b === 'TKP' ? '<span class="pts">' + q.p[i] + ' poin</span>' : '') + '</div>';
-    }).join('');
-    var kunci = q.b === 'TKP' ? L[q.p.indexOf(5)] : q.k;
-    return '<div class="card review-item bahan-soal"><div class="qnum">Latihan ' + no + '</div>' +
-      '<div class="qtext">' + q.q + (q.fig ? Figural.stem(q.fig) : '') + '</div><div class="opts">' + opts + '</div>' +
-      '<button class="btn sm" data-jawab aria-expanded="false" style="margin-top:12px">Lihat jawaban & pembahasan</button>' +
-      '<div class="explain jawab"><div class="verdict">' + (q.b === 'TKP' ? 'Jawaban terbaik (5 poin): ' : 'Jawaban: ') + kunci + '</div><div class="body">' + q.e + '</div></div></div>';
-  }
-  function daftar(judul, arr) { return arr && arr.length ? '<h3>' + judul + '</h3><ul>' + arr.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : ''; }
-  function pageMateri(id) {
-    setNav('materi');
-    var m = SKD.materi.filter(function (x) { return x.id === id; })[0];
-    if (!m) {
-      var cards = SKD.materi.filter(function (x) { return x.b === bahan.b && (!bahan.kisi || x.kisi); }).map(function (x) {
-        return '<a class="card kat" href="#/materi/' + x.id + '"><div>' + kisiBadge(x) + '</div><h3>' + h(x.n) + '</h3><p class="muted small">' + x.apa + '</p><b class="small">Materi + ' + latRefs(x.id).length + ' soal latihan →</b></a>';
-      }).join('');
-      $app.innerHTML = '<h1>Pembahasan Jenis Soal</h1><p class="muted">Penjelasan, cara mengerjakan, trik cepat, dan soal latihan khusus (berbeda dari soal try out) untuk tiap jenis soal. Label menunjukkan mana yang masuk kisi-kisi KepmenPANRB 674/2026.</p>' +
-        '<div class="card resume" style="margin-bottom:16px"><div style="flex:1"><b>Latihan</b><div class="muted small">Buka satu jenis soal untuk latihan khusus, atau campur beberapa topik dan ulangi soal yang pernah salah.</div></div><a class="btn primary" href="#/topik">Latihan campuran & soal salah</a></div>' +
-        '<div class="filters">' + SEC.map(function (b) { return '<button class="chip ' + (bahan.b === b ? 'on' : '') + '" data-sec="' + b + '">' + b + ' — ' + SEC_NAME[b] + '</button>'; }).join('') +
-        '<label class="chip"><input type="checkbox" id="onlyKisi"' + (bahan.kisi ? ' checked' : '') + '> Hanya yang masuk kisi-kisi</label></div>' +
-        '<div class="grid g3">' + cards + '</div>' + footer();
-      $app.querySelectorAll('[data-sec]').forEach(function (b) { b.onclick = function () { bahan.b = b.dataset.sec; pageMateri(); }; });
-      document.getElementById('onlyKisi').onchange = function () { bahan.kisi = this.checked; pageMateri(); };
-      return;
-    }
-    bahan.b = m.b;
-    var refs = latRefs(m.id);
-    $app.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/materi">← Semua kategori</a></div>' +
-      '<div class="card prose"><div><span class="badge ' + m.b + '">' + m.b + '</span> ' + kisiBadge(m) + '</div><h1>' + h(m.n) + '</h1><p>' + m.apa + '</p>' +
-      daftar('Cara mengerjakan', m.cara) + daftar('Trik cepat', m.trik) + daftar('Jebakan yang sering muncul', m.jebakan) +
-      (m.b === 'TKP' || m.b === 'TWK' ? '<p class="small muted">Trik di atas adalah pola untuk menimbang opsi, bukan kunci resmi BKN.</p>' : '') +
-      '<button class="btn primary" id="latKat">Kerjakan ' + refs.length + ' soal ini sebagai sesi latihan</button></div>' +
-      '<div class="section-title"><h2>Soal latihan (' + refs.length + ')</h2></div>' +
-      refs.map(function (r, i) { return soalBahas(r, i + 1); }).join('') + footer();
-    $app.querySelectorAll('[data-jawab]').forEach(function (b) { b.onclick = function () { var open = b.parentNode.classList.toggle('show'); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Sembunyikan jawaban' : 'Lihat jawaban & pembahasan'; }; });
-    document.getElementById('latKat').onclick = function () { startSession({ mode: 'latihan', title: 'Latihan · ' + m.n, refs: refs }); };
-  }
-
   function pagePanduan() {
     setNav('panduan');
     $app.innerHTML = '<div class="prose"><h1>Panduan SKD CPNS</h1>' +
@@ -447,32 +342,37 @@
   }
 
   /* ---------- Router ---------- */
+  var P = {};   // halaman tambahan dari berkas lain: P.home, P.materi, P.latihan
   function route() {
     var hs = location.hash || '#/', parts = hs.slice(2).split('/');
     clearInterval(timerId); document.body.classList.remove('exam-mode'); closeModal();
+    if (P.leave) { P.leave(); }
     switch (parts[0]) {
       case 'ujian': return renderExam();
       case 'paket': return pagePaket();
-      case 'topik': return pageTopik();
+      case 'topik': location.replace('#/latihan'); return;
       case 'analisis': return pageAnalisis();
       case 'panduan': return pagePanduan();
-      case 'materi': return pageMateri(parts[1]);
+      case 'materi': return P.materi(parts[1], parts[2]);
+      case 'latihan': return P.latihan(parts[1], parts[2]);
       case 'hasil': return pageHasil(parts[1]);
       case 'bahas': return pageBahas(parts[1]);
-      default: window.scrollTo({ top: 0 }); return pageHome();
+      default: window.scrollTo({ top: 0 }); return P.home();
     }
   }
-  window.addEventListener('hashchange', function () { route(); if (location.hash !== '#/ujian') window.scrollTo({ top: 0 }); });
-  document.getElementById('refreshBtn').onclick = function () {
-    if (navigator.onLine === false) return toast('Tidak ada internet. Coba lagi saat tersambung.');
-    toast('Memuat versi terbaru…');
-    location.reload();
-  };
+  window.addEventListener('hashchange', function () { route(); var hh = location.hash; if (hh !== '#/ujian' && hh.indexOf('#/latihan/') !== 0) window.scrollTo({ top: 0 }); });
   document.getElementById('themeBtn').onclick = function () {
     var d = document.documentElement, dark = d.dataset.theme !== 'dark';
     if (dark) d.dataset.theme = 'dark'; else delete d.dataset.theme;
     try { localStorage.setItem('skd-theme', dark ? 'dark' : 'light'); } catch (e) {}
   };
-  document.getElementById('menuBtn').onclick = function () { document.getElementById('nav').classList.toggle('open'); };
-  route();
+
+  /* ---------- Dipakai berkas lain (beranda.js, latihan.js) ---------- */
+  window.SKDApp = {
+    P: P, route: route, h: h, toast: toast, load: load, save: save, shuffle: shuffle, ring: ring, footer: footer, setNav: setNav,
+    modal: modal, closeModal: closeModal, confirmBox: confirmBox, fmtTime: fmtTime, fmtDate: fmtDate, histHead: histHead, histRow: histRow,
+    SEC: SEC, SEC_NAME: SEC_NAME, PG: PG, L: L, Q: Q, pointsFor: pointsFor, isRight: isRight, availablePaket: availablePaket, allRefs: allRefs,
+    root: function () { return $app; }, history: function () { return history; }, active: function () { return active; }, dropActive: function () { active = null; save('skd-active', null); }
+  };
+  document.addEventListener('DOMContentLoaded', route);
 })();

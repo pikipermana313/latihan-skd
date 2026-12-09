@@ -1,0 +1,56 @@
+/* Kolam soal per JENIS.
+ * Soal lama (paket 1–9 dan soal latihan) dipetakan ke jenis lewat topik dan kata kunci (data/jenis.js).
+ * Soal baru per jenis (Tahap B) dimuat dari data/j/<id>.js dan masuk lewat SKD.soal['j-<id>'].
+ */
+(function () {
+  var TWK_T = { 'Nasionalisme': 'nasionalisme', 'Integritas': 'integritas', 'Bela Negara': 'bela-negara', 'Pilar Negara': 'konsensus', 'Bahasa Indonesia': 'bahasa' };
+  var TKP_T = { 'Pelayanan publik': 'pelayanan', 'Jejaring kerja': 'jejaring', 'Sosial budaya': 'sosbud', 'Teknologi informasi': 'tik', 'Profesionalisme': 'profesionalisme', 'Anti-radikalisme': 'antiradikal' };
+  var TIU_T = { 'Silogisme': 'silogisme', 'Penalaran induktif': 'induktif', 'Penalaran analitis': 'analitis', 'Soal cerita': 'cerita', 'Analogi': 'analogi-kata', 'Penalaran verbal': 'verbal', 'Kecukupan data': 'kecukupan' };
+  var KAJI_E = { 'deret': 1, 'deret-huruf': 1, 'fig-serial': 1, 'fig-analogi': 1, 'fig-matriks': 1, 'berhitung': 1, 'perbandingan': 1 };
+
+  function topikOf(q, setId) {
+    if (setId.indexOf('lat-') === 0) return setId.slice(4);
+    if (setId.indexOf('j-') === 0) return null;
+    if (q.b === 'TWK') return TWK_T[q.t] || null;
+    if (q.b === 'TKP') return TKP_T[q.t] || null;
+    if (TIU_T[q.t]) return TIU_T[q.t];
+    var raw = String(q.q || '');
+    if (q.fig) return q.fig.grid ? 'fig-matriks' : (q.fig.ana || q.fig.odd) ? 'fig-analogi' : 'fig-serial';
+    if (q.t === 'Deret & pola') return /^\s*[A-Z](\s*,\s*[A-Z]){2,}/.test(raw) || /deret huruf/i.test(raw) ? 'deret-huruf' : 'deret';
+    if (q.t === 'Numerik') return /hubungan.*(benar|p dan q)|\bp\s*=|\bq\s*=/i.test(raw) ? 'perbandingan' : 'berhitung';
+    if (q.t === 'Figural') return 'fig-serial';
+    return null;
+  }
+  var cacheRe = {};
+  function re(src) { return cacheRe[src] || (cacheRe[src] = new RegExp(src, 'i')); }
+
+  function jenisOf(q, topik) {
+    var list = SKD.jenis.filter(function (j) { return j.topik === topik; });
+    if (!list.length) return null;
+    if (q.fig && q.fig.odd) { var o = list.filter(function (j) { return j.id === 'fa-beda'; })[0]; if (o) return o; }
+    var text = String(q.q || '') + (KAJI_E[topik] ? ' ' + String(q.e || '') : '');
+    text = text.toLowerCase();
+    for (var i = 0; i < list.length; i++) if (list[i].kw && re(list[i].kw).test(text)) return list[i];
+    return list.filter(function (j) { return j.d; })[0] || list[0];
+  }
+
+  function build() {
+    var pool = {};
+    SKD.jenis.forEach(function (j) { pool[j.id] = []; });
+    var packLv = {};
+    SKD.paket.forEach(function (p) { packLv[p.id] = p.level === 'Sulit' ? 'sulit' : 'setara'; });
+    Object.keys(SKD.soal).forEach(function (sid) {
+      var isJ = sid.indexOf('j-') === 0;
+      (SKD.soal[sid] || []).forEach(function (q, i) {
+        var j;
+        if (isJ) j = SKD.jenis.filter(function (x) { return x.id === sid.slice(2); })[0];
+        else j = jenisOf(q, topikOf(q, sid));
+        if (!j) return;
+        pool[j.id].push({ ref: sid + ':' + i, lv: isJ ? (q.lv || 'setara') : (sid.indexOf('lat-') === 0 ? 'setara' : (packLv[sid] || 'setara')) });
+      });
+    });
+    return pool;
+  }
+  SKD.buildPool = build;
+  SKD.topikOfT = function (b, t) { return TWK_T[t] || TKP_T[t] || TIU_T[t] || ({ 'Deret & pola': 'deret', 'Numerik': 'berhitung', 'Figural': 'fig-serial' })[t] || ''; };
+})();

@@ -20,17 +20,23 @@
   <a href="#/" class="brand"><span class="logo">S</span><span>Latihan <b>SKD</b> CPNS</span></a>
   <nav class="nav" id="nav">
     <a href="#/" data-nav="home">Beranda</a>
-    <a href="#/materi" data-nav="materi">Pembahasan</a>
+    <a href="#/materi" data-nav="materi">Jenis Soal</a>
+    <a href="#/latihan" data-nav="latihan">Latihan</a>
     <a href="#/paket" data-nav="paket">Try Out</a>
     <a href="#/panduan" data-nav="panduan">Panduan</a>
   </nav>
-  <button class="icon-btn" id="refreshBtn" title="Perbarui ke versi terbaru" aria-label="Perbarui ke versi terbaru">↻</button>
   <button class="icon-btn" id="themeBtn" title="Ganti tema" aria-label="Ganti tema">◐</button>
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
 </header>
 <main id="app" class="app"></main>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-box" id="modalBox"></div></div>
 <div id="toast" class="toast"></div>
+<nav class="tabbar" id="tabbar" aria-label="Menu utama">
+  <a href="#/" data-nav="home"><i>🏠</i><span>Beranda</span></a>
+  <a href="#/materi" data-nav="materi"><i>📚</i><span>Jenis</span></a>
+  <a href="#/latihan" data-nav="latihan"><i>✏️</i><span>Latihan</span></a>
+  <a href="#/paket" data-nav="paket"><i>🎯</i><span>Try Out</span></a>
+  <a href="#/panduan" data-nav="panduan"><i>🧭</i><span>Panduan</span></a>
+</nav>
 
 <!-- Data soal -->
 <script src="data/paket.js"></script>
@@ -63,9 +69,13 @@
 <script src="data/p9-tkp.js"></script>
 <script src="data/materi.js"></script>
 <script src="data/latihan.js"></script>
+<script src="data/jenis.js"></script>
 <!-- Aplikasi -->
 <script src="assets/figural.js"></script>
+<script src="assets/pool.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/latihan.js"></script>
+<script src="assets/beranda.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 </body>
 </html>
