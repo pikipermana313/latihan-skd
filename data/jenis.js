@@ -12,7 +12,7 @@
 (function () {
   SKD.jenis = [];
   SKD.jenisBerkas = {};            // id jenis -> true bila ada berkas data/j/<id>.js
-  ['num-campuran', 'num-pangkat', 'num-persen', 'num-statistik', 'num-bilangan', 'kuan-nilai', 'kuan-variabel', 'kuan-bangun', 'der-suken', 'der-lompat', 'der-tabel', 'der-vert', 'der-fibo', 'der-kali', 'der-aritm', 'cer-jadwal', 'cer-jarak', 'cer-umur', 'cer-campuran', 'cer-himpunan', 'cer-kerja', 'cer-untung'].forEach(function (i) { SKD.jenisBerkas[i] = true; });   // jenis yang sudah punya berkas soal
+  ['num-campuran', 'num-pangkat', 'num-persen', 'num-statistik', 'num-bilangan', 'kuan-nilai', 'kuan-variabel', 'kuan-bangun', 'der-suken', 'der-lompat', 'der-tabel', 'der-vert', 'der-fibo', 'der-kali', 'der-aritm', 'cer-jadwal', 'cer-jarak', 'cer-umur', 'cer-campuran', 'cer-himpunan', 'cer-kerja', 'cer-untung', 'sil-kuantor', 'sil-kondisi', 'sil-atau', 'ana-urut', 'ana-kelompok', 'ana-cocok', 'ana-peringkat', 'ind-generalisasi', 'ind-sebab', 'ind-prediksi'].forEach(function (i) { SKD.jenisBerkas[i] = true; });   // jenis yang sudah punya berkas soal
   function J(id, topik, n, ciri, cara, trik, kw, opsi, contoh) {
     SKD.jenis.push({ id: id, topik: topik, n: n, ciri: ciri, cara: cara.split('|'), trik: trik ? trik.split('|') : [], kw: kw || '', d: /d/.test(opsi || ''), lama: /l/.test(opsi || ''), contoh: contoh || '' });
   }
