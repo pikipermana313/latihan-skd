@@ -18,8 +18,8 @@
   function dayKey(off) { var d = new Date(); d.setDate(d.getDate() - off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function streak() { var s = 0, o = meta.days[dayKey(0)] ? 0 : 1; while (meta.days[dayKey(o + s)] && s < 400) s++; return s; }
   function skorOf(q, a) { return q.b === 'TKP' ? A.pointsFor(q, a) / 5 : (a === q.k ? 1 : 0); }
-  function record(ref, c) {
-    store[ref] = [c, Date.now()]; A.save('skd-lat', store);
+  function record(ref, c, ms) {
+    store[ref] = [c, Date.now(), ms || 0]; A.save('skd-lat', store);
     var d = dayKey(0); meta.days[d] = (meta.days[d] || 0) + 1;
     var ks = Object.keys(meta.days).sort(); while (ks.length > 120) delete meta.days[ks.shift()];
     A.save('skd-lat-meta', meta);
@@ -138,6 +138,30 @@
     window.scrollTo({ top: 0 });
   }
 
+  /* ---------- Stopwatch (naik, tidak memaksa selesai) ---------- */
+  var tmr = null;
+  function fmtMs(ms) { var t = Math.floor(ms / 1000), m = Math.floor(t / 60), s = t % 60; return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); }
+  function nowMs() { return S && S.run ? S.cum + (Date.now() - S.run) : (S ? S.cum : 0); }   // waktu soal berjalan
+  function setSum(i) { var a = Math.floor(i / 5) * 5, t = 0; for (var k = a; k < Math.min(a + 5, S.refs.length); k++) t += S.t[k] || 0; return t; }
+  function stopTimer() { clearInterval(tmr); tmr = null; if (S && S.run) { S.cum += Date.now() - S.run; S.run = null; } }
+  function startTimer() {
+    clearInterval(tmr); if (!S) return;
+    if (S.ans[S.i] == null && !document.hidden) S.run = S.run || Date.now();
+    tmr = setInterval(tickT, 500); tickT();
+  }
+  function tickT() {
+    if (!S) { clearInterval(tmr); return; }
+    var a = document.getElementById('tSoal'), b = document.getElementById('tSet');
+    var cur = S.ans[S.i] == null ? nowMs() : S.t[S.i];
+    if (a) a.textContent = fmtMs(cur);
+    if (b) b.textContent = fmtMs(setSum(S.i) + (S.ans[S.i] == null ? cur : 0));
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!S || !/^#\/latihan\/.+\/main$/.test(location.hash)) return;
+    if (document.hidden) { if (S.run) { S.cum += Date.now() - S.run; S.run = null; } }
+    else if (S.ans[S.i] == null && !S.run) S.run = Date.now();
+  });
+
   /* ---------- Sesi ---------- */
   function pick(refs, mode, n) {
     var sh = A.shuffle(refs);
@@ -151,7 +175,7 @@
   function mulai(id, refsOverride, judul, back) {
     var j = JBY[id], refs = refsOverride || pick(jenisRefs(id, cfg.lv), cfg.mode, cfg.n);
     if (!refs.length) { A.toast('Tidak ada soal untuk pilihan ini.'); return; }
-    S = { id: id, refs: refs, i: 0, ans: {}, benar: 0, skor: 0, runut: 0, terbaik: 0, judul: judul || (j && j.n) || 'Latihan', back: back || (j ? '#/latihan/' + j.topik : '#/latihan'), sel: null };
+    S = { t: [], cum: 0, run: null, id: id, refs: refs, i: 0, ans: {}, benar: 0, skor: 0, runut: 0, terbaik: 0, judul: judul || (j && j.n) || 'Latihan', back: back || (j ? '#/latihan/' + j.topik : '#/latihan'), sel: null };
     if (location.hash === '#/latihan/' + id + '/main') renderSoal(); else location.hash = '#/latihan/' + id + '/main';
   }
   function pageSesi(id) {
@@ -183,6 +207,7 @@
     }
     $a.innerHTML = '<div class="lat-wrap"><div class="lat-top"><button class="btn sm" id="exitL">✕ Keluar</button><div class="lat-title">' + h(S.judul) + '</div><span class="lat-count">' + (S.i + 1) + '/' + n + '</span></div>' +
       '<div class="bar thick lat-bar"><span style="width:' + (S.i / n * 100) + '%"></span></div>' +
+      '<div class="lat-timer"><span>⏱ Soal ini <b id="tSoal">00:00</b></span><span>· Set ' + (Math.floor(S.i / 5) + 1) + ' (soal ' + (Math.floor(S.i / 5) * 5 + 1) + '–' + Math.min(Math.floor(S.i / 5) * 5 + 5, n) + ') <b id="tSet">00:00</b></span></div>' +
       '<div class="card lat-card b-' + q.b + '"><div class="qnum"><span class="badge ' + q.b + '">' + q.b + '</span><span class="badge" style="background:var(--bg);color:var(--muted)">' + h(q.t) + '</span>' + (lv ? '<span class="badge ' + (lv.lv === 'sulit' ? 'bad' : '') + '">' + (lv.lv === 'sulit' ? 'Lebih sulit' : 'Setara') + '</span>' : '') + (S.runut >= 2 && !rev ? '<span class="badge ok">🔥 ' + S.runut + '</span>' : '') + '</div>' +
       '<div class="qtext">' + q.q + (q.fig ? Figural.stem(q.fig) : '') + '</div><div class="opts">' + opts + '</div>' + fb +
       '</div><p class="muted small kbd-hint" style="text-align:center">Pintasan: <kbd>A</kbd>–<kbd>E</kbd> jawab · <kbd>Enter</kbd> lanjut</p></div>';
@@ -190,28 +215,40 @@
     document.getElementById('exitL').onclick = keluar;
     var nx = document.getElementById('nextL'); if (nx) nx.onclick = lanjut;
     if (!rev) window.scrollTo({ top: 0 });
+    startTimer();
   }
   function jawab(Lt) {
     if (!S || S.ans[S.i] != null) return;
     var q = Q(S.refs[S.i]), c = skorOf(q, Lt);
+    stopTimer(); S.t[S.i] = S.cum; S.cum = 0;
     S.ans[S.i] = Lt; S.skor += c; if (c === 1) { S.benar++; S.runut++; S.terbaik = Math.max(S.terbaik, S.runut); } else S.runut = 0;
-    record(S.refs[S.i], c); renderSoal();
+    record(S.refs[S.i], c, S.t[S.i]); renderSoal();
     var f = document.querySelector('.feedback'); if (f && f.scrollIntoView) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
-  function lanjut() { if (!S || S.ans[S.i] == null) return; S.i++; renderSoal(); window.scrollTo({ top: 0 }); }
-  function keluar() { A.confirmBox('Keluar dari latihan?', 'Jawaban yang sudah kamu isi tetap tersimpan di progres.', 'Keluar', function () { var b = S.back; S = null; location.hash = b; }); }
+  function lanjut() { if (!S || S.ans[S.i] == null) return; S.i++; S.cum = 0; S.run = null; renderSoal(); window.scrollTo({ top: 0 }); }
+  function keluar() { A.confirmBox('Keluar dari latihan?', 'Jawaban yang sudah kamu isi tetap tersimpan di progres.', 'Keluar', function () { var b = S.back; stopTimer(); S = null; location.hash = b; }); }
   function renderRingkas() {
+    stopTimer();
     var $a = A.root(), n = S.refs.length, p = Math.round(S.skor / n * 100), salah = [];
+    var tot = 0; S.t.forEach(function (x) { tot += x || 0; });
+    var wl = '';
+    for (var k = 0; k < n; k++) {
+      if (k % 5 === 0) { if (k) wl += '<div class="wl set"><span>Total set ' + (k / 5) + '</span><span>' + fmtMs(setSum(k - 1)) + '</span></div>'; }
+      wl += '<div class="wl"><span>Soal ' + (k + 1) + '</span><span>' + fmtMs(S.t[k] || 0) + '</span></div>';
+    }
+    wl += '<div class="wl set"><span>Total set ' + Math.ceil(n / 5) + '</span><span>' + fmtMs(setSum(n - 1)) + '</span></div>';
     S.refs.forEach(function (r, i) { if (skorOf(Q(r), S.ans[i]) < 1) salah.push(r); });
     var msg = p >= 90 ? '🏆 Luar biasa!' : p >= 70 ? '🎉 Bagus sekali!' : p >= 50 ? '👍 Lumayan, terus asah.' : '💪 Jangan menyerah, ulangi pelan-pelan.';
     var j = JBY[S.id], jenisIni = j && j.id, tersisa = jenisIni ? pick(jenisRefs(jenisIni, cfg.lv), 'baru', cfg.n).filter(function (r) { return !store[r]; }).length : 0;
     $a.innerHTML = '<div class="lat-wrap"><div class="card summary"><div class="ring-wrap">' + A.ring(p, 100, '%', p >= 70 ? 'var(--ok)' : p >= 50 ? 'var(--warn)' : 'var(--bad)') + '</div><h1>' + msg + '</h1><p class="muted">' + h(S.judul) + '</p>' +
       '<div class="grid g3 sum-stats"><div class="card stat"><b>' + S.benar + '/' + n + '</b><span>tepat sempurna</span></div><div class="card stat"><b>' + S.terbaik + '🔥</b><span>beruntun terbaik</span></div><div class="card stat"><b>' + salah.length + '</b><span>perlu diulang</span></div></div>' +
+      '<div class="grid g3 sum-stats"><div class="card stat"><b>' + fmtMs(tot) + '</b><span>total waktu</span></div><div class="card stat"><b>' + fmtMs(tot / n) + '</b><span>rata-rata per soal</span></div><div class="card stat"><b>' + fmtMs(Math.max.apply(null, S.t.length ? S.t : [0])) + '</b><span>soal terlama</span></div></div>' +
+      '<details class="status-more" style="text-align:left"><summary>Waktu tiap soal dan tiap set 5 soal</summary><div class="waktu-list">' + wl + '</div></details>' +
       '<div class="btn-row" style="justify-content:center;margin-top:18px">' + (salah.length ? '<button class="btn primary big" id="rSalah">🔁 Ulangi ' + salah.length + ' soal yang salah</button>' : '') + (tersisa ? '<button class="btn' + (salah.length ? '' : ' primary big') + '" id="rLagi">Lanjut ' + Math.min(tersisa, cfg.n) + ' soal lagi</button>' : '') + '<a class="btn" href="' + S.back + '" id="rBack">Kembali</a></div></div></div>';
     if (p >= 70) A.confetti(p >= 90 ? 70 : 40);
     var rs = document.getElementById('rSalah'); if (rs) rs.onclick = function () { var jd = S.id, jl = S.judul, bk = S.back; mulai(jd, A.shuffle(salah), jl + ' · ulang', bk); };
     var rl = document.getElementById('rLagi'); if (rl) rl.onclick = function () { mulai(S.id, null, S.judul, S.back); };
-    document.getElementById('rBack').onclick = function () { S = null; document.body.classList.remove('exam-mode'); };
+    document.getElementById('rBack').onclick = function () { stopTimer(); S = null; document.body.classList.remove('exam-mode'); };
     window.scrollTo({ top: 0 });
   }
   function pageSalah() {

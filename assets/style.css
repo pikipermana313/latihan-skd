@@ -393,3 +393,16 @@ a.tile:hover .tile-ikon{transform:scale(1.18) rotate(-6deg)}
 .score-big{background:linear-gradient(135deg,var(--primary),#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
 .section-title h2{display:flex;align-items:center;gap:8px}
 .footer{padding-bottom:8px}
+
+.mini-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media (max-width:700px){.mini-strip{grid-template-columns:repeat(3,1fr)}}
+.mini-strip .mini{padding:10px 4px}
+.mini-strip .mini b{font-size:1.1rem}
+.status-more{margin-top:12px}
+.status-more>summary{cursor:pointer;font-size:.85rem;color:var(--primary);font-weight:700;padding:6px 0}
+.status-more[open]>summary{margin-bottom:10px}
+.lat-timer{display:flex;gap:10px;justify-content:center;margin:8px 0 2px;font-size:.82rem;color:var(--muted)}
+.lat-timer b{color:var(--text,#0f172a);font-variant-numeric:tabular-nums}
+.waktu-list{text-align:left;margin:16px auto 0;max-width:440px;font-size:.9rem}
+.waktu-list .wl{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line,#e5e7eb)}
+.waktu-list .wl.set{font-weight:700;background:var(--bg);padding:6px 8px;border-radius:8px;border:0;margin-top:6px}

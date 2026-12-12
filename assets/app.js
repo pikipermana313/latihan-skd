@@ -108,6 +108,7 @@
     if (!active) { location.hash = '#/'; return; }
     document.body.classList.add('exam-mode');
     var s = active, n = s.refs.length;
+    if (s.paused) { var jd = Date.now() - s.pausedAt; s.deadline = Date.now() + s.sisa; s.start += jd; s.paused = false; delete s.sisa; delete s.pausedAt; saveActive(); }
     if (s.cur >= n) s.cur = n - 1;
     var q = Q(s.refs[s.cur]), a = s.ans[s.cur], latihan = s.mode === 'latihan', revealed = latihan && a != null;
     s.seen[s.cur] = 1;
@@ -148,7 +149,7 @@
       '<div class="exam-head"><span class="badge">' + (latihan ? 'Mode Latihan' : 'Simulasi CAT') + '</span><span class="title">' + h(s.title) + '</span>' +
       '<span class="muted small">' + answered + '/' + n + ' dijawab</span>' +
       '<span class="timer" id="timer">--:--</span>' +
-      '<button class="btn sm" id="exitBtn" title="Simpan & keluar">Keluar</button>' +
+      '<button class="btn sm" id="exitBtn" title="' + (s.deadline ? 'Hentikan waktu, simpan, lalu keluar' : 'Simpan & keluar') + '">' + (s.deadline ? '⏸ Jeda & keluar' : 'Keluar') + '</button>' +
       '<button class="btn sm primary" id="finishBtn">Selesai</button></div>' +
       '<div class="exam"><div class="card">' +
       '<div class="qnum">Soal ' + (s.cur + 1) + ' dari ' + n + ' <span class="badge ' + q.b + '">' + q.b + '</span><span class="badge" style="background:var(--bg);color:var(--muted)">' + h(q.t) + '</span></div>' +
@@ -167,7 +168,10 @@
     if ((el = document.getElementById('prevBtn'))) el.onclick = function () { go(s.cur - 1); };
     if ((el = document.getElementById('nextBtn'))) el.onclick = function () { go(s.cur + 1); };
     if ((el = document.getElementById('raguBtn'))) el.onclick = toggleRagu;
-    document.getElementById('exitBtn').onclick = function () { saveActive(); location.hash = '#/'; toast('Sesi disimpan. Lanjutkan kapan saja dari Beranda.'); };
+    document.getElementById('exitBtn').onclick = function () {
+      if (s.deadline) { s.sisa = Math.max(1000, s.deadline - Date.now()); s.pausedAt = Date.now(); s.paused = true; clearInterval(timerId); saveActive(); location.hash = '#/'; toast('Try Out dijeda. Sisa waktu ' + fmtTime(s.sisa) + ' tersimpan; lanjutkan dari Beranda.'); }
+      else { saveActive(); location.hash = '#/'; toast('Sesi disimpan. Lanjutkan kapan saja dari Beranda.'); }
+    };
     document.getElementById('finishBtn').onclick = askFinish;
     if ((el = document.getElementById('finish2'))) el.onclick = askFinish;
     tick(); clearInterval(timerId); timerId = setInterval(tick, 1000);
@@ -337,7 +341,7 @@
       '<div class="card"><h3 style="margin-top:0"><span class="badge TWK">TWK</span> Strategi</h3><ul class="small"><li>Materi: Nasionalisme, Integritas, Bela Negara, Pilar Negara (Pancasila, UUD 1945, NKRI, Bhinneka), Bahasa Indonesia.</li><li>Soal studi kasus: pilih jawaban yang <b>konstitusional, damai, inklusif, dan berjangka panjang</b>.</li><li>Waspadai opsi yang memaksa, diskriminatif, atau sekadar simbolis.</li><li>Hafal pasal kunci UUD 1945 (Pasal 1, 18, 27–34, 37) serta sejarah sidang BPUPKI/PPKI.</li></ul></div>' +
       '<div class="card"><h3 style="margin-top:0"><span class="badge TIU">TIU</span> Strategi</h3><ul class="small"><li>Kerjakan dulu soal cepat (analogi, silogisme, deret). Tunda soal cerita panjang.</li><li>Deret: cek selisih, selisih bertingkat, kali/bagi, lalu pola lompat (ganjil-genap).</li><li>Silogisme: "Semua A adalah B" tidak berarti "Semua B adalah A".</li><li>Hitung cepat: 12,5% = 1/8, 37,5% = 3/8, 62,5% = 5/8, 87,5% = 7/8.</li></ul></div>' +
       '<div class="card"><h3 style="margin-top:0"><span class="badge TKP">TKP</span> Strategi</h3><ul class="small"><li>6 aspek: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti-Radikalisme.</li><li>Poin 5 biasanya: <b>proaktif, solutif, sesuai aturan, mengutamakan kepentingan organisasi/publik</b>.</li><li>Poin rendah: pasif, menyalahkan, melanggar prosedur, emosional, mementingkan diri.</li><li>Semua opsi bernilai. Pilih yang <b>paling</b> ideal, bukan sekadar baik.</li></ul></div></div>' +
-      '<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Cara memakai situs ini</h3><ol><li>Kerjakan satu paket dengan <b>Mode Latihan</b> untuk memahami pola dan membaca pembahasan.</li><li>Ambil paket berikutnya dengan <b>Simulasi CAT</b> 100 menit agar terbiasa dengan tekanan waktu.</li><li>Buka <b>Analisis & riwayat lengkap</b> di Beranda, lalu latih subtopik terlemah lewat menu <b>Pembahasan</b>.</li><li>Ulangi soal yang pernah salah sampai semuanya hijau.</li></ol><p class="small muted">Pintasan keyboard saat ujian: <kbd>A</kbd>–<kbd>E</kbd> memilih jawaban, <kbd>←</kbd>/<kbd>→</kbd> pindah soal, <kbd>R</kbd> menandai ragu-ragu. Progres tersimpan otomatis. Jika browser tertutup, lanjutkan dari Beranda (timer simulasi tetap berjalan).</p></div>' +
+      '<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Cara memakai situs ini</h3><ol><li>Kerjakan satu paket dengan <b>Mode Latihan</b> untuk memahami pola dan membaca pembahasan.</li><li>Ambil paket berikutnya dengan <b>Simulasi CAT</b> 100 menit agar terbiasa dengan tekanan waktu.</li><li>Buka <b>Analisis & riwayat lengkap</b> di Beranda, lalu latih subtopik terlemah lewat menu <b>Pembahasan</b>.</li><li>Ulangi soal yang pernah salah sampai semuanya hijau.</li></ol><p class="small muted">Pintasan keyboard saat ujian: <kbd>A</kbd>–<kbd>E</kbd> memilih jawaban, <kbd>←</kbd>/<kbd>→</kbd> pindah soal, <kbd>R</kbd> menandai ragu-ragu. Progres tersimpan otomatis. Untuk berhenti sejenak, tekan <b>⏸ Jeda & keluar</b>: sisa waktu disimpan dan baru berjalan lagi saat kamu menekan Lanjutkan di Beranda. Jika browser tertutup tanpa menekan Jeda, waktu tetap berjalan.</p></div>' +
       '<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Sumber & catatan</h3><ul class="small"><li>Pola soal diolah dari: Simulasi CAT SKD BKN (cat.bkn.go.id/simulasi) serta try out RekrutmenCPNS.id (Batch #44, Road to CPNS 2026, Road to CPNS 2027). Semua soal sudah <b>ditulis ulang</b> dan tidak menyalin teks aslinya.</li><li>Paket prediksi disusun dari analisis frekuensi subtopik dan kisi-kisi SKD terbaru (KepmenPANRB tentang nilai ambang batas).</li><li>Situs ini bukan situs resmi BKN/KemenPANRB.</li></ul></div></div>' + footer();
   }
 

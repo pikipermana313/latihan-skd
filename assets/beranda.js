@@ -16,7 +16,7 @@
     var best = to.reduce(function (m, r) { return Math.max(m, r.sc.total); }, 0), nLulus = to.filter(function (r) { return r.lulus; }).length;
     var ls = A.latStats(), MAX = { TWK: 150, TIU: 175, TKP: 225 };
 
-    var resume = active ? '<div class="card resume"><div style="flex:1"><b>⏳ Sesi belum selesai:</b> ' + h(active.title) + '<div class="muted small">' + Object.keys(active.ans).length + '/' + active.refs.length + ' dijawab' + (active.deadline ? ' · sisa waktu ' + A.fmtTime(active.deadline - Date.now()) : '') + '</div></div><a class="btn primary" href="#/ujian">Lanjutkan</a><button class="btn ghost" id="dropActive">Buang</button></div>' : '';
+    var resume = active ? '<div class="card resume"><div style="flex:1"><b>' + (active.paused ? '⏸ Try Out dijeda:' : '⏳ Sesi belum selesai:') + '</b> ' + h(active.title) + '<div class="muted small">' + Object.keys(active.ans).length + '/' + active.refs.length + ' dijawab' + (active.paused ? ' · ⏸ dijeda, sisa waktu ' + A.fmtTime(active.sisa) : active.deadline ? ' · sisa waktu ' + A.fmtTime(active.deadline - Date.now()) : '') + '</div></div><a class="btn primary" href="#/ujian">Lanjutkan</a><button class="btn ghost" id="dropActive">Buang</button></div>' : '';
 
     var bars = SEC.map(function (b) {
       var v = rata(b);
@@ -29,9 +29,10 @@
 
     function mini(v, l) { return '<div class="mini"><b>' + v + '</b><span>' + l + '</span></div>'; }
     var status = '<section class="card status-card"><div class="kotak-head"><span class="kotak-no">1</span><h2>Status</h2><a class="small" href="#/analisis" style="margin-left:auto">Analisis lengkap →</a></div>' +
-      '<div class="status-grid"><div><div class="s-title">🎯 Try Out</div><div class="mini-row">' + mini(n, 'selesai') + mini(n ? rata('total') : '–', 'rata-rata') + mini(n ? best : '–', 'terbaik') + mini(n ? nLulus + '/' + n : '–', 'lulus') + '</div>' + bars + '</div>' +
-      '<div><div class="s-title">✏️ Latihan</div><div class="mini-row">' + mini(ls.done, 'dikerjakan') + mini(ls.acc == null ? '–' : ls.acc + '%', 'tepat') + mini(ls.streak + '🔥', 'hari beruntun') + mini(ls.today, 'hari ini') + '</div>' + fokus +
-      '<div class="small muted" style="margin-top:10px">' + ls.wrong + ' soal menunggu diulang · bank soal ' + ls.total + '</div></div></div></section>';
+      '<div class="mini-strip">' + mini(n, 'Try Out selesai') + mini(n ? rata('total') : '–', 'rata-rata') + mini(n ? best : '–', 'terbaik') + mini(n ? nLulus + '/' + n : '–', 'lulus') + mini(ls.today, 'latihan hari ini') + mini(ls.streak + '🔥', 'hari beruntun') + '</div>' +
+      '<details class="status-more"><summary>Lihat rincian TWK / TIU / TKP dan fokus belajar</summary><div class="status-grid"><div><div class="s-title">🎯 Nilai rata-rata per bagian</div>' + bars + '</div>' +
+      '<div><div class="s-title">✏️ Latihan: ' + ls.done + ' dikerjakan' + (ls.acc == null ? '' : ' · ' + ls.acc + '% tepat') + '</div>' + fokus +
+      '<div class="small muted" style="margin-top:10px">' + ls.wrong + ' soal menunggu diulang · bank soal ' + ls.total + '</div></div></div></details></section>';
 
     function tile(no, href, ikon, judul, isi, cls, metrik) {
       return '<a class="card tile ' + cls + '" href="' + href + '"><div class="tile-top"><span class="kotak-no">' + no + '</span><span class="tile-ikon">' + ikon + '</span></div><h3>' + judul + '</h3><p class="muted small">' + isi + '</p><span class="tile-metrik">' + metrik + '</span></a>';
