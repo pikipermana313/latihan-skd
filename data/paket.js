@@ -36,6 +36,9 @@ window.SKD = {
       level: 'Sedang', tag: 'Kedinasan', kedinasan: true, pg: { TWK: 65, TIU: 80, TKP: 156 } },
     { id: 'p9', nama: 'Paket 9', judul: 'Studi Kasus CPNS 674',
       desc: 'Soal studi kasus baru mengikuti KepmenPANRB 674/2026: TWK dan TKP berbasis situasi kerja, TIU dengan penalaran induktif, analitis, dan figural.',
+      level: 'Sulit', tag: 'Buatan analisis' },
+    { id: 'p10', nama: 'Paket 10', judul: 'Kasus Lapangan Aparatur',
+      desc: 'Soal studi kasus baru bernuansa pekerjaan aparatur di daerah: TWK dan TKP situasi nyata dengan opsi yang sama-sama masuk akal, TIU dengan silogisme, penalaran induktif, analitis terverifikasi, dan figural.',
       level: 'Sulit', tag: 'Buatan analisis' }
   ],
   soal: {},
