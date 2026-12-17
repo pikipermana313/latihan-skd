@@ -13,6 +13,7 @@
   A.jenisById = JBY; A.materiById = MBY;
   var store = A.load('skd-lat', {});                 // ref -> [skor 0..1, waktu]
   var meta = A.load('skd-lat-meta', { days: {} });    // hari -> jumlah soal dijawab
+  A.onReload(function () { store = A.load('skd-lat', {}); meta = A.load('skd-lat-meta', { days: {} }); });
   var POOL = null;
   function pool() { return POOL || (POOL = SKD.buildPool()); }
   function dayKey(off) { var d = new Date(); d.setDate(d.getDate() - off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }

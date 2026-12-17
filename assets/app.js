@@ -11,7 +11,7 @@
 
   /* ---------- Penyimpanan ---------- */
   function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
-  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast('Penyimpanan browser penuh/nonaktif'); } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast('Penyimpanan browser penuh/nonaktif'); return; } if (window.SKDSync) SKDSync.changed(k); }
   var history = load('skd-history', []);
   var active = load('skd-active', null);
   function saveActive() { save('skd-active', active); }
@@ -324,7 +324,7 @@
       '<div class="section-title"><h2>Penguasaan per subtopik</h2></div><div class="card" style="padding:6px 12px;overflow:auto"><table class="tbl"><tr><th>Subtopik</th><th>Soal</th><th>Penguasaan</th><th></th><th></th></tr>' + rows + '</table></div>' +
       '<div class="section-title"><h2>Semua riwayat</h2><button class="btn sm danger" id="clearH">Hapus riwayat</button></div><div class="card" style="padding:6px 12px;overflow:auto"><table class="tbl">' + histHead() + history.map(histRow).join('') + '</table></div>' + footer();
     bindLatihTopik();
-    document.getElementById('clearH').onclick = function () { confirmBox('Hapus semua riwayat?', 'Seluruh skor dan data analisis di browser ini akan dihapus permanen.', 'Hapus', function () { history = []; save('skd-history', history); route(); }, true); };
+    document.getElementById('clearH').onclick = function () { confirmBox('Hapus semua riwayat?', 'Seluruh skor dan data analisis di browser ini akan dihapus permanen.', 'Hapus', function () { history = []; save('skd-hclr', Date.now()); save('skd-history', history); route(); }, true); };
   }
 
   function pagePanduan() {
@@ -376,7 +376,17 @@
     P: P, route: route, h: h, toast: toast, load: load, save: save, shuffle: shuffle, ring: ring, footer: footer, setNav: setNav,
     modal: modal, closeModal: closeModal, confirmBox: confirmBox, fmtTime: fmtTime, fmtDate: fmtDate, histHead: histHead, histRow: histRow,
     SEC: SEC, SEC_NAME: SEC_NAME, PG: PG, L: L, Q: Q, pointsFor: pointsFor, isRight: isRight, availablePaket: availablePaket, allRefs: allRefs,
-    root: function () { return $app; }, history: function () { return history; }, active: function () { return active; }, dropActive: function () { active = null; save('skd-active', null); }
+    root: function () { return $app; }, history: function () { return history; }, active: function () { return active; }, dropActive: function () { active = null; save('skd-active', null); },
+    /* Dipanggil sync.js setelah data dari perangkat lain digabung ke localStorage */
+    onReload: function (fn) { reloadHooks.push(fn); },
+    reloadLocal: function () {
+      var inExam = location.hash === '#/ujian';
+      history = load('skd-history', []);
+      if (!inExam) active = load('skd-active', null);   // jangan ganti sesi yang sedang dikerjakan
+      reloadHooks.forEach(function (fn) { fn(); });
+      if (!inExam && document.getElementById('modal').classList.contains('hidden')) route();
+    }
   };
+  var reloadHooks = [];
   document.addEventListener('DOMContentLoaded', route);
 })();
