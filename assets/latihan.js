@@ -73,21 +73,37 @@
 
   function bar(p, cls) { return '<div class="bar thick ' + (cls || '') + '"><span style="width:' + (p || 0) + '%"></span></div>'; }
   function kisiBadge(ok) { return ok ? '<span class="badge ok">Kisi-kisi 674</span>' : '<span class="badge warn">Di luar kisi-kisi</span>'; }
+  var TIU_KEL = [
+    ['🗣️ Verbal (penalaran)', ['silogisme', 'induktif', 'analitis', 'analogi-kata', 'verbal']],
+    ['🔢 Numerik', ['berhitung', 'deret', 'perbandingan', 'cerita', 'kecukupan', 'deret-huruf']],
+    ['🔷 Figural', ['fig-serial', 'fig-analogi', 'fig-matriks']]
+  ];
+  A.gridTopik = function (b, list, card) {
+    function grid(arr) { return '<div class="grid g3 stagger">' + arr.map(card).join('') + '</div>'; }
+    if (b !== 'TIU') return grid(list);
+    var sisa = list.slice();
+    var html = TIU_KEL.map(function (k) {
+      var arr = list.filter(function (m) { return k[1].indexOf(m.id) >= 0; });
+      sisa = sisa.filter(function (m) { return arr.indexOf(m) < 0; });
+      return arr.length ? '<div class="section-title"><h2>' + k[0] + '</h2><span class="muted small">' + arr.length + ' topik</span></div>' + grid(arr) : '';
+    }).join('');
+    return html + (sisa.length ? '<div class="section-title"><h2>Lainnya</h2></div>' + grid(sisa) : '');
+  };
   function accBadge(s) { return s.done ? '<span class="badge ' + (s.acc >= 80 ? 'ok' : s.acc >= 55 ? 'warn' : 'bad') + '">' + s.acc + '% tepat</span>' : '<span class="badge">belum dicoba</span>'; }
 
   function pageUtama() {
     A.setNav('latihan');
     var st = A.latStats(), $a = A.root();
     var topiks = SKD.materi.filter(function (m) { return m.b === ST.b; });
-    var cards = topiks.map(function (m) {
+    var card = function (m) {
       var js = topikJenis(m.id), s = topikStat(m.id), pr = s.n ? Math.round(s.done / s.n * 100) : 0;
       return '<a class="card topik-card b-' + m.b + '" href="#/latihan/' + m.id + '"><div class="tc-head"><span class="tc-ikon">' + A.ikon(m.id) + '</span><div><h3>' + h(m.n) + '</h3><div>' + kisiBadge(m.kisi) + '</div><span class="muted small">' + js.length + ' jenis soal · ' + s.n + ' soal</span></div></div>' + bar(pr) +
         '<div class="tc-foot"><span class="small muted">' + s.done + ' dikerjakan</span>' + accBadge(s) + '</div></a>';
-    }).join('');
+    };
     $a.innerHTML = '<div class="page-hero hero-lat"><div><span class="hero-ikon">✏️</span><h1>Latihan Soal</h1><p>Satu soal per halaman. Jawab, langsung tahu benar atau salah beserta alasannya.</p></div>' +
       '<div class="hero-stats"><div><b>' + st.done + '</b><span>soal dikerjakan</span></div><div><b>' + (st.acc == null ? '–' : st.acc + '%') + '</b><span>ketepatan</span></div><div><b>' + st.streak + '🔥</b><span>hari beruntun</span></div></div></div>' +
       '<div class="seg">' + SEC.map(function (b) { return '<button class="seg-b b-' + b + (ST.b === b ? ' on' : '') + '" data-b="' + b + '">' + IKON_B[b] + ' ' + b + '</button>'; }).join('') + '</div>' +
-      '<div class="grid g3 stagger">' + cards + '</div>' +
+      A.gridTopik(ST.b, topiks, card) +
       '<a class="card salah-card" href="#/latihan/salah"><span class="tc-ikon">🔁</span><div style="flex:1"><h3 style="margin:0">Soal yang pernah salah</h3><span class="muted small">' + (st.wrong ? 'Ada ' + st.wrong + ' soal untuk diulang sampai benar.' : 'Belum ada. Soal yang salah akan terkumpul di sini.') + '</span></div><b class="small">' + (st.wrong ? 'Ulangi →' : '') + '</b></a>' + A.footer();
     $a.querySelectorAll('[data-b]').forEach(function (b) { b.onclick = function () { ST.b = b.dataset.b; pageUtama(); }; });
   }
