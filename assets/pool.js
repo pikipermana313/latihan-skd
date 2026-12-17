@@ -6,7 +6,8 @@
   var TWK_T = { 'Nasionalisme': 'nasionalisme', 'Integritas': 'integritas', 'Bela Negara': 'bela-negara', 'Pilar Negara': 'konsensus', 'Bahasa Indonesia': 'bahasa' };
   var TKP_T = { 'Pelayanan publik': 'pelayanan', 'Jejaring kerja': 'jejaring', 'Sosial budaya': 'sosbud', 'Teknologi informasi': 'tik', 'Profesionalisme': 'profesionalisme', 'Anti-radikalisme': 'antiradikal' };
   var TIU_T = { 'Silogisme': 'silogisme', 'Penalaran induktif': 'induktif', 'Penalaran analitis': 'analitis', 'Soal cerita': 'cerita', 'Analogi': 'analogi-kata', 'Penalaran verbal': 'verbal', 'Kecukupan data': 'kecukupan' };
-  var KAJI_E = { 'deret': 1, 'deret-huruf': 1, 'fig-serial': 1, 'fig-analogi': 1, 'fig-matriks': 1, 'berhitung': 1, 'perbandingan': 1 };
+  var BATAS = { setara: 30, sulit: 70 };
+  var KAJI_E ={ 'deret': 1, 'deret-huruf': 1, 'fig-serial': 1, 'fig-analogi': 1, 'fig-matriks': 1, 'berhitung': 1, 'perbandingan': 1 };
 
   function topikOf(q, setId) {
     if (setId.indexOf('lat-') === 0) return setId.slice(4);
@@ -46,8 +47,18 @@
         if (isJ) j = SKD.jenis.filter(function (x) { return x.id === sid.slice(2); })[0];
         else j = jenisOf(q, topikOf(q, sid));
         if (!j) return;
-        pool[j.id].push({ ref: sid + ':' + i, lv: isJ ? (q.lv || 'setara') : (sid.indexOf('lat-') === 0 ? 'setara' : (packLv[sid] || 'setara')) });
+        pool[j.id].push({ ref: sid + ':' + i, pr: isJ ? 0 : (sid.indexOf('lat-') === 0 ? 1 : 2), lv: isJ ? (q.lv || 'setara') : (sid.indexOf('lat-') === 0 ? 'setara' : (packLv[sid] || 'setara')) });
       });
+    });
+    /* Batas per jenis: 30 setara + 70 sulit. Soal khusus jenis (data/j) didahulukan,
+       lalu soal latihan lama, terakhir soal paket yang dipetakan lewat kata kunci. */
+    Object.keys(pool).forEach(function (id) {
+      var c = { setara: 0, sulit: 0 };
+      pool[id] = pool[id].map(function (x, n) { x.n = n; return x; })
+        .sort(function (a, b) { return a.pr - b.pr || a.n - b.n; })
+        .filter(function (x) { return ++c[x.lv] <= (x.lv === 'sulit' ? BATAS.sulit : BATAS.setara); })
+        .sort(function (a, b) { return a.n - b.n; })
+        .map(function (x) { return { ref: x.ref, lv: x.lv }; });
     });
     return pool;
   }
