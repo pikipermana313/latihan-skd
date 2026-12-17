@@ -106,14 +106,30 @@
     if (wipe) wipeLocal();
     auth = null; put('skd-auth', null); paint();
   }
-  function sendCode(email) { return req('/auth/v1/otp', { method: 'POST', body: { email: email, create_user: true } }); }
+  function sendCode(email) {
+    var back = encodeURIComponent(location.origin + location.pathname);
+    return req('/auth/v1/otp?redirect_to=' + back, { method: 'POST', body: { email: email, create_user: true } });
+  }
+  function finishLogin(j) {
+    var owner = get('skd-owner', null);
+    if (owner && j.user && owner !== j.user.id) wipeLocal();   // data lokal milik akun lain: jangan dicampur
+    setAuth(j); put('skd-owner', auth.uid);
+    return sync();
+  }
   function verify(email, code) {
-    return req('/auth/v1/verify', { method: 'POST', body: { type: 'email', email: email, token: code } }).then(function (j) {
-      var owner = get('skd-owner', null);
-      if (owner && j.user && owner !== j.user.id) wipeLocal();   // data lokal milik akun lain: jangan dicampur
-      setAuth(j); put('skd-owner', auth.uid);
-      return sync();
-    });
+    return req('/auth/v1/verify', { method: 'POST', body: { type: 'email', email: email, token: code } }).then(finishLogin);
+  }
+  /* Masuk lewat tautan di email: Supabase mengarahkan kembali ke situs dengan #access_token=... */
+  function fromLink() {
+    var hs = location.hash;
+    if (hs.indexOf('access_token=') < 0 && hs.indexOf('error_description=') < 0) return;
+    var p = new URLSearchParams(hs.replace(/^#\/?/, ''));
+    window.history.replaceState(null, '', location.pathname + location.search + '#/');
+    if (!p.get('access_token')) { setTimeout(function () { A.toast('Tautan masuk sudah tidak berlaku. Minta tautan baru.'); }, 300); return; }
+    var j = { access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_in: +p.get('expires_in') || 3600 };
+    req('/auth/v1/user', { token: j.access_token }).then(function (u) { j.user = u; return finishLogin(j); })
+      .then(function () { A.toast('Masuk sebagai ' + auth.email + '. Progres disinkronkan.'); })
+      .catch(function (e) { A.toast('Gagal masuk: ' + e.message); });
   }
   function signOut() {
     var t = auth && auth.at;
@@ -146,7 +162,7 @@
     stepEmail('');
   }
   function stepEmail(val, msg) {
-    A.modal('<h3>Masuk untuk sinkron</h3><p class="small muted">Masukkan email. Kami kirim kode masuk, tanpa kata sandi. Progres di perangkat ini akan ikut tersimpan ke akunmu.</p>' +
+    A.modal('<h3>Masuk untuk sinkron</h3><p class="small muted">Masukkan email. Kami kirim email berisi tautan masuk, tanpa kata sandi. Progres di perangkat ini akan ikut tersimpan ke akunmu.</p>' +
       '<form data-f><input type="email" required autocomplete="email" placeholder="nama@email.com" ' + inp + ' value="' + h(val) + '">' +
       '<p class="small" style="color:var(--bad);min-height:1.2em" data-m>' + h(msg || '') + '</p>' +
       '<div class="btn-row" style="justify-content:flex-end"><button type="button" class="btn" data-x>Batal</button><button class="btn primary" data-go>Kirim kode</button></div></form>', function (b) {
@@ -162,7 +178,7 @@
       });
   }
   function stepCode(email) {
-    A.modal('<h3>Masukkan kode</h3><p class="small muted">Kode dikirim ke <b>' + h(email) + '</b>. Cek juga folder Spam.</p>' +
+    A.modal('<h3>Cek email</h3><p class="small muted">Email masuk dikirim ke <b>' + h(email) + '</b> (cek juga folder Spam). Buka email itu <b>di perangkat ini</b> lalu klik tautan masuknya. Jika email berisi kode angka, ketik di bawah.</p>' +
       '<form data-f><input inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Kode dari email" ' + inp + '>' +
       '<p class="small" style="color:var(--bad);min-height:1.2em" data-m></p>' +
       '<div class="btn-row" style="justify-content:flex-end"><button type="button" class="btn" data-back>Ganti email</button><button class="btn primary" data-go>Masuk</button></div></form>', function (b) {
@@ -185,6 +201,7 @@
   btn.className = 'icon-btn acct-btn'; btn.id = 'acctBtn'; btn.setAttribute('aria-label', 'Akun dan sinkron'); btn.textContent = '👤';
   var theme = document.getElementById('themeBtn'); theme.parentNode.insertBefore(btn, theme);
   btn.onclick = openAccount;
+  fromLink();
   window.SKDSync = { changed: changed, sync: sync, open: openAccount, signedIn: function () { return !!auth; } };
   paint();
   if (auth) sync();
