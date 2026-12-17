@@ -72,6 +72,7 @@
   var cfg = { lv: 'semua', mode: 'baru', n: 10 };
 
   function bar(p, cls) { return '<div class="bar thick ' + (cls || '') + '"><span style="width:' + (p || 0) + '%"></span></div>'; }
+  function kisiBadge(ok) { return ok ? '<span class="badge ok">Kisi-kisi 674</span>' : '<span class="badge warn">Di luar kisi-kisi</span>'; }
   function accBadge(s) { return s.done ? '<span class="badge ' + (s.acc >= 80 ? 'ok' : s.acc >= 55 ? 'warn' : 'bad') + '">' + s.acc + '% tepat</span>' : '<span class="badge">belum dicoba</span>'; }
 
   function pageUtama() {
@@ -80,7 +81,7 @@
     var topiks = SKD.materi.filter(function (m) { return m.b === ST.b; });
     var cards = topiks.map(function (m) {
       var js = topikJenis(m.id), s = topikStat(m.id), pr = s.n ? Math.round(s.done / s.n * 100) : 0;
-      return '<a class="card topik-card b-' + m.b + '" href="#/latihan/' + m.id + '"><div class="tc-head"><span class="tc-ikon">' + A.ikon(m.id) + '</span><div><h3>' + h(m.n) + '</h3><span class="muted small">' + js.length + ' jenis soal · ' + s.n + ' soal</span></div></div>' + bar(pr) +
+      return '<a class="card topik-card b-' + m.b + '" href="#/latihan/' + m.id + '"><div class="tc-head"><span class="tc-ikon">' + A.ikon(m.id) + '</span><div><h3>' + h(m.n) + '</h3><div>' + kisiBadge(m.kisi) + '</div><span class="muted small">' + js.length + ' jenis soal · ' + s.n + ' soal</span></div></div>' + bar(pr) +
         '<div class="tc-foot"><span class="small muted">' + s.done + ' dikerjakan</span>' + accBadge(s) + '</div></a>';
     }).join('');
     $a.innerHTML = '<div class="page-hero hero-lat"><div><span class="hero-ikon">✏️</span><h1>Latihan Soal</h1><p>Satu soal per halaman. Jawab, langsung tahu benar atau salah beserta alasannya.</p></div>' +
@@ -106,12 +107,12 @@
     var $a = A.root(), js = topikJenis(m.id), s = topikStat(m.id);
     var rows = js.map(function (j) {
       var js2 = jenisStat(j.id), lc = lvCount(j.id), pr = js2.n ? Math.round(js2.done / js2.n * 100) : 0;
-      return '<div class="card jenis-row b-' + m.b + '"><div class="jr-main"><h3>' + h(j.n) + (j.lama ? ' <span class="badge warn">lama</span>' : '') + '</h3><p class="muted small">' + h(j.ciri) + '</p>' +
+      return '<div class="card jenis-row b-' + m.b + '"><div class="jr-main"><h3>' + h(j.n) + ' ' + kisiBadge(m.kisi && !j.lama) + '</h3><p class="muted small">' + h(j.ciri) + '</p>' +
         '<div class="jr-meta"><span class="badge">' + js2.n + ' soal</span>' + (lc.setara ? '<span class="badge">Setara ' + lc.setara + '</span>' : '') + (lc.sulit ? '<span class="badge bad">Sulit ' + lc.sulit + '</span>' : '') + accBadge(js2) + '</div>' + bar(pr) + '</div>' +
         '<div class="jr-act">' + (js2.n ? '<a class="btn primary" href="#/latihan/' + j.id + '">Latihan</a>' : '<span class="badge warn">segera hadir</span>') + '<a class="btn" href="#/materi/' + m.id + '/' + j.id + '">📖 Cara cepat</a></div></div>';
     }).join('');
     $a.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/latihan">← Latihan Soal</a><a class="btn sm" href="#/materi/' + m.id + '">📖 Baca materi topik ini</a></div>' +
-      '<div class="page-hero b-' + m.b + '"><div><span class="hero-ikon">' + A.ikon(m.id) + '</span><span class="badge">' + m.b + '</span><h1>' + h(m.n) + '</h1><p>' + js.length + ' jenis soal · ' + s.n + ' soal · ' + s.done + ' sudah dikerjakan</p></div></div>' +
+      '<div class="page-hero b-' + m.b + '"><div><span class="hero-ikon">' + A.ikon(m.id) + '</span><span class="badge">' + m.b + '</span> ' + kisiBadge(m.kisi) + '<h1>' + h(m.n) + '</h1><p>' + js.length + ' jenis soal · ' + s.n + ' soal · ' + s.done + ' sudah dikerjakan</p></div></div>' +
       '<div class="stack stagger">' + rows + '</div>' + A.footer();
     window.scrollTo({ top: 0 });
   }
@@ -127,7 +128,7 @@
     function chips(key, arr) { return '<div class="chips">' + arr.map(function (x) { return '<button class="chip' + (cfg[key] === x[0] ? ' on' : '') + '" data-k="' + key + '" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
     var cnt = jenisRefs(j.id, cfg.lv).length;
     $a.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/latihan/' + j.topik + '">← ' + h(m.n) + '</a><a class="btn sm" href="#/materi/' + j.topik + '/' + j.id + '">📖 Cara cepat jenis ini</a></div>' +
-      '<div class="page-hero b-' + m.b + '"><div><span class="hero-ikon">' + A.ikon(m.id) + '</span><span class="badge">' + m.b + ' · ' + h(m.n) + '</span><h1>' + h(j.n) + '</h1><p>' + h(j.ciri) + '</p></div></div>' +
+      '<div class="page-hero b-' + m.b + '"><div><span class="hero-ikon">' + A.ikon(m.id) + '</span><span class="badge">' + m.b + ' · ' + h(m.n) + '</span> ' + kisiBadge(m.kisi && !j.lama) + '<h1>' + h(j.n) + '</h1><p>' + h(j.ciri) + '</p></div></div>' +
       '<div class="card start-card"><div class="kv"><span>Soal tersedia</span><b>' + s.n + ' (Setara ' + (lc.setara || 0) + ' · Sulit ' + (lc.sulit || 0) + ')</b></div><div class="kv"><span>Sudah dikerjakan</span><b>' + s.done + ' · ' + (s.acc == null ? 'belum ada nilai' : s.acc + '% tepat') + '</b></div>' +
       '<label class="field" style="margin-top:14px">Tingkat</label>' + chips('lv', [['semua', 'Semua'], ['setara', 'Setara contoh'], ['sulit', 'Lebih sulit']]) +
       '<label class="field" style="margin-top:14px">Urutan</label>' + chips('mode', [['baru', 'Belum dikerjakan dulu'], ['acak', 'Acak'], ['salah', 'Yang salah saja' + (nWrong ? ' (' + nWrong + ')' : '')]]) +

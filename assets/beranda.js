@@ -76,7 +76,7 @@
     var js = A.topikJenis(m.id);
     var jenisHtml = js.map(function (j) {
       var st = A.jenisStat(j.id), open = jid === j.id ? ' open' : '';
-      return '<details class="card jenis-det b-' + m.b + '" id="jn-' + j.id + '"' + open + '><summary><span class="jd-n">' + h(j.n) + (j.lama ? ' <span class="badge warn">lama</span>' : '') + '</span><span class="badge">' + st.n + ' soal</span></summary>' +
+      return '<details class="card jenis-det b-' + m.b + '" id="jn-' + j.id + '"' + open + '><summary><span class="jd-n">' + h(j.n) + ' ' + kisiBadge({ kisi: m.kisi && !j.lama }) + '</span><span class="badge">' + st.n + ' soal</span></summary>' +
         '<div class="jd-body"><p>' + h(j.ciri) + '</p>' + daftar('Cara mengerjakan', '🪜', j.cara, 'cara') + daftar('Trik dan rumus cepat', '⚡', j.trik, 'trik') +
         (j.contoh ? '<div class="blok contoh"><h4>📝 Contoh singkat</h4><p>' + j.contoh + '</p></div>' : '') +
         '<div class="btn-row">' + (st.n ? '<a class="btn primary" href="#/latihan/' + j.id + '">✏️ Latihan jenis ini</a>' : '<span class="badge warn">soal latihan segera hadir</span>') + '</div></div></details>';
