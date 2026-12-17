@@ -292,6 +292,13 @@ body.exam-mode .app{padding-bottom:60px}
 .tc-ikon{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;font-size:1.5rem;background:color-mix(in srgb,var(--ac,var(--primary)) 14%,var(--card))}
 .tc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .salah-card{display:flex;align-items:center;gap:14px;margin-top:16px;--ac:var(--bad)}
+.mix-card{--ac:var(--primary);margin:0 0 16px}
+.nsel{display:block;min-width:200px;cursor:pointer}
+.per-jenis{text-align:left;margin:16px 0 4px}
+.per-jenis h3{margin:0 0 8px;font-size:1rem}
+.pj{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.pj-n{flex:1}
+.pj-v{color:var(--muted);font-variant-numeric:tabular-nums}
 .bar.thick{height:12px}
 .bar>span{transition:width .6s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,var(--ac,var(--primary)),color-mix(in srgb,var(--ac,var(--primary)) 65%,#fff))}
 .stack{display:grid;gap:12px}

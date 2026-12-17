@@ -14,8 +14,12 @@
   var store = A.load('skd-lat', {});                 // ref -> [skor 0..1, waktu]
   var meta = A.load('skd-lat-meta', { days: {} });    // hari -> jumlah soal dijawab
   A.onReload(function () { store = A.load('skd-lat', {}); meta = A.load('skd-lat-meta', { days: {} }); });
-  var POOL = null;
-  function pool() { return POOL || (POOL = SKD.buildPool()); }
+  var POOL = null, INFO = {};
+  function pool() {
+    if (!POOL) { POOL = SKD.buildPool(); INFO = {}; Object.keys(POOL).forEach(function (id) { POOL[id].forEach(function (x) { INFO[x.ref] = { j: id, lv: x.lv }; }); }); }
+    return POOL;
+  }
+  function info(ref) { pool(); return INFO[ref]; }
   function dayKey(off) { var d = new Date(); d.setDate(d.getDate() - off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function streak() { var s = 0, o = meta.days[dayKey(0)] ? 0 : 1; while (meta.days[dayKey(o + s)] && s < 400) s++; return s; }
   function skorOf(q, a) { return q.b === 'TKP' ? A.pointsFor(q, a) / 5 : (a === q.k ? 1 : 0); }
@@ -104,6 +108,7 @@
     $a.innerHTML = '<div class="page-hero hero-lat"><div><span class="hero-ikon">✏️</span><h1>Latihan Soal</h1><p>Satu soal per halaman. Jawab, langsung tahu benar atau salah beserta alasannya.</p></div>' +
       '<div class="hero-stats"><div><b>' + st.done + '</b><span>soal dikerjakan</span></div><div><b>' + (st.acc == null ? '–' : st.acc + '%') + '</b><span>ketepatan</span></div><div><b>' + st.streak + '🔥</b><span>hari beruntun</span></div></div></div>' +
       '<div class="seg">' + SEC.map(function (b) { return '<button class="seg-b b-' + b + (ST.b === b ? ' on' : '') + '" data-b="' + b + '">' + IKON_B[b] + ' ' + b + '</button>'; }).join('') + '</div>' +
+      '<a class="card salah-card mix-card" href="#/latihan/campur-' + ST.b + '"><span class="tc-ikon">🔀</span><div style="flex:1"><h3 style="margin:0">Campuran semua jenis ' + ST.b + '</h3><span class="muted small">Soal acak dari ' + SKD.jenis.filter(function (j) { var mm = MBY[j.topik]; return mm && mm.b === ST.b; }).length + ' jenis di ' + topiks.length + ' topik ' + ST.b + ', dibagi merata.</span></div><b class="small">Mulai →</b></a>' +
       A.gridTopik(ST.b, topiks, card) +
       '<a class="card salah-card" href="#/latihan/salah"><span class="tc-ikon">🔁</span><div style="flex:1"><h3 style="margin:0">Soal yang pernah salah</h3><span class="muted small">' + (st.wrong ? 'Ada ' + st.wrong + ' soal untuk diulang sampai benar.' : 'Belum ada. Soal yang salah akan terkumpul di sini.') + '</span></div><b class="small">' + (st.wrong ? 'Ulangi →' : '') + '</b></a>' + A.footer();
     $a.querySelectorAll('[data-b]').forEach(function (b) { b.onclick = function () { ST.b = b.dataset.b; pageUtama(); }; });
@@ -130,29 +135,78 @@
     }).join('');
     $a.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/latihan">← Latihan Soal</a><a class="btn sm" href="#/materi/' + m.id + '">📖 Baca materi topik ini</a></div>' +
       '<div class="page-hero b-' + m.b + '"><div><span class="hero-ikon">' + A.ikon(m.id) + '</span><span class="badge">' + m.b + '</span> ' + kisiBadge(m.kisi) + '<h1>' + h(m.n) + '</h1><p>' + js.length + ' jenis soal · ' + s.n + ' soal · ' + s.done + ' sudah dikerjakan</p></div></div>' +
+      (js.filter(function (j) { return jenisStat(j.id).n; }).length > 1 ? '<a class="card salah-card mix-card" href="#/latihan/campur-' + m.id + '"><span class="tc-ikon">🔀</span><div style="flex:1"><h3 style="margin:0">Latihan campuran</h3><span class="muted small">Soal acak dari ' + js.length + ' jenis di topik ini (' + s.n + ' soal), dibagi merata.</span></div><b class="small">Mulai →</b></a>' : '') +
       '<div class="stack stagger">' + rows + '</div>' + A.footer();
     window.scrollTo({ top: 0 });
   }
 
+  /* ---------- Sumber soal: satu jenis atau campuran (campur-<topik> / campur-TWK|TIU|TKP) ---------- */
+  function mixKey(id) { return String(id).indexOf('campur-') === 0 ? String(id).slice(7) : null; }
+  function mixJenis(id) {
+    var k = mixKey(id);
+    if (!k) return JBY[id] ? [JBY[id]] : [];
+    if (SEC.indexOf(k) >= 0) return SKD.jenis.filter(function (j) { var m = MBY[j.topik]; return m && m.b === k; });
+    return MBY[k] ? topikJenis(k) : [];
+  }
+  function srcRefs(id, lv) { var r = []; mixJenis(id).forEach(function (j) { r = r.concat(jenisRefs(j.id, lv)); }); return r; }
+  function ensureAll(js, cb) { var n = js.length; if (!n) return cb(); js.forEach(function (j) { ensure(j.id, function () { if (--n === 0) cb(); }); }); }
+  /* Campuran: soal diambil bergiliran dari tiap jenis supaya merata, lalu diacak. */
+  function pickSrc(id, lv, mode, n) {
+    var js = mixJenis(id);
+    if (js.length < 2) return pick(srcRefs(id, lv), mode, n);
+    var tiers = mode === 'baru'
+      ? [function (r) { return !store[r]; }, function (r) { return store[r] && store[r][0] < 1; }, function (r) { return store[r] && store[r][0] === 1; }]
+      : [function () { return true; }];
+    var base = js.map(function (j) { return pick(jenisRefs(j.id, lv), mode, 1e9); }), out = [];
+    tiers.forEach(function (t) {
+      var lists = A.shuffle(base.map(function (l) { return l.filter(t); }));
+      for (var i = 0; out.length < n && lists.some(function (l) { return i < l.length; }); i++)
+        lists.forEach(function (l) { if (i < l.length && out.length < n) out.push(l[i]); });
+    });
+    return A.shuffle(out);
+  }
+  function srcInfo(id) {
+    var k = mixKey(id), js = mixJenis(id);
+    if (!k) { var j = JBY[id], m = MBY[j.topik]; return { n: j.n, ciri: j.ciri, b: m.b, ikon: A.ikon(m.id), tag: m.b + ' · ' + m.n, kisi: kisiBadge(m.kisi && !j.lama), back: '#/latihan/' + j.topik, backN: m.n, mat: '#/materi/' + j.topik + '/' + j.id, matN: '📖 Cara cepat jenis ini' }; }
+    if (SEC.indexOf(k) >= 0) {
+      var nt = {}; js.forEach(function (j) { nt[j.topik] = 1; });
+      return { n: 'Campuran semua jenis ' + k, ciri: 'Soal dari ' + js.length + ' jenis di ' + Object.keys(nt).length + ' topik ' + k + ', diambil bergiliran supaya merata, lalu diacak.', b: k, ikon: '🔀', tag: k + ' · campuran', kisi: '', back: '#/latihan', backN: 'Latihan Soal', mat: '', matN: '' };
+    }
+    var mm = MBY[k];
+    return { n: 'Campuran ' + mm.n, ciri: 'Soal dari ' + js.length + ' jenis (' + js.map(function (j) { return j.n; }).join(', ') + '), diambil bergiliran supaya merata, lalu diacak.', b: mm.b, ikon: '🔀', tag: mm.b + ' · ' + mm.n, kisi: kisiBadge(mm.kisi), back: '#/latihan/' + k, backN: mm.n, mat: '#/materi/' + k, matN: '📖 Baca materi topik ini' };
+  }
+  /* Pilihan jumlah soal: kelipatan 10 dalam menu tarik-turun, ditambah "Semua". */
+  function nSelect(cnt) {
+    var opts = [], x;
+    for (x = 10; x < cnt && x <= 100; x += 10) opts.push(x);
+    var cur = opts.indexOf(cfg.n) >= 0 ? cfg.n : (cfg.n >= cnt || !opts.length ? 'all' : opts[opts.length - 1]);
+    return '<select class="nsel" id="nSel" aria-label="Jumlah soal per sesi">' + opts.map(function (v) { return '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + v + ' soal</option>'; }).join('') +
+      '<option value="1000000000"' + (cur === 'all' ? ' selected' : '') + '>Semua (' + cnt + ' soal)</option></select>';
+  }
+
   function pageMulai(id) {
     A.setNav('latihan');
-    var $a = A.root(), j = JBY[id];
-    if (!j) { location.replace('#/latihan'); return; }
-    ensure(id, function () { renderMulai(j); });
+    var js = mixJenis(id);
+    if (!js.length) { location.replace('#/latihan'); return; }
+    if (mixKey(id) && SEC.indexOf(mixKey(id)) >= 0) A.root().innerHTML = '<div class="card empty"><div style="font-size:2.4rem">⏳</div><h3>Memuat soal semua jenis…</h3><p class="muted">Pertama kali perlu mengunduh beberapa berkas soal.</p></div>';
+    ensureAll(js, function () { renderMulai(id); });
   }
-  function renderMulai(j) {
-    var $a = A.root(), m = MBY[j.topik], lc = lvCount(j.id), s = jenisStat(j.id), nWrong = jenisRefs(j.id).filter(function (r) { return store[r] && store[r][0] < 1; }).length;
+  function renderMulai(id) {
+    var $a = A.root(), si = srcInfo(id), all = srcRefs(id), lc = { setara: 0, sulit: 0 }, s = statOf(all);
+    all.forEach(function (r) { var x = info(r); if (x) lc[x.lv]++; });
+    var nWrong = all.filter(function (r) { return store[r] && store[r][0] < 1; }).length;
     function chips(key, arr) { return '<div class="chips">' + arr.map(function (x) { return '<button class="chip' + (cfg[key] === x[0] ? ' on' : '') + '" data-k="' + key + '" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
-    var cnt = jenisRefs(j.id, cfg.lv).length;
-    $a.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/latihan/' + j.topik + '">← ' + h(m.n) + '</a><a class="btn sm" href="#/materi/' + j.topik + '/' + j.id + '">📖 Cara cepat jenis ini</a></div>' +
-      '<div class="page-hero b-' + m.b + '"><div><span class="hero-ikon">' + A.ikon(m.id) + '</span><span class="badge">' + m.b + ' · ' + h(m.n) + '</span> ' + kisiBadge(m.kisi && !j.lama) + '<h1>' + h(j.n) + '</h1><p>' + h(j.ciri) + '</p></div></div>' +
-      '<div class="card start-card"><div class="kv"><span>Soal tersedia</span><b>' + s.n + ' (Setara ' + (lc.setara || 0) + ' · Sulit ' + (lc.sulit || 0) + ')</b></div><div class="kv"><span>Sudah dikerjakan</span><b>' + s.done + ' · ' + (s.acc == null ? 'belum ada nilai' : s.acc + '% tepat') + '</b></div>' +
+    var cnt = srcRefs(id, cfg.lv).length;
+    $a.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="' + si.back + '">← ' + h(si.backN) + '</a>' + (si.mat ? '<a class="btn sm" href="' + si.mat + '">' + si.matN + '</a>' : '') + '</div>' +
+      '<div class="page-hero b-' + si.b + '"><div><span class="hero-ikon">' + si.ikon + '</span><span class="badge">' + h(si.tag) + '</span> ' + si.kisi + '<h1>' + h(si.n) + '</h1><p>' + h(si.ciri) + '</p></div></div>' +
+      '<div class="card start-card"><div class="kv"><span>Soal tersedia</span><b>' + s.n + ' (Setara ' + lc.setara + ' · Sulit ' + lc.sulit + ')</b></div><div class="kv"><span>Sudah dikerjakan</span><b>' + s.done + ' · ' + (s.acc == null ? 'belum ada nilai' : s.acc + '% tepat') + '</b></div>' +
       '<label class="field" style="margin-top:14px">Tingkat</label>' + chips('lv', [['semua', 'Semua'], ['setara', 'Setara contoh'], ['sulit', 'Lebih sulit']]) +
       '<label class="field" style="margin-top:14px">Urutan</label>' + chips('mode', [['baru', 'Belum dikerjakan dulu'], ['acak', 'Acak'], ['salah', 'Yang salah saja' + (nWrong ? ' (' + nWrong + ')' : '')]]) +
-      '<label class="field" style="margin-top:14px">Jumlah soal per sesi</label>' + chips('n', [[5, '5'], [10, '10'], [20, '20'], [999, 'Semua']]) +
+      '<label class="field" style="margin-top:14px" for="nSel">Jumlah soal per sesi</label>' + nSelect(cnt) +
       '<div class="btn-row" style="margin-top:20px"><button class="btn primary big" id="goL"' + (cnt ? '' : ' disabled') + '>Mulai latihan' + (cnt ? ' →' : ' (tidak ada soal)') + '</button></div></div>' + A.footer();
-    $a.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { var v = b.dataset.v; cfg[b.dataset.k] = b.dataset.k === 'n' ? +v : v; renderMulai(j); }; });
-    document.getElementById('goL').onclick = function () { mulai(j.id, null); };
+    $a.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { cfg[b.dataset.k] = b.dataset.v; renderMulai(id); }; });
+    document.getElementById('nSel').onchange = function () { cfg.n = +this.value; };
+    document.getElementById('goL').onclick = function () { cfg.n = +document.getElementById('nSel').value; mulai(id, null); };
     window.scrollTo({ top: 0 });
   }
 
@@ -191,9 +245,9 @@
     return sh.slice(0, n);
   }
   function mulai(id, refsOverride, judul, back) {
-    var j = JBY[id], refs = refsOverride || pick(jenisRefs(id, cfg.lv), cfg.mode, cfg.n);
+    var si = id === 'salah' ? null : srcInfo(id), refs = refsOverride || pickSrc(id, cfg.lv, cfg.mode, cfg.n);
     if (!refs.length) { A.toast('Tidak ada soal untuk pilihan ini.'); return; }
-    S = { t: [], cum: 0, run: null, id: id, refs: refs, i: 0, ans: {}, benar: 0, skor: 0, runut: 0, terbaik: 0, judul: judul || (j && j.n) || 'Latihan', back: back || (j ? '#/latihan/' + j.topik : '#/latihan'), sel: null };
+    S = { t: [], cum: 0, run: null, id: id, refs: refs, i: 0, ans: {}, benar: 0, skor: 0, runut: 0, terbaik: 0, judul: judul || (si && si.n) || 'Latihan', back: back || (si ? si.back : '#/latihan'), sel: null };
     if (location.hash === '#/latihan/' + id + '/main') renderSoal(); else location.hash = '#/latihan/' + id + '/main';
   }
   function pageSesi(id) {
@@ -204,7 +258,7 @@
     var $a = A.root();
     if (S.i >= S.refs.length) { renderRingkas(); return; }
     var q = Q(S.refs[S.i]), a = S.ans[S.i], rev = a != null, n = S.refs.length;
-    var j = JBY[S.id], lv = (pool()[S.id] || []).filter(function (x) { return x.ref === S.refs[S.i]; })[0];
+    var lv = info(S.refs[S.i]), tLabel = lv && (S.id === 'salah' || mixKey(S.id)) && JBY[lv.j] ? JBY[lv.j].n : q.t;
     var opts = q.o.map(function (o, i) {
       var Lt = L[i], cls = 'opt', extra = '';
       if (rev) {
@@ -226,7 +280,7 @@
     $a.innerHTML = '<div class="lat-wrap"><div class="lat-top"><button class="btn sm" id="exitL">✕ Keluar</button><div class="lat-title">' + h(S.judul) + '</div><span class="lat-count">' + (S.i + 1) + '/' + n + '</span></div>' +
       '<div class="bar thick lat-bar"><span style="width:' + (S.i / n * 100) + '%"></span></div>' +
       '<div class="lat-timer"><span>⏱ Soal ini <b id="tSoal">00:00</b></span><span>· Set ' + (Math.floor(S.i / 5) + 1) + ' (soal ' + (Math.floor(S.i / 5) * 5 + 1) + '–' + Math.min(Math.floor(S.i / 5) * 5 + 5, n) + ') <b id="tSet">00:00</b></span></div>' +
-      '<div class="card lat-card b-' + q.b + '"><div class="qnum"><span class="badge ' + q.b + '">' + q.b + '</span><span class="badge" style="background:var(--bg);color:var(--muted)">' + h(q.t) + '</span>' + (lv ? '<span class="badge ' + (lv.lv === 'sulit' ? 'bad' : '') + '">' + (lv.lv === 'sulit' ? 'Lebih sulit' : 'Setara') + '</span>' : '') + (S.runut >= 2 && !rev ? '<span class="badge ok">🔥 ' + S.runut + '</span>' : '') + '</div>' +
+      '<div class="card lat-card b-' + q.b + '"><div class="qnum"><span class="badge ' + q.b + '">' + q.b + '</span><span class="badge" style="background:var(--bg);color:var(--muted)">' + h(tLabel) + '</span>' + (lv ? '<span class="badge ' + (lv.lv === 'sulit' ? 'bad' : '') + '">' + (lv.lv === 'sulit' ? 'Lebih sulit' : 'Setara') + '</span>' : '') + (S.runut >= 2 && !rev ? '<span class="badge ok">🔥 ' + S.runut + '</span>' : '') + '</div>' +
       '<div class="qtext">' + q.q + (q.fig ? Figural.stem(q.fig) : '') + '</div><div class="opts">' + opts + '</div>' + fb +
       '</div><p class="muted small kbd-hint" style="text-align:center">Pintasan: <kbd>A</kbd>–<kbd>E</kbd> jawab · <kbd>Enter</kbd> lanjut</p></div>';
     $a.querySelectorAll('[data-opt]').forEach(function (b) { b.onclick = function () { jawab(b.dataset.opt); }; });
@@ -257,11 +311,20 @@
     wl += '<div class="wl set"><span>Total set ' + Math.ceil(n / 5) + '</span><span>' + fmtMs(setSum(n - 1)) + '</span></div>';
     S.refs.forEach(function (r, i) { if (skorOf(Q(r), S.ans[i]) < 1) salah.push(r); });
     var msg = p >= 90 ? '🏆 Luar biasa!' : p >= 70 ? '🎉 Bagus sekali!' : p >= 50 ? '👍 Lumayan, terus asah.' : '💪 Jangan menyerah, ulangi pelan-pelan.';
-    var j = JBY[S.id], jenisIni = j && j.id, tersisa = jenisIni ? pick(jenisRefs(jenisIni, cfg.lv), 'baru', cfg.n).filter(function (r) { return !store[r]; }).length : 0;
+    var tersisa = S.id !== 'salah' ? srcRefs(S.id, cfg.lv).filter(function (r) { return !store[r]; }).length : 0;
+    var per = {}, perHtml = '';
+    if (S.id === 'salah' || mixKey(S.id)) {
+      S.refs.forEach(function (r, i) { var x = info(r), k = x ? x.j : '?'; per[k] = per[k] || { n: 0, sk: 0, ok: 0 }; per[k].n++; var c = skorOf(Q(r), S.ans[i]); per[k].sk += c; if (c === 1) per[k].ok++; });
+      var ks = Object.keys(per).sort(function (a, b) { return per[a].sk / per[a].n - per[b].sk / per[b].n; });
+      if (ks.length > 1) perHtml = '<div class="per-jenis"><h3>Hasil per jenis</h3>' + ks.map(function (k) {
+        var v = per[k], pc = Math.round(v.sk / v.n * 100);
+        return '<div class="pj"><span class="pj-n">' + h(JBY[k] ? JBY[k].n : 'Lainnya') + '</span><span class="pj-v">' + v.ok + '/' + v.n + '</span><span class="badge ' + (pc >= 80 ? 'ok' : pc >= 55 ? 'warn' : 'bad') + '">' + pc + '%</span></div>';
+      }).join('') + '</div>';
+    }
     $a.innerHTML = '<div class="lat-wrap"><div class="card summary"><div class="ring-wrap">' + A.ring(p, 100, '%', p >= 70 ? 'var(--ok)' : p >= 50 ? 'var(--warn)' : 'var(--bad)') + '</div><h1>' + msg + '</h1><p class="muted">' + h(S.judul) + '</p>' +
       '<div class="grid g3 sum-stats"><div class="card stat"><b>' + S.benar + '/' + n + '</b><span>tepat sempurna</span></div><div class="card stat"><b>' + S.terbaik + '🔥</b><span>beruntun terbaik</span></div><div class="card stat"><b>' + salah.length + '</b><span>perlu diulang</span></div></div>' +
       '<div class="grid g3 sum-stats"><div class="card stat"><b>' + fmtMs(tot) + '</b><span>total waktu</span></div><div class="card stat"><b>' + fmtMs(tot / n) + '</b><span>rata-rata per soal</span></div><div class="card stat"><b>' + fmtMs(Math.max.apply(null, S.t.length ? S.t : [0])) + '</b><span>soal terlama</span></div></div>' +
-      '<details class="status-more" style="text-align:left"><summary>Waktu tiap soal dan tiap set 5 soal</summary><div class="waktu-list">' + wl + '</div></details>' +
+      perHtml + '<details class="status-more" style="text-align:left"><summary>Waktu tiap soal dan tiap set 5 soal</summary><div class="waktu-list">' + wl + '</div></details>' +
       '<div class="btn-row" style="justify-content:center;margin-top:18px">' + (salah.length ? '<button class="btn primary big" id="rSalah">🔁 Ulangi ' + salah.length + ' soal yang salah</button>' : '') + (tersisa ? '<button class="btn' + (salah.length ? '' : ' primary big') + '" id="rLagi">Lanjut ' + Math.min(tersisa, cfg.n) + ' soal lagi</button>' : '') + '<a class="btn" href="' + S.back + '" id="rBack">Kembali</a></div></div></div>';
     if (p >= 70) A.confetti(p >= 90 ? 70 : 40);
     var rs = document.getElementById('rSalah'); if (rs) rs.onclick = function () { var jd = S.id, jl = S.judul, bk = S.back; mulai(jd, A.shuffle(salah), jl + ' · ulang', bk); };
@@ -280,7 +343,7 @@
   A.P.latihan = function (a, b) {
     if (!a) { S = null; return pageUtama(); }
     if (a === 'salah') { if (b === 'main') return pageSesi('salah'); return pageSalah(); }
-    if (JBY[a]) { if (b === 'main') return pageSesi(a); S = null; return pageMulai(a); }
+    if (JBY[a] || (mixKey(a) && mixJenis(a).length)) { if (b === 'main') return pageSesi(a); S = null; return pageMulai(a); }
     S = null; return pageTopik(a);
   };
 
