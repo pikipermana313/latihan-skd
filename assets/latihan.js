@@ -218,7 +218,7 @@
   function stopTimer() { clearInterval(tmr); tmr = null; if (S && S.run) { S.cum += Date.now() - S.run; S.run = null; } }
   function startTimer() {
     clearInterval(tmr); if (!S) return;
-    if (S.ans[S.i] == null && !document.hidden) S.run = S.run || Date.now();
+    if (S.ans[S.i] == null && !document.hidden && !S.jeda) S.run = S.run || Date.now();
     tmr = setInterval(tickT, 500); tickT();
   }
   function tickT() {
@@ -231,7 +231,7 @@
   document.addEventListener('visibilitychange', function () {
     if (!S || !/^#\/latihan\/.+\/main$/.test(location.hash)) return;
     if (document.hidden) { if (S.run) { S.cum += Date.now() - S.run; S.run = null; } }
-    else if (S.ans[S.i] == null && !S.run) S.run = Date.now();
+    else if (S.ans[S.i] == null && !S.run && !S.jeda) S.run = Date.now();
   });
 
   /* ---------- Sesi ---------- */
@@ -277,14 +277,17 @@
         '<div class="explain ' + (ok ? 'ok' : 'bad') + '"><h4>Kenapa begitu?</h4><div class="body">' + q.e + '</div></div>' +
         '<div class="btn-row lat-next"><button class="btn primary big" id="nextL">' + (S.i < n - 1 ? 'Lanjut →' : 'Lihat hasil →') + '</button></div>';
     }
-    $a.innerHTML = '<div class="lat-wrap"><div class="lat-top"><button class="btn sm" id="exitL">✕ Keluar</button><div class="lat-title">' + h(S.judul) + '</div><span class="lat-count">' + (S.i + 1) + '/' + n + '</span></div>' +
+    $a.innerHTML = '<div class="lat-wrap"><div class="lat-top"><button class="btn sm" id="exitL">✕ Keluar</button><div class="lat-title">' + h(S.judul) + '</div><span class="lat-count">' + (S.i + 1) + '/' + n + '</span><button class="btn sm" id="pauseL" title="Jeda (P)">⏸ Jeda</button></div>' +
       '<div class="bar thick lat-bar"><span style="width:' + (S.i / n * 100) + '%"></span></div>' +
       '<div class="lat-timer"><span>⏱ Soal ini <b id="tSoal">00:00</b></span><span>· Set ' + (Math.floor(S.i / 5) + 1) + ' (soal ' + (Math.floor(S.i / 5) * 5 + 1) + '–' + Math.min(Math.floor(S.i / 5) * 5 + 5, n) + ') <b id="tSet">00:00</b></span></div>' +
       '<div class="card lat-card b-' + q.b + '"><div class="qnum"><span class="badge ' + q.b + '">' + q.b + '</span><span class="badge" style="background:var(--bg);color:var(--muted)">' + h(tLabel) + '</span>' + (lv ? '<span class="badge ' + (lv.lv === 'sulit' ? 'bad' : '') + '">' + (lv.lv === 'sulit' ? 'Lebih sulit' : 'Setara') + '</span>' : '') + (S.runut >= 2 && !rev ? '<span class="badge ok">🔥 ' + S.runut + '</span>' : '') + '</div>' +
       '<div class="qtext">' + q.q + (q.fig ? Figural.stem(q.fig) : '') + '</div><div class="opts">' + opts + '</div>' + fb +
-      '</div><p class="muted small kbd-hint" style="text-align:center">Pintasan: <kbd>A</kbd>–<kbd>E</kbd> jawab · <kbd>Enter</kbd> lanjut</p></div>';
+      '</div><p class="muted small kbd-hint" style="text-align:center">Pintasan: <kbd>A</kbd>–<kbd>E</kbd> jawab · <kbd>Enter</kbd> lanjut · <kbd>P</kbd> jeda</p>' +
+      (S.jeda ? '<div class="lat-pause"><div class="lat-pause-box"><div style="font-size:3rem">⏸</div><h2>Latihan dijeda</h2><p class="muted">Stopwatch berhenti di <b>' + fmtMs(S.ans[S.i] == null ? nowMs() : S.t[S.i]) + '</b> untuk soal ini. Soal disembunyikan sampai kamu lanjut.</p><button class="btn primary big" id="resumeL">▶ Lanjutkan</button><p class="muted small" style="margin-top:10px">Tekan <kbd>P</kbd>, <kbd>Spasi</kbd>, atau <kbd>Enter</kbd> untuk lanjut</p></div></div>' : '') + '</div>';
     $a.querySelectorAll('[data-opt]').forEach(function (b) { b.onclick = function () { jawab(b.dataset.opt); }; });
     document.getElementById('exitL').onclick = keluar;
+    document.getElementById('pauseL').onclick = jeda;
+    var rz = document.getElementById('resumeL'); if (rz) rz.onclick = lanjutJeda;
     var nx = document.getElementById('nextL'); if (nx) nx.onclick = lanjut;
     if (!rev) window.scrollTo({ top: 0 });
     startTimer();
@@ -298,6 +301,8 @@
     var f = document.querySelector('.feedback'); if (f && f.scrollIntoView) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   function lanjut() { if (!S || S.ans[S.i] == null) return; S.i++; S.cum = 0; S.run = null; renderSoal(); window.scrollTo({ top: 0 }); }
+  function jeda() { if (!S || S.jeda || S.i >= S.refs.length) return; stopTimer(); S.jeda = true; renderSoal(); }
+  function lanjutJeda() { if (!S || !S.jeda) return; S.jeda = false; renderSoal(); }
   function keluar() { A.confirmBox('Keluar dari latihan?', 'Jawaban yang sudah kamu isi tetap tersimpan di progres.', 'Keluar', function () { var b = S.back; stopTimer(); S = null; location.hash = b; }); }
   function renderRingkas() {
     stopTimer();
@@ -351,6 +356,8 @@
     if (!S || !/^#\/latihan\/.+\/main$/.test(location.hash) || e.ctrlKey || e.metaKey || e.altKey) return;
     if (!document.getElementById('modal').classList.contains('hidden')) return;
     var k = e.key.toUpperCase();
+    if (S.jeda) { if (k === 'P' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); lanjutJeda(); } return; }
+    if (k === 'P') { jeda(); return; }
     if (S.i < S.refs.length && k.length === 1 && L.indexOf(k) >= 0) jawab(k);
     else if (e.key === 'Enter' || e.key === 'ArrowRight') lanjut();
   });

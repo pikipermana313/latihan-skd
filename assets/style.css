@@ -418,3 +418,7 @@ a.tile:hover .tile-ikon{transform:scale(1.18) rotate(-6deg)}
 .acct-btn.on::after{content:'';position:absolute;right:4px;bottom:4px;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--card)}
 .acct-btn.err::after{background:var(--bad)}
 @media (max-width:720px){ .topbar .acct-btn{margin-left:auto} .topbar .acct-btn + #themeBtn{margin-left:0} }
+.lat-wrap{position:relative}
+.lat-pause{position:fixed;inset:0;z-index:40;background:rgba(2,6,23,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px;animation:fadeUp .2s both}
+.lat-pause-box{background:var(--card);color:var(--text);border-radius:16px;max-width:420px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.lat-pause-box h2{margin:6px 0 8px}
