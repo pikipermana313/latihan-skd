@@ -44,10 +44,13 @@
   function cek() { return A.load('skd-cek', {}); }
   function isCek(c, id) { return !!(c[id] && c[id][0]); }
   function setCek(ids, on) { var c = cek(), t = Date.now(); ids.forEach(function (id) { c[id] = [on ? 1 : 0, t]; }); A.save('skd-cek', c); }
-  function jenisSec(b) { return SKD.jenis.filter(function (j) { var m = A.materiById[j.topik]; return m && m.b === b; }); }
+  // Hanya jenis yang masuk kisi-kisi 674 (topik kisi dan jenis bukan 'lama')
+  function masukKisi(j) { var m = A.materiById[j.topik]; return !!(m && m.kisi && !j.lama); }
+  function kJenis(tid) { return A.topikJenis(tid).filter(masukKisi); }
+  function jenisSec(b) { return SKD.jenis.filter(function (j) { return masukKisi(j) && A.materiById[j.topik].b === b; }); }
   function pct(s) { return s.n ? Math.round(s.done / s.n * 100) : 0; }
   A.capaianRingkas = function () {
-    var c = cek(), n = SKD.jenis.length, k = SKD.jenis.filter(function (j) { return isCek(c, j.id); }).length;
+    var c = cek(), js = SKD.jenis.filter(masukKisi), n = js.length, k = js.filter(function (j) { return isCek(c, j.id); }).length;
     return { n: n, k: k };
   };
   function pring(p, isi, cls) { return '<div class="pring ' + (cls || '') + '" style="--p:' + p + '"><div>' + isi + '</div></div>'; }
@@ -66,8 +69,8 @@
     }).join('');
     var topiks = SKD.materi.filter(function (m) { return m.b === CS.b; });
     var cards = topiks.map(function (m) {
-      var js = A.topikJenis(m.id); if (!js.length) return '';
-      var k = js.filter(function (j) { return isCek(c, j.id); }).length, full = k === js.length, ts = A.topikStat(m.id);
+      var js = kJenis(m.id); if (!js.length) return '';
+      var k = js.filter(function (j) { return isCek(c, j.id); }).length, full = k === js.length, ts = js.reduce(function (t, j) { var s = A.jenisStat(j.id); t.n += s.n; t.done += s.done; return t; }, { n: 0, done: 0 });
       var rows = js.map(function (j) {
         var s = A.jenisStat(j.id), p = pct(s), on = isCek(c, j.id), siap = !on && s.done >= 10 && s.acc >= 80;
         return '<label class="cap-j' + (on ? ' on' : '') + '"><input type="checkbox" class="cek" data-j="' + j.id + '"' + (on ? ' checked' : '') + '><span class="cap-jn">' + h(j.n) +
@@ -79,7 +82,7 @@
         pring(Math.round(k / js.length * 100), full ? '🏆' : k + '<small>/' + js.length + '</small>', 'sm') + '</div><div class="cap-list">' + rows + '</div></section>';
     }).join('');
     var pAll = all.n ? Math.round(all.k / all.n * 100) : 0;
-    $a.innerHTML = '<div class="page-hero hero-cap"><div><span class="hero-ikon">🏅</span><h1>Ketercapaian</h1><p>Centang jenis soal yang sudah kamu kuasai. Centang sub materi untuk menandai semua jenisnya sekaligus.</p></div>' +
+    $a.innerHTML = '<div class="page-hero hero-cap"><div><span class="hero-ikon">🏅</span><h1>Ketercapaian</h1><p>Centang jenis soal yang sudah kamu kuasai. Hanya jenis yang masuk kisi-kisi 674.</p></div>' +
       pring(pAll, '<b>' + all.k + '</b><small>dari ' + all.n + ' jenis</small>', 'lg') + '</div>' +
       '<div class="seg">' + segs + '</div>' +
       '<p class="muted small" style="margin:0 0 14px">Tanda <span class="badge ok">siap dicentang?</span> muncul bila kamu sudah mengerjakan ≥10 soal jenis itu dengan ketepatan ≥80%.</p>' +
@@ -88,14 +91,14 @@
     $a.querySelectorAll('input[data-j]').forEach(function (i) {
       i.onchange = function () {
         setCek([i.dataset.j], i.checked);
-        var m = A.jenisById[i.dataset.j], js = A.topikJenis(m.topik), c2 = cek();
+        var m = A.jenisById[i.dataset.j], js = kJenis(m.topik), c2 = cek();
         if (i.checked && js.every(function (j) { return isCek(c2, j.id); })) { A.confetti(); A.toast('🏆 Sub materi ' + A.materiById[m.topik].n + ' tuntas!'); }
         keepScroll(render);
       };
     });
     $a.querySelectorAll('input[data-t]').forEach(function (i) {
       i.onchange = function () {
-        setCek(A.topikJenis(i.dataset.t).map(function (j) { return j.id; }), i.checked);
+        setCek(kJenis(i.dataset.t).map(function (j) { return j.id; }), i.checked);
         if (i.checked) { A.confetti(); A.toast('🏆 Sub materi ditandai tuntas'); }
         keepScroll(render);
       };

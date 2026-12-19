@@ -41,15 +41,15 @@
     }
     var nTopik = SKD.materi.length, nJenis = SKD.jenis.length, cap = A.capaianRingkas();
     var tiles = '<div class="grid g2 tiles stagger">' +
-      tile(2, '#/materi', '📚', 'Jenis Soal', 'Penjelasan tiap jenis, cara cepat, trik, dan jebakan.', 't-materi', nTopik + ' topik · ' + nJenis + ' jenis') +
-      tile(3, '#/latihan', '✏️', 'Latihan Soal', 'Satu soal per halaman, langsung tahu benar atau salah.', 't-latihan', ls.done + ' dikerjakan' + (ls.acc == null ? '' : ' · ' + ls.acc + '% tepat')) +
-      tile(4, '#/paket', '🎯', 'Try Out', 'Simulasi CAT 100 menit dengan 110 soal.', 't-paket', A.availablePaket().length + ' paket' + (n ? ' · terbaik ' + best : '')) +
-      tile(5, '#/panduan', '🧭', 'Panduan', 'Aturan, ambang batas, dan strategi per bagian.', 't-panduan', 'TWK · TIU · TKP') +
-      tile(6, '#/capaian', '🏅', 'Ketercapaian', 'Centang jenis soal dan sub materi yang sudah kamu kuasai.', 't-capaian wide', cap.k + '/' + cap.n + ' jenis dikuasai · ' + (cap.n ? Math.round(cap.k / cap.n * 100) : 0) + '%') + '</div>';
+      tile(3, '#/materi', '📚', 'Jenis Soal', 'Penjelasan tiap jenis, cara cepat, trik, dan jebakan.', 't-materi', nTopik + ' topik · ' + nJenis + ' jenis') +
+      tile(4, '#/latihan', '✏️', 'Latihan Soal', 'Satu soal per halaman, langsung tahu benar atau salah.', 't-latihan', ls.done + ' dikerjakan' + (ls.acc == null ? '' : ' · ' + ls.acc + '% tepat')) +
+      tile(5, '#/paket', '🎯', 'Try Out', 'Simulasi CAT 100 menit dengan 110 soal.', 't-paket', A.availablePaket().length + ' paket' + (n ? ' · terbaik ' + best : '')) +
+      tile(6, '#/panduan', '🧭', 'Panduan', 'Aturan, ambang batas, dan strategi per bagian.', 't-panduan', 'TWK · TIU · TKP') + '</div>';
 
+    var capTile = tile(2, '#/capaian', '🏅', 'Ketercapaian', 'Centang jenis soal dan sub materi yang sudah kamu kuasai.', 't-capaian cap-tile', cap.k + '/' + cap.n + ' jenis dikuasai · ' + (cap.n ? Math.round(cap.k / cap.n * 100) : 0) + '%');
     var hari = new Date().getHours(), sapa = hari < 11 ? 'Selamat pagi' : hari < 15 ? 'Selamat siang' : hari < 19 ? 'Selamat sore' : 'Selamat malam';
     $a.innerHTML = '<div class="page-hero hero-home"><div><span class="hero-ikon">👋</span><h1>' + sapa + '!</h1><p>' + (ls.streak ? 'Kamu sudah ' + ls.streak + ' hari beruntun berlatih. Pertahankan!' : 'Latihan sedikit tiap hari lebih ampuh daripada maraton semalam.') + '</p></div>' + A.countdownHtml() + '</div>' +
-      resume + status + '<div class="kotak-gap"></div>' + tiles + A.footer();
+      resume + status + '<div class="kotak-gap"></div>' + capTile + '<div class="kotak-gap"></div>' + tiles + A.footer();
     A.bindCountdown();
     var d = document.getElementById('dropActive');
     if (d) d.onclick = function () { A.confirmBox('Buang sesi?', 'Jawaban pada sesi ini akan hilang.', 'Buang', function () { A.dropActive(); A.route(); }, true); };

@@ -581,3 +581,21 @@ a.card:active{transform:translateY(-1px) scale(.99)}
 .exam-head{border-radius:20px}
 .app.tenang>*,.app.tenang .stagger>*{animation:none}
 @media (max-width:560px){.hero-cap{flex-wrap:nowrap;gap:12px}.hero-cap>div:first-child{min-width:0}.hero-cap p{font-size:.85rem}.pring.lg{--s:92px}.pring.lg>div{width:72px;height:72px}.pring.lg b{font-size:1.5rem}.pring.lg small{font-size:.6rem}}
+/* Beranda ringkas: kotak sapaan kecil, kartu Ketercapaian melebar di bawah Status */
+.hero-home{padding:16px 22px;border-radius:24px;gap:12px;margin-bottom:14px}
+.hero-home .hero-ikon{display:none}
+.hero-home h1{font-size:1.35rem;margin:0 0 2px}
+.hero-home p{font-size:.88rem}
+.hero-home::after{width:170px;height:160px;top:-60px}
+.hero-home::before{display:none}
+.hero-home .cd{min-width:0;padding:8px 16px;border-radius:18px}
+.hero-home .cd-angka{font-size:2rem}
+.hero-home .cd b{font-size:.9rem}
+.hero-home .cd small{margin-top:4px;font-size:.66rem}
+@media (max-width:560px){.hero-home{padding:14px 16px;gap:10px}.hero-home .cd{padding:8px 12px}.hero-home .cd-angka{font-size:1.8rem}}
+.cap-tile{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"top h m" "top p m";align-items:center;column-gap:16px;row-gap:2px;padding:16px 20px}
+.cap-tile .tile-top{grid-area:top;gap:10px}
+.cap-tile h3{grid-area:h;margin:0}
+.cap-tile p{grid-area:p}
+.cap-tile .tile-metrik{grid-area:m;margin:0;align-self:center}
+@media (max-width:600px){.cap-tile{grid-template-columns:auto 1fr;grid-template-areas:"top h" "top p" "top m"}.cap-tile .tile-top{flex-direction:column}.cap-tile .tile-metrik{justify-self:start;margin-top:6px}}
