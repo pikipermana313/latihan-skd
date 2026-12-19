@@ -81,6 +81,7 @@
   function setNav(name) {
     document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('active', a.dataset.nav === name); });
     document.getElementById('nav').classList.remove('open');
+    document.body.dataset.page = name;
   }
   function footer() { return '<div class="footer">Latihan SKD CPNS · soal ditulis ulang dari pola try out & simulasi CAT BKN, ditambah soal prediksi. Bukan situs resmi BKN.<br>Data riwayat tersimpan hanya di browser ini.</div>'; }
 
@@ -349,7 +350,7 @@
   var P = {};   // halaman tambahan dari berkas lain: P.home, P.materi, P.latihan
   function route() {
     var hs = location.hash || '#/', parts = hs.slice(2).split('/');
-    clearInterval(timerId); document.body.classList.remove('exam-mode'); closeModal();
+    clearInterval(timerId); document.body.classList.remove('exam-mode'); closeModal(); $app.classList.remove('tenang');
     if (P.leave) { P.leave(); }
     switch (parts[0]) {
       case 'ujian': return renderExam();
@@ -359,6 +360,7 @@
       case 'panduan': return pagePanduan();
       case 'materi': return P.materi(parts[1], parts[2]);
       case 'latihan': return P.latihan(parts[1], parts[2]);
+      case 'capaian': return P.capaian();
       case 'hasil': return pageHasil(parts[1]);
       case 'bahas': return pageBahas(parts[1]);
       default: window.scrollTo({ top: 0 }); return P.home();

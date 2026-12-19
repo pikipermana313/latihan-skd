@@ -7,6 +7,8 @@
     return '<div class="bar thick"><span style="width:' + Math.min(100, (v || 0) / max * 100) + '%;background:var(--' + bg.toLowerCase() + ')"></span><i class="pg" style="left:' + (pg / max * 100) + '%"></i></div>';
   }
 
+  function bar2(s) { var p = s.n ? Math.round(s.done / s.n * 100) : 0; return '<div class="bar"><span style="width:' + p + '%"></span></div>' + A.pctHtml(s); }
+
   /* ================= BERANDA ================= */
   function pageHome() {
     A.setNav('home');
@@ -37,16 +39,18 @@
     function tile(no, href, ikon, judul, isi, cls, metrik) {
       return '<a class="card tile ' + cls + '" href="' + href + '"><div class="tile-top"><span class="kotak-no">' + no + '</span><span class="tile-ikon">' + ikon + '</span></div><h3>' + judul + '</h3><p class="muted small">' + isi + '</p><span class="tile-metrik">' + metrik + '</span></a>';
     }
-    var nTopik = SKD.materi.length, nJenis = SKD.jenis.length;
+    var nTopik = SKD.materi.length, nJenis = SKD.jenis.length, cap = A.capaianRingkas();
     var tiles = '<div class="grid g2 tiles stagger">' +
       tile(2, '#/materi', '📚', 'Jenis Soal', 'Penjelasan tiap jenis, cara cepat, trik, dan jebakan.', 't-materi', nTopik + ' topik · ' + nJenis + ' jenis') +
       tile(3, '#/latihan', '✏️', 'Latihan Soal', 'Satu soal per halaman, langsung tahu benar atau salah.', 't-latihan', ls.done + ' dikerjakan' + (ls.acc == null ? '' : ' · ' + ls.acc + '% tepat')) +
       tile(4, '#/paket', '🎯', 'Try Out', 'Simulasi CAT 100 menit dengan 110 soal.', 't-paket', A.availablePaket().length + ' paket' + (n ? ' · terbaik ' + best : '')) +
-      tile(5, '#/panduan', '🧭', 'Panduan', 'Aturan, ambang batas, dan strategi per bagian.', 't-panduan', 'TWK · TIU · TKP') + '</div>';
+      tile(5, '#/panduan', '🧭', 'Panduan', 'Aturan, ambang batas, dan strategi per bagian.', 't-panduan', 'TWK · TIU · TKP') +
+      tile(6, '#/capaian', '🏅', 'Ketercapaian', 'Centang jenis soal dan sub materi yang sudah kamu kuasai.', 't-capaian wide', cap.k + '/' + cap.n + ' jenis dikuasai · ' + (cap.n ? Math.round(cap.k / cap.n * 100) : 0) + '%') + '</div>';
 
     var hari = new Date().getHours(), sapa = hari < 11 ? 'Selamat pagi' : hari < 15 ? 'Selamat siang' : hari < 19 ? 'Selamat sore' : 'Selamat malam';
-    $a.innerHTML = '<div class="page-hero hero-home"><div><span class="hero-ikon">👋</span><h1>' + sapa + '!</h1><p>' + (ls.streak ? 'Kamu sudah ' + ls.streak + ' hari beruntun berlatih. Pertahankan!' : 'Latihan sedikit tiap hari lebih ampuh daripada maraton semalam.') + '</p></div></div>' +
+    $a.innerHTML = '<div class="page-hero hero-home"><div><span class="hero-ikon">👋</span><h1>' + sapa + '!</h1><p>' + (ls.streak ? 'Kamu sudah ' + ls.streak + ' hari beruntun berlatih. Pertahankan!' : 'Latihan sedikit tiap hari lebih ampuh daripada maraton semalam.') + '</p></div>' + A.countdownHtml() + '</div>' +
       resume + status + '<div class="kotak-gap"></div>' + tiles + A.footer();
+    A.bindCountdown();
     var d = document.getElementById('dropActive');
     if (d) d.onclick = function () { A.confirmBox('Buang sesi?', 'Jawaban pada sesi ini akan hilang.', 'Buang', function () { A.dropActive(); A.route(); }, true); };
   }
@@ -63,7 +67,7 @@
       var list = SKD.materi.filter(function (x) { return x.b === MST.b && (!MST.kisi || x.kisi); });
       var card = function (x) {
         var js = A.topikJenis(x.id);
-        return '<a class="card topik-card b-' + x.b + '" href="#/materi/' + x.id + '"><div class="tc-head"><span class="tc-ikon">' + A.ikon(x.id) + '</span><div><h3>' + h(x.n) + '</h3><div>' + kisiBadge(x) + '</div></div></div><p class="muted small">' + x.apa + '</p><div class="tc-foot"><span class="small muted">' + js.length + ' jenis soal</span><b class="small">Pelajari →</b></div></a>';
+        return '<a class="card topik-card b-' + x.b + '" href="#/materi/' + x.id + '"><div class="tc-head"><span class="tc-ikon">' + A.ikon(x.id) + '</span><div><h3>' + h(x.n) + '</h3><div>' + kisiBadge(x) + '</div></div></div><p class="muted small">' + x.apa + '</p><div class="tc-foot"><span class="small muted">' + js.length + ' jenis soal</span><b class="small">Pelajari →</b></div>' + bar2(A.topikStat(x.id)) + '</a>';
       };
       $a.innerHTML = '<div class="page-hero hero-materi"><div><span class="hero-ikon">📚</span><h1>Jenis Soal</h1><p>Kenali tiap jenis soal, pelajari cara cepatnya, lalu latih di kotak Latihan Soal.</p></div></div>' +
         '<div class="seg">' + SEC.map(function (b) { return '<button class="seg-b b-' + b + (MST.b === b ? ' on' : '') + '" data-sec="' + b + '">' + A.ikonB[b] + ' ' + b + '</button>'; }).join('') + '</div>' +
@@ -71,13 +75,14 @@
         '<p class="muted small" style="margin:10px 0 14px">' + SEC_NAME[MST.b] + '</p>' + A.gridTopik(MST.b, list, card) + A.footer();
       $a.querySelectorAll('[data-sec]').forEach(function (b) { b.onclick = function () { MST.b = b.dataset.sec; pageMateri(); }; });
       document.getElementById('onlyKisi').onchange = function () { MST.kisi = this.checked; pageMateri(); };
+      A.ensureSec(MST.b, function (baru) { if (baru && location.hash === '#/materi') { A.root().classList.add('tenang'); pageMateri(); } });
       return;
     }
     MST.b = m.b;
     var js = A.topikJenis(m.id);
     var jenisHtml = js.map(function (j) {
       var st = A.jenisStat(j.id), open = jid === j.id ? ' open' : '';
-      return '<details class="card jenis-det b-' + m.b + '" id="jn-' + j.id + '"' + open + '><summary><span class="jd-n">' + h(j.n) + ' ' + kisiBadge({ kisi: m.kisi && !j.lama }) + '</span><span class="badge">' + st.n + ' soal</span></summary>' +
+      return '<details class="card jenis-det b-' + m.b + '" id="jn-' + j.id + '"' + open + '><summary><span class="jd-n">' + h(j.n) + ' ' + kisiBadge({ kisi: m.kisi && !j.lama }) + '</span><span class="badge">' + (st.n ? Math.round(st.done / st.n * 100) + '% dikerjakan · ' : '') + st.n + ' soal</span></summary>' +
         '<div class="jd-body"><p>' + h(j.ciri) + '</p>' + daftar('Cara mengerjakan', '🪜', j.cara, 'cara') + daftar('Trik dan rumus cepat', '⚡', j.trik, 'trik') +
         (j.contoh ? '<div class="blok contoh"><h4>📝 Contoh singkat</h4><p>' + j.contoh + '</p></div>' : '') +
         '<div class="btn-row">' + (st.n ? '<a class="btn primary" href="#/latihan/' + j.id + '">✏️ Latihan jenis ini</a>' : '<span class="badge warn">soal latihan segera hadir</span>') + '</div></div></details>';
@@ -89,6 +94,8 @@
       '<div class="section-title"><h2>Jenis-jenis soal (' + js.length + ')</h2><span class="muted small">ketuk untuk membuka</span></div><div class="stack">' + jenisHtml + '</div>' + A.footer();
     if (jid) { var el = document.getElementById('jn-' + jid); if (el && el.scrollIntoView) setTimeout(function () { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 80); }
     else window.scrollTo({ top: 0 });
+    var hs = location.hash;
+    A.ensureSec(m.b, function (baru) { if (baru && location.hash === hs) { A.root().classList.add('tenang'); var y = window.scrollY; pageMateri(tid, jid); window.scrollTo(0, y); } });
   }
 
   A.P.home = pageHome; A.P.materi = pageMateri;

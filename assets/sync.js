@@ -6,7 +6,7 @@
   'use strict';
   var URL_ = 'https://zzdtqwxtdelfittsdlmc.supabase.co';
   var KEY = 'sb_publishable_Bxl5v0ftr2JkmT-crl8CpA_vAs3P2ZV';   // kunci publik (aman di sisi klien)
-  var KEYS = ['skd-history', 'skd-active', 'skd-lat', 'skd-lat-meta', 'skd-hclr'];
+  var KEYS = ['skd-history', 'skd-active', 'skd-lat', 'skd-lat-meta', 'skd-hclr', 'skd-cek', 'skd-tgl'];
   var A = window.SKDApp, h = A.h;
 
   function get(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -44,7 +44,7 @@
 
   /* ---------- Gabung data dua perangkat ---------- */
   function localData() {
-    return { v: 1, h: get('skd-history', []), a: get('skd-active', null), l: get('skd-lat', {}), m: get('skd-lat-meta', { days: {} }), c: get('skd-hclr', 0), ta: ts['skd-active'] || 0 };
+    return { v: 1, h: get('skd-history', []), a: get('skd-active', null), l: get('skd-lat', {}), m: get('skd-lat-meta', { days: {} }), c: get('skd-hclr', 0), k: get('skd-cek', {}), t: get('skd-tgl', null), ta: ts['skd-active'] || 0 };
   }
   function merge(x, y) {
     x = x || {}; y = y || {};
@@ -58,16 +58,20 @@
     var days = {}, dx = (x.m && x.m.days) || {}, dy = (y.m && y.m.days) || {};
     Object.keys(dx).concat(Object.keys(dy)).forEach(function (d) { days[d] = Math.max(dx[d] || 0, dy[d] || 0); });
     var ks = Object.keys(days).sort(); while (ks.length > 120) delete days[ks.shift()];
+    var k = {}, kx = x.k || {}, ky = y.k || {};       // centang ketercapaian: per jenis, yang terbaru menang
+    Object.keys(kx).forEach(function (j) { k[j] = kx[j]; });
+    Object.keys(ky).forEach(function (j) { if (!k[j] || (ky[j][1] || 0) > (k[j][1] || 0)) k[j] = ky[j]; });
+    var t = x.t || null; if (y.t && (!t || (y.t[1] || 0) > (t[1] || 0))) t = y.t;   // tanggal SKD
     var useX = (x.ta || 0) >= (y.ta || 0), a = useX ? x.a : y.a;
     if (a && byId[a.id]) a = null;          // sesi itu sudah selesai di perangkat lain
-    return { v: 1, h: hist, a: a || null, l: l, m: { days: days }, c: c, ta: Math.max(x.ta || 0, y.ta || 0) };
+    return { v: 1, h: hist, a: a || null, l: l, m: { days: days }, c: c, k: k, t: t, ta: Math.max(x.ta || 0, y.ta || 0) };
   }
   function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   function applyLocal(d) {
     var before = localData();
-    put('skd-history', d.h); put('skd-active', d.a); put('skd-lat', d.l); put('skd-lat-meta', d.m); put('skd-hclr', d.c || 0);
+    put('skd-history', d.h); put('skd-active', d.a); put('skd-lat', d.l); put('skd-lat-meta', d.m); put('skd-hclr', d.c || 0); put('skd-cek', d.k || {}); put('skd-tgl', d.t || null);
     ts['skd-active'] = d.ta || 0; put('skd-sync-ts', ts);
-    var changed = !same(before.h, d.h) || !same(before.a, d.a) || !same(before.l, d.l) || !same(before.m, d.m);
+    var changed = !same(before.h, d.h) || !same(before.a, d.a) || !same(before.l, d.l) || !same(before.m, d.m) || !same(before.k, d.k || {}) || !same(before.t, d.t || null);
     if (changed && A.reloadLocal) A.reloadLocal();
     return changed;
   }

@@ -51,6 +51,11 @@
     return { done: done, acc: done ? Math.round(sum / done * 100) : null, streak: streak(), today: meta.days[dayKey(0)] || 0, weak: weak, total: total, wrong: wrongRefs().length };
   };
   A.jenisStat = jenisStat; A.topikStat = topikStat; A.topikJenis = topikJenis; A.lvCount = lvCount;
+  /* Persentase soal dikerjakan, dipakai di kartu sub materi dan jenis */
+  A.pctHtml = function (s) {
+    var p = s.n ? Math.round(s.done / s.n * 100) : 0;
+    return '<span class="pct"><b>' + p + '%</b> dikerjakan <span class="muted">· ' + s.done + '/' + s.n + '</span></span>';
+  };
 
   /* ---------- Berkas soal per jenis (Tahap B) ---------- */
   var loaded = {};
@@ -103,7 +108,7 @@
     var card = function (m) {
       var js = topikJenis(m.id), s = topikStat(m.id), pr = s.n ? Math.round(s.done / s.n * 100) : 0;
       return '<a class="card topik-card b-' + m.b + '" href="#/latihan/' + m.id + '"><div class="tc-head"><span class="tc-ikon">' + A.ikon(m.id) + '</span><div><h3>' + h(m.n) + '</h3><div>' + kisiBadge(m.kisi) + '</div><span class="muted small">' + js.length + ' jenis soal · ' + s.n + ' soal</span></div></div>' + bar(pr) +
-        '<div class="tc-foot"><span class="small muted">' + s.done + ' dikerjakan</span>' + accBadge(s) + '</div></a>';
+        '<div class="tc-foot">' + A.pctHtml(s) + accBadge(s) + '</div></a>';
     };
     $a.innerHTML = '<div class="page-hero hero-lat"><div><span class="hero-ikon">✏️</span><h1>Latihan Soal</h1><p>Satu soal per halaman. Jawab, langsung tahu benar atau salah beserta alasannya.</p></div>' +
       '<div class="hero-stats"><div><b>' + st.done + '</b><span>soal dikerjakan</span></div><div><b>' + (st.acc == null ? '–' : st.acc + '%') + '</b><span>ketepatan</span></div><div><b>' + st.streak + '🔥</b><span>hari beruntun</span></div></div></div>' +
@@ -112,6 +117,7 @@
       A.gridTopik(ST.b, topiks, card) +
       '<a class="card salah-card" href="#/latihan/salah"><span class="tc-ikon">🔁</span><div style="flex:1"><h3 style="margin:0">Soal yang pernah salah</h3><span class="muted small">' + (st.wrong ? 'Ada ' + st.wrong + ' soal untuk diulang sampai benar.' : 'Belum ada. Soal yang salah akan terkumpul di sini.') + '</span></div><b class="small">' + (st.wrong ? 'Ulangi →' : '') + '</b></a>' + A.footer();
     $a.querySelectorAll('[data-b]').forEach(function (b) { b.onclick = function () { ST.b = b.dataset.b; pageUtama(); }; });
+    A.ensureSec(ST.b, function (baru) { if (baru && location.hash === '#/latihan') { A.root().classList.add('tenang'); pageUtama(); } });
   }
 
   function pageTopik(tid) {
@@ -130,7 +136,7 @@
     var rows = js.map(function (j) {
       var js2 = jenisStat(j.id), lc = lvCount(j.id), pr = js2.n ? Math.round(js2.done / js2.n * 100) : 0;
       return '<div class="card jenis-row b-' + m.b + '"><div class="jr-main"><h3>' + h(j.n) + ' ' + kisiBadge(m.kisi && !j.lama) + '</h3><p class="muted small">' + h(j.ciri) + '</p>' +
-        '<div class="jr-meta"><span class="badge">' + js2.n + ' soal</span>' + (lc.setara ? '<span class="badge">Setara ' + lc.setara + '</span>' : '') + (lc.sulit ? '<span class="badge bad">Sulit ' + lc.sulit + '</span>' : '') + accBadge(js2) + '</div>' + bar(pr) + '</div>' +
+        '<div class="jr-meta"><span class="badge">' + js2.n + ' soal</span>' + (lc.setara ? '<span class="badge">Setara ' + lc.setara + '</span>' : '') + (lc.sulit ? '<span class="badge bad">Sulit ' + lc.sulit + '</span>' : '') + accBadge(js2) + '</div>' + bar(pr) + '<div class="jr-pct">' + A.pctHtml(js2) + '</div></div>' +
         '<div class="jr-act">' + (js2.n ? '<a class="btn primary" href="#/latihan/' + j.id + '">Latihan</a>' : '<span class="badge warn">segera hadir</span>') + '<a class="btn" href="#/materi/' + m.id + '/' + j.id + '">📖 Cara cepat</a></div></div>';
     }).join('');
     $a.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/latihan">← Latihan Soal</a><a class="btn sm" href="#/materi/' + m.id + '">📖 Baca materi topik ini</a></div>' +
@@ -150,6 +156,12 @@
   }
   function srcRefs(id, lv) { var r = []; mixJenis(id).forEach(function (j) { r = r.concat(jenisRefs(j.id, lv)); }); return r; }
   function ensureAll(js, cb) { var n = js.length; if (!n) return cb(); js.forEach(function (j) { ensure(j.id, function () { if (--n === 0) cb(); }); }); }
+  /* Muat semua berkas soal satu bagian (supaya persentase akurat). cb(true) bila ada yang baru dimuat. */
+  A.ensureSec = function (b, cb) {
+    var js = SKD.jenis.filter(function (j) { var m = MBY[j.topik]; return m && m.b === b && SKD.jenisBerkas[j.id] && !loaded[j.id]; });
+    if (!js.length) return cb(false);
+    ensureAll(js, function () { cb(true); });
+  };
   /* Campuran: soal diambil bergiliran dari tiap jenis supaya merata, lalu diacak. */
   function pickSrc(id, lv, mode, n) {
     var js = mixJenis(id);
