@@ -599,3 +599,18 @@ a.card:active{transform:translateY(-1px) scale(.99)}
 .cap-tile p{grid-area:p}
 .cap-tile .tile-metrik{grid-area:m;margin:0;align-self:center}
 @media (max-width:600px){.cap-tile{grid-template-columns:auto 1fr;grid-template-areas:"top h" "top p" "top m"}.cap-tile .tile-top{flex-direction:column}.cap-tile .tile-metrik{justify-self:start;margin-top:6px}}
+/* Kotak judul halaman ringkas (semua halaman) */
+.page-hero{padding:16px 22px;border-radius:22px;gap:12px;margin-bottom:14px;box-shadow:0 12px 28px -18px color-mix(in srgb,var(--primary) 60%,transparent)}
+.page-hero h1{font-size:1.35rem;margin:2px 0 2px}
+.page-hero p{font-size:.88rem}
+.page-hero::after{width:170px;height:160px;top:-60px;right:-40px}
+.page-hero::before{display:none}
+.page-hero .hero-ikon{font-size:1.5rem;margin:0 6px 0 0;vertical-align:middle}
+.page-hero .badge{font-size:.68rem;padding:2px 8px}
+.hero-stats{gap:8px}
+.hero-stats>div{padding:6px 12px;min-width:76px;border-radius:14px}
+.hero-stats b{font-size:1.1rem}
+.hero-stats span{font-size:.7rem}
+.hero-cap .pring.lg{--s:84px}.hero-cap .pring.lg>div{width:66px;height:66px}.hero-cap .pring.lg b{font-size:1.35rem}
+@media (max-width:560px){.page-hero{padding:14px 16px;gap:10px;border-radius:20px}.page-hero h1{font-size:1.2rem}.page-hero p{font-size:.82rem}.hero-cap .pring.lg{--s:72px}.hero-cap .pring.lg>div{width:56px;height:56px}.hero-cap .pring.lg b{font-size:1.15rem}}
+.page-hero .hero-ikon+h1{display:inline-block;vertical-align:middle;margin:0}
