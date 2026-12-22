@@ -5,7 +5,7 @@
 (function () {
   var TWK_T = { 'Nasionalisme': 'nasionalisme', 'Integritas': 'integritas', 'Bela Negara': 'bela-negara', 'Pilar Negara': 'konsensus', 'Bahasa Indonesia': 'bahasa' };
   var TKP_T = { 'Pelayanan publik': 'pelayanan', 'Jejaring kerja': 'jejaring', 'Sosial budaya': 'sosbud', 'Teknologi informasi': 'tik', 'Profesionalisme': 'profesionalisme', 'Anti-radikalisme': 'antiradikal' };
-  var TIU_T = { 'Silogisme': 'silogisme', 'Penalaran induktif': 'induktif', 'Penalaran analitis': 'analitis', 'Soal cerita': 'cerita', 'Analogi': 'analogi-kata', 'Penalaran verbal': 'verbal', 'Kecukupan data': 'kecukupan' };
+  var TIU_T = { 'Silogisme': 'silogisme', 'Logika': 'silogisme', 'Penalaran induktif': 'induktif', 'Penalaran analitis': 'analitis', 'Soal cerita': 'cerita', 'Analogi': 'analogi-kata', 'Penalaran verbal': 'verbal', 'Kecukupan data': 'kecukupan' };
   var BATAS = { setara: 30, sulit: 70 };
   var KAJI_E ={ 'deret': 1, 'deret-huruf': 1, 'fig-serial': 1, 'fig-analogi': 1, 'fig-matriks': 1, 'berhitung': 1, 'perbandingan': 1 };
 
@@ -24,6 +24,15 @@
   }
   var cacheRe = {};
   function re(src) { return cacheRe[src] || (cacheRe[src] = new RegExp(src, 'i')); }
+
+  /* Id jenis untuk satu soal: tanda q.j (bila ada), nama berkas jenis, atau kata kunci. */
+  SKD.jenisSoal = function (ref) {
+    var sid = ref.split(':')[0], q = (SKD.soal[sid] || [])[+ref.split(':')[1]];
+    if (sid.indexOf('j-') === 0) return sid.slice(2);
+    if (!q) return null;
+    if (q.j) return q.j;
+    var j = jenisOf(q, topikOf(q, sid)); return j ? j.id : null;
+  };
 
   function jenisOf(q, topik) {
     var list = SKD.jenis.filter(function (j) { return j.topik === topik; });
@@ -45,7 +54,7 @@
       (SKD.soal[sid] || []).forEach(function (q, i) {
         var j;
         if (isJ) j = SKD.jenis.filter(function (x) { return x.id === sid.slice(2); })[0];
-        else j = jenisOf(q, topikOf(q, sid));
+        else j = (q.j && SKD.jenis.filter(function (x) { return x.id === q.j; })[0]) || jenisOf(q, topikOf(q, sid));
         if (!j) return;
         pool[j.id].push({ ref: sid + ':' + i, pr: isJ ? 0 : (sid.indexOf('lat-') === 0 ? 1 : 2), lv: isJ ? (q.lv || 'setara') : (sid.indexOf('lat-') === 0 ? 'setara' : (packLv[sid] || 'setara')) });
       });

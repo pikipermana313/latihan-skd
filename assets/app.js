@@ -94,10 +94,27 @@
     if (active) confirmBox('Ada sesi yang belum selesai', 'Sesi "' + h(active.title) + '" akan dihapus jika kamu memulai sesi baru.', 'Mulai baru', start, true);
     else start();
   }
+  /* Lama melihat tiap soal: active.tm[nomor] = milidetik. Tidak berjalan saat dijeda, saat tab tersembunyi,
+     atau setelah pembahasan muncul (Mode Latihan). */
+  var tampil = 0;
+  function catat() {
+    if (active && tampil && !(active.mode === 'latihan' && active.ans[active.cur] != null)) {
+      active.tm = active.tm || {}; active.tm[active.cur] = (active.tm[active.cur] || 0) + Date.now() - tampil;
+    }
+    tampil = 0;
+  }
+  function mulaiCatat() { tampil = document.hidden ? 0 : Date.now(); }
+  document.addEventListener('visibilitychange', function () {
+    if (!active || location.hash !== '#/ujian') return;
+    if (document.hidden) { catat(); saveActive(); } else if (!active.paused && !tampil) mulaiCatat();
+  });
+  window.addEventListener('pagehide', function () { if (active && tampil) { catat(); saveActive(); } });
+  function detikRec(tm) { var o = {}; Object.keys(tm || {}).forEach(function (i) { o[i] = Math.max(1, Math.round(tm[i] / 1000)); }); return o; }
   function finishSession() {
     if (!active) return;
+    catat();
     var sc = score(active.refs, active.ans), full = isFull(active.refs);
-    var rec = { id: active.id, date: Date.now(), mode: active.mode, title: active.title, pid: active.pid, refs: active.refs, ans: active.ans, ragu: active.ragu, dur: Date.now() - active.start,
+    var rec = { id: active.id, date: Date.now(), mode: active.mode, title: active.title, pid: active.pid, refs: active.refs, ans: active.ans, ragu: active.ragu, tm: detikRec(active.tm), dur: Date.now() - active.start,
       sc: { TWK: sc.sec.TWK.skor, TIU: sc.sec.TIU.skor, TKP: sc.sec.TKP.skor, total: sc.total }, full: full, lulus: full ? lulus(sc, pgOf(active.pid)) : null };
     history.unshift(rec); if (history.length > 60) history.length = 60;
     save('skd-history', history); active = null; save('skd-active', null);
@@ -108,11 +125,12 @@
   function renderExam() {
     if (!active) { location.hash = '#/'; return; }
     document.body.classList.add('exam-mode');
+    catat();
     var s = active, n = s.refs.length;
     if (s.paused) { var jd = Date.now() - s.pausedAt; s.deadline = Date.now() + s.sisa; s.start += jd; s.paused = false; delete s.sisa; delete s.pausedAt; saveActive(); }
     if (s.cur >= n) s.cur = n - 1;
     var q = Q(s.refs[s.cur]), a = s.ans[s.cur], latihan = s.mode === 'latihan', revealed = latihan && a != null;
-    s.seen[s.cur] = 1;
+    s.seen[s.cur] = 1; mulaiCatat();
     var answered = Object.keys(s.ans).length;
 
     var opts = q.o.map(function (o, i) {
@@ -170,6 +188,7 @@
     if ((el = document.getElementById('nextBtn'))) el.onclick = function () { go(s.cur + 1); };
     if ((el = document.getElementById('raguBtn'))) el.onclick = toggleRagu;
     document.getElementById('exitBtn').onclick = function () {
+      catat();
       if (s.deadline) { s.sisa = Math.max(1000, s.deadline - Date.now()); s.pausedAt = Date.now(); s.paused = true; clearInterval(timerId); saveActive(); location.hash = '#/'; toast('Try Out dijeda. Sisa waktu ' + fmtTime(s.sisa) + ' tersimpan; lanjutkan dari Beranda.'); }
       else { saveActive(); location.hash = '#/'; toast('Sesi disimpan. Lanjutkan kapan saja dari Beranda.'); }
     };
@@ -188,11 +207,12 @@
   }
   function choose(Lt) {
     var s = active; if (s.mode === 'latihan' && s.ans[s.cur] != null) return;
+    catat();
     if (s.mode === 'simulasi' && s.ans[s.cur] === Lt) delete s.ans[s.cur]; else s.ans[s.cur] = Lt;
     saveActive(); renderExam();
   }
   function toggleRagu() { var s = active; if (s.ragu[s.cur]) delete s.ragu[s.cur]; else s.ragu[s.cur] = 1; saveActive(); renderExam(); }
-  function go(i) { if (i < 0 || i >= active.refs.length) return; active.cur = i; saveActive(); renderExam(); }
+  function go(i) { if (i < 0 || i >= active.refs.length) return; catat(); active.cur = i; saveActive(); renderExam(); }
   function askFinish() {
     var n = active.refs.length, ans = Object.keys(active.ans).length, rg = Object.keys(active.ragu).length;
     var info = 'Terjawab <b>' + ans + '</b> dari ' + n + ' soal.' + (n - ans ? ' <b>' + (n - ans) + '</b> soal belum dijawab (nilai 0).' : '') + (rg ? ' Ada <b>' + rg + '</b> soal ditandai ragu-ragu.' : '');
@@ -252,8 +272,6 @@
       var pgLine = full ? '<div class="bar" style="margin-top:10px"><span style="width:' + (s.skor / s.max * 100) + '%;background:' + color + '"></span><i class="pg" style="left:' + (PG[b] / s.max * 100) + '%"></i></div><div class="small muted" style="margin-top:4px">Ambang batas ' + PG[b] + ' · ' + (s.skor >= PG[b] ? '<b style="color:var(--ok)">Memenuhi</b>' : '<b style="color:var(--bad)">Kurang ' + (PG[b] - s.skor) + '</b>') + '</div>' : '';
       return '<div class="card"><div class="sec-score">' + ring(s.skor, s.max, '/ ' + s.max, color) + '<div><span class="badge ' + b + '">' + b + '</span><div style="margin-top:6px" class="small">' + (b === 'TKP' ? 'Poin 5: <b>' + s.benar + '</b> · lainnya: ' + s.salah : 'Benar <b>' + s.benar + '</b> · Salah ' + s.salah) + ' · Kosong ' + s.kosong + '</div></div></div>' + pgLine + '</div>';
     }).join('');
-    var topics = Object.keys(sc.topic).map(function (k) { return sc.topic[k]; }).sort(function (a, b) { return a.got / a.max - b.got / b.max; });
-    var trows = topics.map(function (t) { var p = Math.round(t.got / t.max * 100); return '<tr><td><span class="badge ' + t.b + '">' + t.b + '</span> ' + h(t.t) + '</td><td>' + t.n + '</td><td style="min-width:160px"><div class="bar"><span style="width:' + p + '%;background:' + (p >= 70 ? 'var(--ok)' : p >= 50 ? 'var(--warn)' : 'var(--bad)') + '"></span></div></td><td><b>' + p + '%</b></td><td><button class="btn sm" data-lt="' + t.b + '|' + h(t.t) + '">Latih</button></td></tr>'; }).join('');
     var verdict = full ? '<div class="lulus ' + (r.lulus ? 'y' : 'n') + '">' + (r.lulus ? '✔ Memenuhi ambang batas SKD' : '✘ Belum memenuhi ambang batas') + '</div>' : '';
     var tips = '';
     if (full && !r.lulus) {
@@ -263,15 +281,11 @@
     $app.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/">← Beranda</a></div>' +
       '<div class="card" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><div><div class="muted small">' + h(r.title) + ' · ' + fmtDate(r.date) + ' · ' + fmtTime(r.dur) + '</div><div class="score-big">' + sc.total + ' <span class="muted" style="font-size:1.2rem">/ ' + (sc.sec.TWK.max + sc.sec.TIU.max + sc.sec.TKP.max) + '</span></div><div style="margin-top:8px">' + verdict + '</div></div>' +
       '<div class="btn-row" style="margin-left:auto"><a class="btn primary" href="#/bahas/' + r.id + '">Lihat pembahasan</a>' + (r.pid ? '<button class="btn" id="again">Ulangi paket</button>' : '') + '</div></div>' + tips +
-      '<div class="grid g3" style="margin-top:16px">' + secCards + '</div>' +
-      '<div class="section-title"><h2>Kekuatan per subtopik</h2><span class="muted small">diurutkan dari yang paling lemah</span></div><div class="card" style="padding:6px 12px;overflow:auto"><table class="tbl"><tr><th>Subtopik</th><th>Soal</th><th>Penguasaan</th><th></th><th></th></tr>' + trows + '</table></div>' + footer();
-    bindLatihTopik();
+      '<div class="grid g3" style="margin-top:16px">' + secCards + '</div>' + (full ? window.SKDAnalisis.tren(r.id) : '') +
+      window.SKDAnalisis.html([r], sc, full ? PG : null) + footer();
+    window.SKDAnalisis.bind($app);
     var ag = document.getElementById('again'); if (ag) ag.onclick = function () { var p = paketById(r.pid); startSession({ mode: r.mode, title: p.nama + ' · ' + p.judul, pid: p.id, refs: refsOf(p.id) }); };
   }
-  function bindLatihTopik() {
-    $app.querySelectorAll('[data-lt]').forEach(function (b) { b.onclick = function () { var x = b.dataset.lt.split('|'); location.hash = '#/latihan/' + (SKD.topikOfT(x[0], x[1]) || ''); }; });
-  }
-
   function pageBahas(id) {
     setNav('');
     var r = findRec(id); if (!r) { $app.innerHTML = '<div class="empty">Data tidak ditemukan.</div>'; return; }
@@ -305,26 +319,13 @@
   function pageAnalisis() {
     setNav('home');
     if (!history.length) { $app.innerHTML = '<h1>Analisis</h1><div class="card empty">Belum ada data. Kerjakan satu paket atau latihan topik dulu, lalu analisis kelemahanmu akan muncul di sini.<div style="margin-top:14px"><a class="btn primary" href="#/paket">Mulai latihan</a></div></div>' + footer(); return; }
-    var agg = {};
-    history.forEach(function (r) { var sc = score(r.refs, r.ans); Object.keys(sc.topic).forEach(function (k) { var t = sc.topic[k], a = agg[k] || (agg[k] = { b: t.b, t: t.t, got: 0, max: 0, n: 0 }); a.got += t.got; a.max += t.max; a.n += t.n; }); });
-    var topics = Object.keys(agg).map(function (k) { return agg[k]; }).sort(function (a, b) { return a.got / a.max - b.got / b.max; });
-    var fulls = history.filter(function (r) { return r.full; }).slice(0, 10).reverse();
-    var trend = '';
-    if (fulls.length) {
-      var W = 640, H = 200, max = 550, step = fulls.length > 1 ? (W - 60) / (fulls.length - 1) : 0;
-      function y(v) { return H - 24 - v / max * (H - 44); }
-      var lines = SEC.map(function (b) { var c = 'var(--' + b.toLowerCase() + ')'; return '<polyline fill="none" stroke="' + c + '" stroke-width="2.5" points="' + fulls.map(function (r, i) { return (40 + i * step) + ',' + y(r.sc[b]); }).join(' ') + '"/>' + fulls.map(function (r, i) { return '<circle cx="' + (40 + i * step) + '" cy="' + y(r.sc[b]) + '" r="3.5" fill="' + c + '"/>'; }).join(''); }).join('');
-      var tot = '<polyline fill="none" stroke="var(--primary)" stroke-width="3" points="' + fulls.map(function (r, i) { return (40 + i * step) + ',' + y(r.sc.total); }).join(' ') + '"/>';
-      var grid = [0, 100, 200, 300, 400, 500].map(function (v) { return '<line x1="34" x2="' + (W - 10) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)"/><text x="28" y="' + (y(v) + 4) + '" font-size="10" text-anchor="end" fill="var(--muted)">' + v + '</text>'; }).join('');
-      trend = '<div class="section-title"><h2>Tren skor try out lengkap</h2><span class="small muted"><b style="color:var(--primary)">━</b> Total <b style="color:var(--twk)">━</b> TWK <b style="color:var(--tiu)">━</b> TIU <b style="color:var(--tkp)">━</b> TKP</span></div><div class="card"><svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto">' + grid + lines + tot + '</svg></div>';
-    }
-    var rows = topics.map(function (t) { var p = Math.round(t.got / t.max * 100); return '<tr><td><span class="badge ' + t.b + '">' + t.b + '</span> ' + h(t.t) + '</td><td>' + t.n + '</td><td style="min-width:160px"><div class="bar"><span style="width:' + p + '%;background:' + (p >= 70 ? 'var(--ok)' : p >= 50 ? 'var(--warn)' : 'var(--bad)') + '"></span></div></td><td><b>' + p + '%</b></td><td><button class="btn sm" data-lt="' + t.b + '|' + h(t.t) + '">Latih</button></td></tr>'; }).join('');
-    var weak = topics.slice(0, 3).map(function (t) { return '<b>' + h(t.t) + '</b> (' + t.b + ')'; }).join(', ');
-    $app.innerHTML = '<h1>Analisis Kemampuan</h1><p class="muted">Gabungan dari ' + history.length + ' sesi. Fokuskan latihan pada subtopik berwarna merah.</p>' +
-      '<div class="explain"><h4>Prioritas belajar</h4><div class="body">Tiga subtopik terlemahmu saat ini: ' + weak + '. Latih 10–15 soal per subtopik, baca pembahasannya, lalu ulangi dengan menu "Ulangi soal yang pernah salah".</div></div>' + trend +
-      '<div class="section-title"><h2>Penguasaan per subtopik</h2></div><div class="card" style="padding:6px 12px;overflow:auto"><table class="tbl"><tr><th>Subtopik</th><th>Soal</th><th>Penguasaan</th><th></th><th></th></tr>' + rows + '</table></div>' +
+    var AN = window.SKDAnalisis, pilih = history.filter(function (r) { return r.id === pageAnalisis.id; })[0], recs = pilih ? [pilih] : history;
+    var sumber = history.length > 1 ? '<label class="an-sumber"><span class="small muted">Data yang dianalisis</span><select id="anSrc"><option value="">Gabungan ' + history.length + ' sesi</option>' + history.map(function (r) { return '<option value="' + h(r.id) + '"' + (pilih === r ? ' selected' : '') + '>' + h(r.title) + ' · ' + fmtDate(r.date) + '</option>'; }).join('') + '</select></label>' : '';
+    $app.innerHTML = '<h1>Analisis Hasil Try Out</h1><p class="muted">Kekuatan, kelemahan, dan kecepatanmu di tiap jenis soal yang ada di menu Latihan.</p>' + AN.tren(pilih ? pilih.id : '') +
+      '<div style="margin-top:28px">' + sumber + '</div>' + AN.html(recs, pilih ? score(pilih.refs, pilih.ans) : null, pilih && pilih.full ? pgOf(pilih.pid) : null) +
       '<div class="section-title"><h2>Semua riwayat</h2><button class="btn sm danger" id="clearH">Hapus riwayat</button></div><div class="card" style="padding:6px 12px;overflow:auto"><table class="tbl">' + histHead() + history.map(histRow).join('') + '</table></div>' + footer();
-    bindLatihTopik();
+    AN.bind($app);
+    var src = document.getElementById('anSrc'); if (src) src.onchange = function () { pageAnalisis.id = this.value; pageAnalisis(); };
     document.getElementById('clearH').onclick = function () { confirmBox('Hapus semua riwayat?', 'Seluruh skor dan data analisis di browser ini akan dihapus permanen.', 'Hapus', function () { history = []; save('skd-hclr', Date.now()); save('skd-history', history); route(); }, true); };
   }
 
@@ -350,13 +351,15 @@
   var P = {};   // halaman tambahan dari berkas lain: P.home, P.materi, P.latihan
   function route() {
     var hs = location.hash || '#/', parts = hs.slice(2).split('/');
+    if (tampil) { catat(); if (active) saveActive(); }
     clearInterval(timerId); document.body.classList.remove('exam-mode'); closeModal(); $app.classList.remove('tenang');
     if (P.leave) { P.leave(); }
     switch (parts[0]) {
       case 'ujian': return renderExam();
       case 'paket': return pagePaket();
       case 'topik': location.replace('#/latihan'); return;
-      case 'analisis': return pageAnalisis();
+      case 'analisis': return parts[2] ? P.jenisTO(parts[1], parts[2]) : pageAnalisis();
+      case 'banding': return P.banding(parts[1], parts[2]);
       case 'panduan': return pagePanduan();
       case 'materi': return P.materi(parts[1], parts[2]);
       case 'latihan': return P.latihan(parts[1], parts[2]);

@@ -49,7 +49,7 @@
     var capTile = tile(2, '#/capaian', '🏅', 'Ketercapaian', 'Centang jenis soal dan sub materi yang sudah kamu kuasai.', 't-capaian cap-tile', cap.k + '/' + cap.n + ' jenis dikuasai · ' + (cap.n ? Math.round(cap.k / cap.n * 100) : 0) + '%');
     var hari = new Date().getHours(), sapa = hari < 11 ? 'Selamat pagi' : hari < 15 ? 'Selamat siang' : hari < 19 ? 'Selamat sore' : 'Selamat malam';
     $a.innerHTML = '<div class="page-hero hero-home"><div><span class="hero-ikon">👋</span><h1>' + sapa + '!</h1><p>' + (ls.streak ? 'Kamu sudah ' + ls.streak + ' hari beruntun berlatih. Pertahankan!' : 'Latihan sedikit tiap hari lebih ampuh daripada maraton semalam.') + '</p></div>' + A.countdownHtml() + '</div>' +
-      resume + status + '<div class="kotak-gap"></div>' + capTile + '<div class="kotak-gap"></div>' + tiles + A.footer();
+      resume + status + '<div class="kotak-gap"></div>' + window.SKDAnalisis.ringkas() + capTile + '<div class="kotak-gap"></div>' + tiles + A.footer();
     A.bindCountdown();
     var d = document.getElementById('dropActive');
     if (d) d.onclick = function () { A.confirmBox('Buang sesi?', 'Jawaban pada sesi ini akan hilang.', 'Buang', function () { A.dropActive(); A.route(); }, true); };
