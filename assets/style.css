@@ -114,6 +114,8 @@ label.field{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size
 .qtext{font-size:1.05rem;margin:12px 0 18px;white-space:pre-line}
 .qtext table{border-collapse:collapse;margin:8px 0;white-space:normal}
 .qtext td,.qtext th{border:1px solid var(--line);padding:4px 10px}
+.qtext table{display:block;width:fit-content;max-width:100%;overflow-x:auto}
+@media(max-width:560px){.qtext table{font-size:.8rem;line-height:1.35}.qtext td,.qtext th{padding:4px 5px}}
 .opts{display:flex;flex-direction:column;gap:10px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--text);transition:.12s}
 .opt:hover{border-color:var(--primary)}
