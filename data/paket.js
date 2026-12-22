@@ -39,6 +39,9 @@ window.SKD = {
       level: 'Sulit', tag: 'Buatan analisis' },
     { id: 'p10', nama: 'Paket 10', judul: 'Kasus Lapangan Aparatur',
       desc: 'Soal studi kasus baru bernuansa pekerjaan aparatur di daerah: TWK dan TKP situasi nyata dengan opsi yang sama-sama masuk akal, TIU dengan silogisme, penalaran induktif, analitis terverifikasi, dan figural.',
+      level: 'Sulit', tag: 'Buatan analisis' },
+    { id: 'p11', nama: 'Paket 11', judul: 'Simulasi Lebih Sulit',
+      desc: '110 soal baru yang sejenis dengan soal tingkat lebih sulit di menu Latihan: kasus TWK dan TKP lebih panjang dengan opsi yang sama-sama masuk akal, TIU bertahap dan bersyarat. Cocok setelah Latihan Soal.',
       level: 'Sulit', tag: 'Buatan analisis' }
   ],
   soal: {},
