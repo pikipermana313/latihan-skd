@@ -48,6 +48,12 @@ window.SKD = {
       level: 'Sulit', tag: 'Buatan analisis' },
     { id: 'p13', nama: 'Paket 13', judul: 'Simulasi Lebih Sulit III',
       desc: '110 soal baru setingkat latihan lebih sulit, dengan kasus dan pola yang berbeda dari Paket 11 dan 12. Pembahasan TWK dan TIU memuat alasan setiap opsi yang salah.',
+      level: 'Sulit', tag: 'Buatan analisis' },
+    { id: 'p14', nama: 'Paket 14', judul: 'Simulasi Lebih Sulit IV',
+      desc: '110 soal baru setingkat latihan lebih sulit. Panjang jawaban TKP dibuat acak sehingga jawaban terbaik tidak dapat ditebak dari panjangnya. Pembahasan TWK dan TIU memuat alasan setiap opsi yang salah.',
+      level: 'Sulit', tag: 'Buatan analisis' },
+    { id: 'p15', nama: 'Paket 15', judul: 'Simulasi Lebih Sulit V',
+      desc: '110 soal baru setingkat latihan lebih sulit, dengan kasus dan pola yang berbeda dari Paket 11 sampai 14. Pembahasan TWK dan TIU memuat alasan setiap opsi yang salah.',
       level: 'Sulit', tag: 'Buatan analisis' }
   ],
   soal: {},
