@@ -288,7 +288,7 @@
     'Umur dua orang atau lebih pada waktu berbeda dengan perbandingan tertentu.',
     'Tulis umur sekarang sebagai variabel.|Tambah atau kurangi tahun pada semua orang.|Susun persamaan dari perbandingan.',
     'Selisih umur selalu tetap.|Misalkan umur dengan perbandingan (3x dan 5x).',
-    'umur|usia|tahun lalu|tahun lagi|tahun yang lalu', '', 'Umur ayah 3 kali anak; 6 tahun lagi 5:2 → anak 10.');
+    'umur|usia|tahun lalu|tahun lagi|tahun yang lalu', '', 'Umur ayah 3 kali anak; 6 tahun lagi 5:2 → anak 18.');
   J('cer-campuran', 'cerita', 'Campuran dan kadar',
     'Dua larutan atau barang dengan kadar atau harga berbeda dicampur.',
     'Hitung zat murni tiap bagian.|Jumlahkan zat murni dan total volume.|Kadar = zat murni dibagi total.',

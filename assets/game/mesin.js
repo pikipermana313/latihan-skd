@@ -69,7 +69,18 @@ const IKON = {
   padi: 'y 4 3 3 4,y 7 6 3 4,y 4 9 3 4,y 7 12 3 4,g 6 5 1 16,w 14 4 5 5,w 13 10 5 5,w 16 14 4 4,g 15 9 1 12',
   palu: 'o 3 6 12 7,y 5 6 2 7,O 12 12 3 3,O 14 14 3 3,O 16 16 5 5,o 2 19 10 3',
   presiden: 'w 3 8 18 13,r 2 5 20 3,r 8 2 8 3,k 10 13 4 8,B 5 11 3 5,B 16 11 3 5',
-  viral: 'k 7 1 10 22,w 8 4 8 14,r 10 8 2 2,r 12 8 2 2,r 10 10 4 2,r 11 12 2 1/x'
+  viral: 'k 7 1 10 22,w 8 4 8 14,r 10 8 2 2,r 12 8 2 2,r 10 10 4 2,r 11 12 2 1/x',
+  kereta: 'b 3 6 18 11,y 3 12 18 2,B 5 8 4 3,B 10 8 4 3,B 15 8 4 3,k 5 17 4 4,k 15 17 4 4,k 2 21 20 1',
+  kalkulator: 'k 5 2 14 20,B 7 4 10 4,w 7 10 2 2,w 11 10 2 2,r 15 10 2 2,w 7 14 2 2,w 11 14 2 2,y 15 14 2 6,w 7 18 6 2',
+  apel: 'r 5 8 14 9,r 7 17 10 4,r 7 6 4 3,r 13 6 4 3,o 11 3 2 5,g 13 3 5 2,w 7 10 2 3',
+  gelas: 'S 6 3 2 18,S 16 3 2 18,S 6 19 12 2,b 8 9 8 10,B 8 9 8 1',
+  palet: 'O 4 6 16 13,O 6 4 12 17,r 7 8 3 3,y 12 6 3 3,b 15 10 3 3,g 7 14 3 3,k 13 15 3 3',
+  koin: 'a 6 3 12 18,a 3 6 18 12,y 7 5 10 14,y 5 7 14 10,a 11 7 2 10,a 9 8 6 2,a 9 14 6 2',
+  venn: 'b 2 7 12 10,b 4 5 8 14,a 10 7 12 10,a 12 5 8 14,p 10 7 4 10',
+  putar: 'b 6 3 10 3,b 4 5 3 12,b 6 17 11 3,b 16 13 3 6,b 14 1 2 7,b 16 2 2 5,b 18 3 2 3',
+  tabel: 'w 2 3 20 18,k 2 3 20 4,s 8 7 1 14,s 15 7 1 14,s 2 11 20 1,s 2 16 20 1,r 16 17 5 3',
+  gambar: 'o 2 3 20 18,w 4 5 16 14,b 6 8 5 5,r 13 8 5 5,g 9 14 6 4',
+  tanya: 'y 3 3 18 18,k 8 5 8 3,k 14 7 3 5,k 11 11 4 3,k 11 13 3 2,k 11 17 3 3'
 };
 /* nama ikon berawalan # digambar sebagai tulisan besar, misalnya '#Pasal|35' (tanda | = baris baru) */
 const ikonTeks = s => kanvas(96, 96, g => {
@@ -115,7 +126,12 @@ const ORANG = {
   wulan: { nama: 'Wulan, warga', kulit: '#c98a5b', rambut: '#24180f', jilbab: '#2f9a68', baju: '#ffd84a', celana: '#24303c' },
   seno: { nama: 'Pak Seno, nelayan', kulit: '#a8683c', rambut: '#24180f', baju: '#5fb3dd', celana: '#6d4327', kumis: 1 },
   dimas: { nama: 'Dimas, wartawan muda', kulit: '#b87a4c', rambut: '#24180f', baju: '#1667c7', celana: '#24303c' },
-  bima: { nama: 'Bima, rekan kerja', kulit: '#b87a4c', rambut: '#3a2414', baju: '#c9ab72', celana: '#4b3a2a' }
+  bima: { nama: 'Bima, rekan kerja', kulit: '#b87a4c', rambut: '#3a2414', baju: '#c9ab72', celana: '#4b3a2a' },
+  bram: { nama: 'Pak Bram, detektif', kulit: '#c08355', rambut: '#6d4327', baju: '#b08a52', celana: '#3a2414', kumis: 1 },
+  mira: { nama: 'Bu Mira, kepala bank', kulit: '#d79a68', rambut: '#24180f', jilbab: '#2f9a68', baju: '#0f5c38', celana: '#24303c' },
+  joko: { nama: 'Pak Joko, kepala stasiun', kulit: '#b87a4c', rambut: '#d93a2b', baju: '#24476b', celana: '#24303c', kumis: 1 },
+  tuti: { nama: 'Bu Tuti, pedagang', kulit: '#c98a5b', rambut: '#24180f', jilbab: '#d93a2b', baju: '#ffd84a', celana: '#6d4327' },
+  gilang: { nama: 'Gilang, pelukis', kulit: '#d79a68', rambut: '#7d5bb5', baju: '#ffffff', celana: '#24303c', kacamata: 1 }
 };
 GM.ORANG = ORANG;
 
@@ -216,7 +232,7 @@ async function jalan(o, x, z) {
   o.jalan = 0;
 }
 const fok = { x: 0, y: 1, z: 0, l: 15, t: 13 }, ke = { ...fok }; let awalFok = { ...fok }, putar = 0, yaw = 0;
-const sorot = (x, y, z, l) => Object.assign(ke, { x, y, z, l, t: l * .8 }), lepas = () => Object.assign(ke, awalFok);
+const sorot = (x, y, z, l, t) => Object.assign(ke, { x, y, z, l, t: t || l * .8 }), lepas = () => Object.assign(ke, awalFok);
 new ResizeObserver(() => { const w = stage.clientWidth, t = stage.clientHeight; if (!w || !t) return; ren.setSize(w, t); cam.aspect = w / t; }).observe(stage);
 let lama = performance.now(), wk = 0;
 function bingkai(n) {
@@ -275,16 +291,18 @@ function panel({ siapa = 'anda', mood = 'biasa', gambar, judul, kelas = '', html
   document.querySelectorAll('.dok').forEach(d => d.remove());
   $('teks').innerHTML = `<h2 class="${kelas}">${judul || ORANG[siapa].nama}</h2>${html}`; $('aksi').replaceChildren(); $('panel').scrollTop = 0;
   return new Promise(ok => tombol.forEach((t, i) => {
-    const o = typeof t === 'string' ? { teks: t } : t, e = document.createElement(o.href ? 'a' : 'button');
+    const o = typeof t === 'string' ? { teks: t } : t; if (o.sub) { const s = document.createElement('h3'); s.textContent = o.sub; $('aksi').append(s); }
+    const e = document.createElement(o.href ? 'a' : 'button');
     if (o.href) e.href = o.href; else e.onclick = () => { if (o.mati) return; $('aksi').replaceChildren(); ok(i); };
     e.textContent = o.teks; if (o.isi) { const s = document.createElement('span'); s.append(o.isi); e.append(s); } if (o.mati) e.setAttribute('aria-disabled', 'true');
-    e.className = (o.kelas || '') + (tombol.length === 1 || o.utama ? ' utama' : ''); $('aksi').append(e);
+    e.className = (o.kelas || '') + ((tombol.length === 1 && !o.href) || o.utama ? ' utama' : ''); $('aksi').append(e);
   }));
 }
 const acak = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* ---------- Adegan ---------- */
 function bersih() {
+  if (GM.tutupPeraga) GM.tutupPeraga(1);
   gerak.clear(); copot(); prop(); [...semua].forEach(buang); if (sementara) sc.remove(sementara); sementara = null;
   if (R) { sc.remove(R); R.traverse(m => { if (m.isInstancedMesh) m.dispose(); else if (m.material && m.material.map) { m.material.map.dispose(); m.material.dispose(); m.geometry.dispose(); } }); }
   R = new THREE.Group(); sc.add(R); benda = {}; halangan = []; batas = [6, 5]; pemandu = null; putar = 0;
@@ -316,7 +334,7 @@ async function anakTangga(i, n) {
   g.position.x = i * .74 - (n - 1) * .37; sementara.add(g); await tween(380, k => g.position.y = (1 - k * k) * 4);
 }
 
-const LANGKAH = {
+const LANGKAH = GM.LANGKAH = {
   dialog: s => { const o = cariTokoh(s.siapa); if (o) o.mood(s.mood || 'biasa'); if (s.sorot) sorot(...s.sorot); return panel({ siapa: s.siapa, mood: s.mood, judul: s.judul, html: `<p>${s.teks}</p>`, tombol: [s.tombol || 'Lanjut'] }); },
   /* pengenalan istilah di awal misi; istilah: [ikon, nama, penjelasan, id benda yang disorot (boleh kosong)] */
   async kenali(s) {
@@ -415,9 +433,9 @@ const LANGKAH = {
 };
 async function jalankan(m) {
   salah = 0; GM.gantiNilai(3); pasang(m.adegan);
-  for (let i = 0; i < m.langkah.length; i++) { $('maju').innerHTML = m.langkah.map((_, j) => `<i class="${j < i ? 'ok' : ''}"></i>`).join(''); await LANGKAH[m.langkah[i].t](m.langkah[i]); }
-  $('maju').innerHTML = m.langkah.map(() => '<i class="ok"></i>').join(''); prop(); lepas(); anda.mood('senang'); anda.loncat = 1; if (pemandu) { pemandu.mood('senang'); pemandu.loncat = 1; }
+  for (let i = 0; i < m.langkah.length; i++) { $('maju').innerHTML = m.langkah.map((_, j) => `<i class="${j < i ? 'ok' : ''}"></i>`).join(''); if (GM.tutupPeraga && !['contoh', 'bersama', 'sendiri'].includes(m.langkah[i].t)) GM.tutupPeraga(); await LANGKAH[m.langkah[i].t](m.langkah[i]); }
+  $('maju').innerHTML = m.langkah.map(() => '<i class="ok"></i>').join(''); if (GM.tutupPeraga) GM.tutupPeraga(); prop(); lepas(); anda.mood('senang'); anda.loncat = 1; if (pemandu) { pemandu.mood('senang'); pemandu.loncat = 1; }
   return nilai();
 }
-Object.assign(GM, { b, tulis, grup, halang, tokoh, ketuk, panel, pasang, bersih, jalankan, jalan, hadap, sorot, lepas, ikon, bintang, copot, W, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
+Object.assign(GM, { b, tulis, grup, halang, tokoh, ketuk, panel, pasang, bersih, jalankan, jalan, hadap, sorot, lepas, ikon, bintang, copot, W, sc, acak, tween, benar, keliru, catatSalah, pmd: () => pmd, pemandu: () => pemandu, info: () => info, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
 }

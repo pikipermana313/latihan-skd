@@ -31,6 +31,7 @@ function lemari(p, w1, w2) { b(p, w1, 0, 0, 0, 1.7, 2.7, .8); for (let i = 0; i 
 function rakBuku(p) { b(p, '#6d4327', 0, 0, -.1, 2.1, 3, .7); for (let i = 0; i < 4; i++) { b(p, '#3f2616', 0, .15 + i * .72, .24, 1.9, .58, .04); for (let j = 0; j < 7; j++) b(p, [W.r, W.b, W.y, W.g, '#ffffff', W.a, W.p][(j * 3 + i) % 7], -.8 + j * .26, .15 + i * .72, .3, .2, .4 + (j * 7 + i) % 3 * .06, .14); } }
 
 GM.cangkang = cangkang;
+GM.alat = { rindang, jendelaGedung, mobil };
 /* ---------- 1. Loket ---------- */
 A.loket = () => {
   cangkang({ pintu: 'Pintu warga' }); const R = r(), k = 2.5;

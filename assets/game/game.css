@@ -28,6 +28,9 @@ h1{font-size:28px;flex:1;line-height:.95}
 .aksi{display:flex;flex-wrap:wrap;gap:10px;grid-column:1/-1}.aksi:empty{display:none}
 .aksi button,.aksi a{flex:1 1 220px;min-height:48px;padding:10px 14px;border:3px solid var(--ink);background:var(--abu);color:var(--ink);font:700 16px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer;border-radius:0}
 .aksi .utama{background:var(--merah);color:#fff;text-align:center;flex:0 1 240px}
+.aksi h3{flex:1 0 100%;margin:8px 0 0;font:400 23px/1.05 "Jersey 15","Atkinson Hyperlegible",system-ui,sans-serif}
+.aksi .pendek{flex:1 1 40%;text-align:center}.aksi .gbr{flex:0 1 auto;display:flex;align-items:center;gap:8px;padding:6px 10px}.aksi .gbr canvas{display:block;width:76px;height:76px}
+#teks .cara{font-size:1.08em}#teks .bantu{background:#fff6d6;border-left:5px solid var(--kuning);padding:6px 10px}
 .aksi .misi{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .aksi .misi span{flex:none;font-size:14px}.aksi .misi.tutup{color:#5b6670;border-color:#93a1ac;cursor:default}
 .dok{border:3px solid var(--ink);background:#fffdf3;grid-column:1/-1}
@@ -37,5 +40,5 @@ h1{font-size:28px;flex:1;line-height:.95}
 button:hover,.aksi a:hover{filter:brightness(1.05)}button:focus-visible,a:focus-visible{outline:4px solid #1667c7;outline-offset:2px}
 .ringkas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 4px}
 .ringkas div{font-size:15px;line-height:1.35}.ringkas canvas{display:block;width:min(100%,96px);image-rendering:pixelated;margin-bottom:6px;border:3px solid var(--ink)}
-@media(max-width:560px){body{font-size:16px}h1{font-size:22px}header{gap:9px;padding:5px 8px}#balik{padding:0 10px}#isi{grid-template-columns:64px minmax(0,1fr);gap:12px}#wajah{width:64px;height:64px}#teks h2{font-size:25px}.tanda{font-size:13px;padding:5px 7px;max-width:112px}.aksi button,.aksi a,.aksi .utama{flex-basis:100%}.bintang{height:18px}.ringkas{grid-template-columns:repeat(2,minmax(0,1fr))}.ringkas div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:14px;align-items:start}}
+@media(max-width:560px){body{font-size:16px}h1{font-size:22px}header{gap:9px;padding:5px 8px}#balik{padding:0 10px}#isi{grid-template-columns:64px minmax(0,1fr);gap:12px}#wajah{width:64px;height:64px}#teks h2{font-size:25px}.tanda{font-size:13px;padding:5px 7px;max-width:112px}.aksi button,.aksi a,.aksi .utama{flex-basis:100%}.aksi .pendek{flex-basis:40%}.aksi .gbr{flex:1 1 40%;justify-content:center}.aksi .gbr canvas{width:58px;height:58px}.bintang{height:18px}.ringkas{grid-template-columns:repeat(2,minmax(0,1fr))}.ringkas div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:14px;align-items:start}}
 @media(max-height:480px){#panel{min-height:0;max-height:55vh}#maju{padding-bottom:4px}}
