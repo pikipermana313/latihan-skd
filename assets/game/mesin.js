@@ -44,9 +44,40 @@ const IKON = {
   rahasia: 'S 7 3 10 2,S 7 3 2 8,S 15 3 2 8,y 4 10 16 11,k 11 13 2 5',
   perisai: 'b 4 3 16 10,b 5 13 14 3,b 7 16 10 3,b 10 19 4 2,w 7 9 3 3,w 9 11 3 3,w 11 9 3 3,w 13 7 3 3',
   gedung: 's 3 7 18 14,k 2 5 20 2,B 5 9 4 3,B 10 9 4 3,B 15 9 4 3,B 5 14 4 3,B 15 14 4 3,o 10 14 4 7',
+  bendera: 'o 4 2 2 20,r 6 3 15 6,w 6 9 15 6,k 6 15 15 1',
+  lambang: 'y 4 3 16 10,y 5 13 14 3,y 7 16 10 3,y 10 19 4 2,r 6 5 6 5,w 12 5 6 5,w 6 10 6 4,r 12 10 6 4,k 9 8 6 4,y 11 9 2 2',
+  nada: 'k 9 4 2 13,k 17 3 2 12,k 9 3 10 3,k 5 15 6 5,k 13 13 6 5',
+  bicara: 'w 2 4 20 12,w 6 16 5 4,r 5 7 14 3,k 5 11 14 1,k 5 13 9 1',
+  peta: 'b 1 4 22 16,g 3 6 3 5,g 5 10 3 3,g 7 15 6 2,g 9 7 4 5,g 14 8 2 5,g 18 9 4 5,g 14 15 3 1',
+  dunia: 'b 6 3 12 18,b 3 6 18 12,g 7 5 5 5,g 5 9 4 5,g 13 9 6 4,g 11 15 5 4',
+  budaya: 'o 3 3 18 18,y 5 5 3 3,y 11 5 3 3,y 17 5 2 3,y 8 8 3 3,y 14 8 3 3,y 5 11 3 3,y 11 11 3 3,y 17 11 2 3,y 8 14 3 3,y 14 14 3 3,y 5 17 3 2,y 11 17 3 2,y 17 17 2 2',
+  tanaman: 'o 11 12 2 6,g 6 4 6 6,g 12 3 6 6,g 9 7 6 6,a 6 18 12 4',
+  orang: 'h 3 5 4 4,r 2 10 6 10,h 10 4 4 4,y 9 9 6 11,h 17 5 4 4,g 16 10 6 10',
+  satu: 'h 2 9 5 5,h 17 9 5 5,h 9 2 6 5,h 9 17 6 5,r 7 7 10 10,w 9 9 6 6',
+  toko: 'r 2 4 20 5,w 6 4 4 5,w 14 4 4 5,O 3 9 18 12,b 5 12 6 5,o 14 12 5 9',
+  gembokRusak: 'r 3 3 18 18,w 7 7 10 3,w 7 14 10 3',
+  larang: 'r 6 2 12 3,r 3 5 3 14,r 18 5 3 14,r 6 19 12 3,r 7 7 3 3,r 10 10 4 4,r 14 14 3 3',
+  tentara: 'g 5 3 14 5,g 3 8 18 2,h 6 10 12 7,k 8 11 2 2,k 14 11 2 2,G 4 17 16 6',
+  medis: 'w 3 3 18 18,r 10 6 4 12,r 6 10 12 4',
+  api: 'r 6 8 12 13,r 9 3 5 6,a 8 12 8 9,y 10 15 4 6',
+  kapal: 'w 11 2 2 13,r 13 3 7 5,w 4 6 7 8,o 2 15 20 4,o 5 19 14 2,b 1 21 22 2',
+  suara: 'b 3 9 18 12,k 8 9 8 2,w 9 2 6 7,r 10 4 4 2,w 6 14 12 4',
+  bintang: 'y 11 1 2 4,y 10 5 4 3,y 1 8 22 3,y 4 11 16 3,y 5 14 14 3,y 4 17 5 3,y 15 17 5 3,y 3 20 3 2,y 18 20 3 2',
+  rantai: 'y 2 5 9 3,y 2 14 9 3,y 2 8 3 6,y 8 8 3 6,a 11 8 11 3,a 11 14 11 3,a 19 11 3 3,a 13 11 3 3',
+  beringin: 'g 5 2 14 5,g 2 6 20 6,o 10 12 4 8,g 3 12 2 4,g 7 12 2 3,g 15 12 2 3,g 19 12 2 4,o 7 20 10 2',
+  banteng: 'w 1 3 3 5,w 20 3 3 5,w 3 6 4 3,w 17 6 4 3,k 6 6 12 9,k 8 15 8 6,r 8 9 2 2,r 14 9 2 2,w 9 18 2 1,w 13 18 2 1',
+  padi: 'y 4 3 3 4,y 7 6 3 4,y 4 9 3 4,y 7 12 3 4,g 6 5 1 16,w 14 4 5 5,w 13 10 5 5,w 16 14 4 4,g 15 9 1 12',
+  palu: 'o 3 6 12 7,y 5 6 2 7,O 12 12 3 3,O 14 14 3 3,O 16 16 5 5,o 2 19 10 3',
+  presiden: 'w 3 8 18 13,r 2 5 20 3,r 8 2 8 3,k 10 13 4 8,B 5 11 3 5,B 16 11 3 5',
   viral: 'k 7 1 10 22,w 8 4 8 14,r 10 8 2 2,r 12 8 2 2,r 10 10 4 2,r 11 12 2 1/x'
 };
-const ikon = (nama, latar) => kanvas(24, 24, g => {
+/* nama ikon berawalan # digambar sebagai tulisan besar, misalnya '#Pasal|35' (tanda | = baris baru) */
+const ikonTeks = s => kanvas(96, 96, g => {
+  kotak(g, W.b, 0, 0, 96, 96); kotak(g, '#ffffff', 7, 7, 82, 82); const l = s.split('|'); let u = Math.floor(80 / l.length); g.fillStyle = W.k; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const h = () => g.font = '700 ' + u + 'px "Atkinson Hyperlegible",Arial,sans-serif'; h(); while (u > 8 && Math.max(...l.map(x => g.measureText(x).width)) > 74) { u--; h(); }
+  const j = Math.min(76 / l.length, u * 1.15); l.forEach((x, i) => g.fillText(x, 48, 50 + (i - (l.length - 1) / 2) * j));
+});
+const ikon = (nama, latar) => nama[0] === '#' ? ikonTeks(nama.slice(1)) : kanvas(24, 24, g => {
   kotak(g, latar || '#8ed4ea', 0, 0, 24, 24);
   const [isi, x] = (IKON[nama] || '').split('/');
   isi.split(',').forEach(s => { const q = s.split(' '); if (q.length === 5) kotak(g, W[q[0]], +q[1], +q[2], +q[3], +q[4]); });
@@ -76,6 +107,14 @@ const ORANG = {
   darma: { nama: 'Pak Darma, warga', kulit: '#b87a4c', rambut: '#4a4642', baju: '#2f9a68', celana: '#2d4a78', kumis: 1 },
   sari: { nama: 'Sari, sepupu Anda', kulit: '#d79a68', rambut: '#24180f', jilbab: '#e88b2d', baju: '#2f7fd6', celana: '#24303c' },
   hendra: { nama: 'Pak Hendra, kepala bidang', kulit: '#c08355', rambut: '#6a6a6a', baju: '#c9ab72', celana: '#4b3a2a', kacamata: 1 },
+  laras: { nama: 'Bu Laras, pemandu museum', kulit: '#c98a5b', rambut: '#24180f', jilbab: '#d93a2b', baju: '#8a5a38', celana: '#24303c' },
+  surya: { nama: 'Pak Surya, kepala pos', kulit: '#b87a4c', rambut: '#4f6a35', baju: '#6f8a4b', celana: '#4f6a35' },
+  nadia: { nama: 'Bu Nadia, ahli konstitusi', kulit: '#d79a68', rambut: '#3a2414', baju: '#24476b', celana: '#24303c', kacamata: 1 },
+  yusuf: { nama: 'Pak Yusuf, redaktur', kulit: '#c08355', rambut: '#6a6a6a', baju: '#7d5bb5', celana: '#24303c', kumis: 1 },
+  tamu: { nama: 'Raka, pengunjung', kulit: '#d79a68', rambut: '#24180f', baju: '#e88b2d', celana: '#2d4a78' },
+  wulan: { nama: 'Wulan, warga', kulit: '#c98a5b', rambut: '#24180f', jilbab: '#2f9a68', baju: '#ffd84a', celana: '#24303c' },
+  seno: { nama: 'Pak Seno, nelayan', kulit: '#a8683c', rambut: '#24180f', baju: '#5fb3dd', celana: '#6d4327', kumis: 1 },
+  dimas: { nama: 'Dimas, wartawan muda', kulit: '#b87a4c', rambut: '#24180f', baju: '#1667c7', celana: '#24303c' },
   bima: { nama: 'Bima, rekan kerja', kulit: '#b87a4c', rambut: '#3a2414', baju: '#c9ab72', celana: '#4b3a2a' }
 };
 GM.ORANG = ORANG;
@@ -89,7 +128,7 @@ mata.position.set(9, 15, 7); mata.castShadow = true; mata.shadow.mapSize.set(204
 const G = new THREE.BoxGeometry(1, 1, 1), MAT = {}, V = new THREE.Vector3();
 const mt = w => MAT[w] || (MAT[w] = Object.assign(new THREE.MeshLambertMaterial({ color: w }), { userData: { w } }));
 const MI = new THREE.MeshLambertMaterial({ color: '#ffffff' });
-let R, benda = {}, halangan = [], batas = [6, 5], semua = [], anda, pemandu, bawaan, sementara, info = {};
+let R, benda = {}, halangan = [], batas = [6, 5], semua = [], anda, pemandu, bawaan, sementara, info = {}, pmd = 'ratna';
 
 /* balok: x,z = tengah; y = alas */
 function b(p, w, x, y, z, a, t, d) { const m = new THREE.Mesh(G, mt(w)); m.scale.set(a, t, d); m.position.set(x, y + t / 2, z); m.castShadow = m.receiveShadow = true; p.add(m); return m; }
@@ -122,6 +161,10 @@ const PROP = {
   kado(g) { b(g, W.r, 0, 0, 0, .62, .5, .62); b(g, W.y, 0, 0, 0, .14, .52, .65); b(g, W.y, 0, 0, 0, .65, .52, .14); b(g, W.y, -.14, .52, 0, .2, .16, .14); b(g, W.y, .14, .52, 0, .2, .16, .14); },
   amplop(g) { b(g, '#ffffff', 0, .1, 0, .7, .1, .5); b(g, W.r, 0, .19, 0, .16, .04, .16); },
   uang(g) { b(g, W.g, 0, .05, 0, .7, .22, .4); b(g, '#ffffff', 0, .05, 0, .18, .24, .42); },
+  buku(g) { b(g, W.r, 0, .05, 0, .62, .2, .5); b(g, '#ffffff', .03, .09, 0, .6, .12, .46); },
+  kertas(g) { b(g, '#ffffff', 0, .1, 0, .55, .04, .7); for (let i = 0; i < 3; i++) b(g, W.S, 0, .14, -.2 + i * .18, .38, .02, .05); },
+  ponsel(g) { b(g, W.k, 0, .1, 0, .36, .1, .66); b(g, '#5fd0ee', 0, .2, 0, .28, .02, .5); },
+  bendera(g) { b(g, W.r, 0, .24, 0, .7, .14, .5); b(g, '#ffffff', 0, .1, 0, .7, .14, .5); },
   map(g) { b(g, W.y, 0, .08, 0, .66, .12, .5); b(g, '#ffffff', 0, .2, 0, .56, .03, .42); },
   parsel(g) { b(g, W.O, 0, 0, 0, .8, .32, .6); b(g, W.r, -.2, .32, 0, .24, .26, .3); b(g, W.g, .06, .32, 0, .2, .38, .2); b(g, W.a, .28, .32, 0, .18, .2, .24); }
 };
@@ -191,11 +234,17 @@ function bingkai(n) {
   cam.position.set(fok.x + Math.sin(a) * Math.cos(e) * d, fok.y + Math.sin(e) * d, fok.z + Math.cos(a) * Math.cos(e) * d); cam.far = d + 80; cam.updateProjectionMatrix(); cam.lookAt(fok.x, fok.y, fok.z);
   ren.render(sc, cam);
   const w = stage.clientWidth, t = stage.clientHeight;
+  const letak = [];
   for (const el of tanda) {
     const q = benda[el.dataset.id]; V.set(q.g.position.x, q.tinggi + (diam ? 0 : Math.sin(wk * 3) * .06), q.g.position.z).project(cam);
     const m = el.offsetWidth / 2 + 4, x = Math.max(m, Math.min(w - m, (V.x + 1) / 2 * w)), y = Math.max(el.offsetHeight + 4, Math.min(t - 14, (1 - V.y) / 2 * t));
-    el.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;
+    letak.push({ el, x, y, a: el.offsetWidth, t: el.offsetHeight });
   }
+  /* label yang bertumpuk digeser ke bawah label di atasnya */
+  letak.sort((p, q) => p.y - q.y).forEach((p, i) => {
+    for (let n = 0; n < i; n++) { const q = letak[n]; if (Math.abs(p.x - q.x) < (p.a + q.a) / 2 + 4 && p.y - p.t < q.y + 4 && q.y - q.t < p.y + 4) { p.y = q.y + p.t + 5; n = -1; } }
+    p.el.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-100%)`;
+  });
 }
 
 /* ---------- Tanda dan ketukan ---------- */
@@ -222,7 +271,7 @@ stage.addEventListener('pointerup', e => {
 /* ---------- Panel ---------- */
 function panel({ siapa = 'anda', mood = 'biasa', gambar, judul, kelas = '', html = '', tombol = [], lebar }) {
   $('isi').className = lebar ? 'lebar' : ''; const w = $('wajah');
-  if (gambar) { w.width = w.height = 24; w.getContext('2d').drawImage(ikon(gambar), 0, 0); } else { w.width = w.height = 16; wajah(w.getContext('2d'), ORANG[siapa], mood); }
+  if (gambar) { const k = ikon(gambar); w.width = w.height = k.width; w.getContext('2d').drawImage(k, 0, 0); } else { w.width = w.height = 16; wajah(w.getContext('2d'), ORANG[siapa], mood); }
   document.querySelectorAll('.dok').forEach(d => d.remove());
   $('teks').innerHTML = `<h2 class="${kelas}">${judul || ORANG[siapa].nama}</h2>${html}`; $('aksi').replaceChildren(); $('panel').scrollTop = 0;
   return new Promise(ok => tombol.forEach((t, i) => {
@@ -241,14 +290,14 @@ function bersih() {
   R = new THREE.Group(); sc.add(R); benda = {}; halangan = []; batas = [6, 5]; pemandu = null; putar = 0;
 }
 function pasang(nama) {
-  bersih(); info = GM.adegan[nama]() || {}; if (info.batas) batas = info.batas;
+  bersih(); info = GM.adegan[nama]() || {}; pmd = info.siapa || 'ratna'; if (info.batas) batas = info.batas;
   Object.values(benda).forEach(q => padatkan(q.g)); const statis = new THREE.Group();
   [...R.children].forEach(m => { if (m.isMesh) statis.add(m); }); R.add(statis); padatkan(statis);
   sc.background = new THREE.Color(info.langit || '#8ed4ea'); langit.intensity = info.terang || .64; mata.color.set(info.sinar || '#fff3da');
   const s = info.bayang || 11; Object.assign(mata.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 1, far: 50 }); mata.shadow.camera.updateProjectionMatrix();
   awalFok = Object.assign({ x: -.2, y: 1.1, z: 0, l: 15.5, t: 13.4 }, info.fok); Object.assign(fok, awalFok); lepas();
   anda = tokoh('anda', info.mulai[0], info.mulai[1], info.mulai[2]);
-  if (info.pemandu) { pemandu = tokoh('ratna', ...info.pemandu); halang(info.pemandu[0], info.pemandu[1], .5, .5); }
+  if (info.pemandu) { pemandu = tokoh(pmd, ...info.pemandu); halang(info.pemandu[0], info.pemandu[1], .5, .5); }
 }
 
 /* ---------- Langkah misi ---------- */
@@ -281,7 +330,7 @@ const LANGKAH = {
   async belajar(s) {
     const id = Object.keys(s.benda), tahu = [];
     while (tahu.length < id.length) {
-      lepas(); panel({ siapa: 'ratna', judul: `Pelajari benda: ${tahu.length} dari ${id.length}`, html: `<p>${tahu.length ? 'Lanjutkan ke benda berikutnya.' : 'Ketuk benda bertanda kuning. Geser gambar untuk memutar pandangan.'}</p>` });
+      lepas(); panel({ siapa: pmd, judul: `Pelajari benda: ${tahu.length} dari ${id.length}`, html: `<p>${tahu.length ? 'Lanjutkan ke benda berikutnya.' : 'Ketuk benda bertanda kuning. Geser gambar untuk memutar pandangan.'}</p>` });
       const p = await ketuk(id.map(i => [i, '', tahu.includes(i) ? 'sudah' : ''])); panel({ judul: benda[p].label, html: '<p>Berjalan ke sana…</p>' });
       await keBenda(p); const [gambar, judul, html] = s.benda[p]; await panel({ gambar, judul, html, tombol: ['Mengerti'] }); if (!tahu.includes(p)) tahu.push(p);
     }
@@ -329,7 +378,7 @@ const LANGKAH = {
     for (let i = 0; i < s.butir.length; i++) {
       const susun = s.butir.slice(0, i).map(x => `<li>${x}</li>`).join('');
       for (;;) {
-        const k = await panel({ siapa: 'ratna', judul: s.judul, html: `<p>${i ? 'Apa langkah berikutnya?' : s.teks}</p>${susun && `<ol>${susun}</ol>`}`, tombol: sisa.length > 1 ? sisa : [{ teks: sisa[0] }] });
+        const k = await panel({ siapa: pmd, judul: s.judul, html: `<p>${i ? 'Apa langkah berikutnya?' : s.teks}</p>${susun && `<ol>${susun}</ol>`}`, tombol: sisa.length > 1 ? sisa : [{ teks: sisa[0] }] });
         if (sisa[k] === s.butir[i]) { sisa = sisa.filter((_, j) => j !== k); await anakTangga(i, s.butir.length); break; }
         catatSalah(); await keliru(s.salah);
       }
@@ -340,7 +389,7 @@ const LANGKAH = {
   async cocok(s) {
     mulaiTangga(s.pasang.length); const daftar = acak(s.pasang); let sisa = acak(s.pasang.map(p => p[1])).concat(s.pengecoh || []);
     for (let i = 0; i < daftar.length; i++) for (;;) {
-      const k = await panel({ siapa: 'ratna', judul: `${s.judul} (${i + 1} dari ${daftar.length})`, html: `<p>${s.teks}</p><p><b>${daftar[i][0]}</b></p>`, tombol: sisa });
+      const k = await panel({ siapa: pmd, judul: `${s.judul} (${i + 1} dari ${daftar.length})`, html: `<p>${s.teks}</p><p><b>${daftar[i][0]}</b></p>`, tombol: sisa });
       if (sisa[k] === daftar[i][1]) { sisa = sisa.filter((_, j) => j !== k); await anakTangga(i, daftar.length); break; }
       const pas = s.pasang.find(p => p[1] === sisa[k]); catatSalah(); await keliru(pas ? `<b>${sisa[k]}</b> cocok untuk: ${pas[0]}` : s.kecoh || 'Pilihan itu tidak cocok dengan petunjuknya.');
     }

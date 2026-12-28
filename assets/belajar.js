@@ -7,7 +7,7 @@
   'use strict';
   var A = window.SKDApp, h = A.h, B = 'TWK';
   var ADA = ['nasionalisme', 'integritas', 'bela-negara', 'konsensus', 'bahasa'];   // topik yang sudah punya berkas data/m/
-  var GAME = ['integritas'];   // topik yang misinya sudah ada di game.html (data/g/)
+  var GAME = ['integritas', 'nasionalisme', 'bela-negara', 'konsensus', 'bahasa'];   // topik yang misinya sudah ada di game.html (data/g/)
   SKD.bab = {};
   SKD.mT = function (kepala) {
     function baris(s, t) { return '<tr>' + s.split('|').map(function (x) { return '<' + t + '>' + x + '</' + t + '>'; }).join('') + '</tr>'; }
@@ -35,7 +35,7 @@
         babTopik(m.id).map(function (j) { return '<li><a href="#/belajar/' + j.id + '">' + h(j.n) + '</a></li>'; }).join('') + '</ol></section>';
     }).join('');
     var $a = A.root();
-    var game = B === 'TWK' ? '<a class="card" href="game.html" style="display:flex;gap:14px;align-items:center;margin-top:14px"><span style="font-size:2rem">🎮</span><span><b>Belajar sambil main: Kota ASN</b><br><span class="muted">Misi 3D untuk materi Integritas. Topik lain menyusul.</span></span></a>' : '';
+    var game = B === 'TWK' ? '<a class="card" href="game.html" style="display:flex;gap:14px;align-items:center;margin-top:14px"><span style="font-size:2rem">🎮</span><span><b>Belajar sambil main: Kota ASN</b><br><span class="muted">24 misi 3D untuk semua bab TWK, lengkap dengan pengenalan istilah.</span></span></a>' : '';
     $a.innerHTML = '<div class="page-hero hero-materi"><div><span class="hero-ikon">📖</span><h1>Materi</h1><p>Baca materinya dulu, lalu latih soalnya.</p></div></div>' +
       '<div class="seg">' + A.SEC.map(function (b) { return '<button class="seg-b b-' + b + (B === b ? ' on' : '') + '" data-sec="' + b + '">' + A.ikonB[b] + ' ' + b + '</button>'; }).join('') + '</div>' +
       game + (isi ? '<div class="grid g2 stagger" style="margin-top:14px">' + isi + '</div>'

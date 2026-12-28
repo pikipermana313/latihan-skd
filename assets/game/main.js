@@ -46,6 +46,14 @@ async function misi(id) {
 }
 function rute() { copot(); const h = location.hash.slice(1); if (tempatMisi(h)) misi(h); else if (GM.misi[h]) daftar(h); else kota(); }
 addEventListener('hashchange', rute);
+/* Tinggi layar yang benar-benar terlihat. Aplikasi terpasang di sebagian HP Android melaporkan tinggi layar penuh,
+ * padahal bilah status dan navigasi memakan tempat; bagian bawah panel diberi ruang supaya tombol tidak tertutup. */
+function ukur() {
+  const v = window.visualViewport, t = Math.min(innerHeight, v && Math.abs(v.scale - 1) < .01 ? v.height : innerHeight), s = document.documentElement.style;
+  const penuh = /Android/.test(navigator.userAgent) && matchMedia('(display-mode: standalone)').matches && t >= screen.height - 30;
+  s.setProperty('--tinggi', t + 'px'); s.setProperty('--bawah', penuh ? '60px' : '0px');
+}
+GM.ukur = ukur; ukur(); addEventListener('resize', ukur); addEventListener('pageshow', ukur); if (window.visualViewport) visualViewport.addEventListener('resize', ukur);
 GM.mulai();
 /* tunggu huruf sebentar supaya tulisan di papan ikut benar */
 Promise.race([document.fonts ? document.fonts.load('700 20px "Atkinson Hyperlegible"').catch(() => 0) : 0, new Promise(r => setTimeout(r, 1200))]).then(rute);

@@ -166,6 +166,11 @@
 "assets/game/game.css",
 "assets/game/mesin.js",
 "assets/game/tempat.js",
+"assets/game/perabot.js",
 "assets/game/main.js",
-"data/g/integritas.js"
+"data/g/integritas.js",
+"data/g/nasionalisme.js",
+"data/g/bela-negara.js",
+"data/g/konsensus.js",
+"data/g/bahasa.js"
 ]
