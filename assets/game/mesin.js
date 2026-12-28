@@ -1,0 +1,365 @@
+/* Mesin game materi: gambar piksel, balok 3D, tokoh, kamera, panel, dan jenis langkah misi.
+ * Adegan (ruangan) ada di assets/game/tempat.js. Isi misi ada di data/g/<topik>.js.
+ * Semua janji (Promise) selesai lewat bingkai gambar atau tombol, jadi keluar dari misi cukup memanggil bersih().
+ */
+const GM = { adegan: {}, misi: {} };
+{
+const $ = i => document.getElementById(i), stage = $('stage');
+const diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+GM.$ = $;
+
+/* ---------- Gambar piksel ---------- */
+const kanvas = (w, t, f) => { const c = document.createElement('canvas'); c.width = w; c.height = t; f(c.getContext('2d')); return c; };
+const kotak = (g, w, x, y, a, b) => { g.fillStyle = w; g.fillRect(x, y, a, b); };
+const W = { r: '#d93a2b', y: '#ffd84a', k: '#182838', w: '#ffffff', g: '#2f9a68', G: '#0f5c38', b: '#1667c7', B: '#a6e0f5', s: '#8399ab', S: '#5b6670', o: '#8a5a38', O: '#d8a765', p: '#7d5bb5', a: '#e88b2d', h: '#d79a68', H: '#24180f' };
+/* ikon 24x24: "warna x y lebar tinggi" */
+const IKON = {
+  kado: 'r 4 9 16 12,y 11 9 2 12,y 4 13 16 2,y 7 5 4 4,y 13 5 4 4,r 9 7 2 2,r 13 7 2 2',
+  tolak: 'r 5 9 14 11,y 11 9 2 11,y 5 13 14 2,y 7 5 4 4,y 13 5 4 4/x',
+  lapor: 'g 4 11 16 10,G 7 11 10 2,w 8 3 8 8,S 10 5 4 1,S 10 7 4 1,w 8 16 8 2',
+  hari30: 'w 3 4 18 17,r 3 4 18 5,k 7 2 2 4,k 15 2 2 4,k 6 11 5 1,k 10 11 1 8,k 7 14 4 1,k 6 18 5 1,k 13 11 5 1,k 13 18 5 1,k 13 11 1 8,k 17 11 1 8',
+  timbang: 'o 11 4 2 15,o 7 19 10 2,k 4 5 16 2,S 4 7 1 5,S 8 7 1 5,S 15 7 1 5,S 19 7 1 5,y 3 12 7 2,y 14 12 7 2,y 4 14 5 1,y 15 14 5 1',
+  uang: 'g 2 6 18 10,w 4 8 14 6,g 9 8 4 6,G 4 17 18 2,G 20 8 2 11',
+  parsel: 'O 3 12 18 9,o 3 15 18 1,o 3 18 18 1,r 5 6 5 6,g 10 4 4 8,a 14 7 5 5,y 11 2 2 2',
+  amplop: 'w 2 6 20 13,s 2 6 20 1,s 4 8 2 1,s 6 10 2 1,s 8 12 2 1,s 10 13 4 1,s 14 12 2 1,s 16 10 2 1,s 18 8 2 1,r 10 11 4 4',
+  konflik: 'h 3 4 6 6,b 2 11 8 9,h 15 4 6 6,p 14 11 8 9,H 3 3 6 2,H 15 3 6 2,r 11 3 2 9,r 11 14 2 2',
+  buku: 'b 3 4 9 16,b 12 4 9 16,w 4 5 7 13,w 13 5 7 13,k 11 4 2 17,S 5 8 5 1,S 5 11 5 1,S 14 8 5 1,S 14 11 5 1,S 5 14 5 1,S 14 14 5 1',
+  keluarga: 'h 3 6 5 5,g 2 12 7 9,h 16 6 5 5,r 15 12 7 9,h 10 11 4 4,y 9 16 6 5,H 3 5 5 2,H 16 5 5 2,H 10 10 4 2',
+  nyatakan: 'w 2 3 20 12,w 5 15 4 4,k 5 6 14 2,k 5 10 9 2',
+  mundur: 'o 12 2 10 20,O 14 4 6 16,y 14 12 2 2,g 2 10 7 4,g 1 11 2 2,g 4 7 2 10,g 3 9 2 6',
+  serah: 'y 8 3 8 9,w 9 5 6 1,w 9 7 6 1,h 1 13 8 4,h 15 13 8 4,b 1 17 5 4,p 18 17 5 4',
+  catat: 'w 4 2 13 20,S 6 5 9 1,S 6 8 9 1,S 6 11 9 1,S 6 14 6 1,a 17 6 3 11,k 17 17 3 2,r 17 4 3 2',
+  grafik: 'w 2 3 20 18,k 4 5 1 14,k 4 18 16 1,s 7 13 3 5,b 11 10 3 8,g 15 6 3 12',
+  palsu: 'w 2 3 20 18,k 4 5 1 14,k 4 18 16 1,s 7 13 3 5,b 11 10 3 8,r 15 6 3 12/x',
+  kuitansi: 'w 5 2 14 18,w 5 20 2 2,w 9 20 2 2,w 13 20 2 2,w 17 20 2 2,k 8 5 8 2,S 8 9 5 1,S 15 9 1 1,S 8 12 5 1,S 15 12 1 1,r 8 15 8 2',
+  layar: 'k 2 4 20 13,B 4 6 16 9,k 10 17 4 3,k 7 20 10 1,b 6 11 3 4,g 10 9 3 6,r 14 7 3 8',
+  mobil: 'k 1 11 22 6,r 1 10 22 6,r 5 5 13 6,B 7 6 4 4,B 12 6 5 4,k 4 15 5 5,k 15 15 5 5,s 6 17 1 1,s 17 17 1 1,y 21 11 2 2',
+  nilai: 'y 11 2 2 3,y 10 5 4 3,y 2 8 20 3,y 4 11 16 2,y 6 13 12 3,y 5 16 5 3,y 14 16 5 3,y 4 19 3 2,y 17 19 3 2',
+  lencana: 'r 6 2 5 8,w 13 2 5 8,y 7 9 10 11,y 5 11 14 7,a 10 12 4 5',
+  telepon: 'k 7 1 10 22,B 8 4 8 14,w 11 19 2 2,r 10 8 4 4,r 11 7 2 6',
+  jam: 'k 3 3 18 18,w 5 5 14 14,k 11 7 2 6,r 12 11 5 2',
+  amanah: 'O 3 8 18 12,o 3 12 18 2,y 10 11 4 5,o 8 4 8 2,o 8 4 2 4,o 14 4 2 4',
+  cari: 'k 3 3 12 12,B 5 5 8 8,o 14 14 3 3,o 16 16 3 3,o 18 18 4 4',
+  jalur: 's 2 15 6 6,b 9 10 6 11,g 16 4 6 17,w 4 17 2 2,w 11 12 2 2,w 11 16 2 2,w 18 6 2 2,w 18 10 2 2,w 18 14 2 2',
+  rahasia: 'S 7 3 10 2,S 7 3 2 8,S 15 3 2 8,y 4 10 16 11,k 11 13 2 5',
+  perisai: 'b 4 3 16 10,b 5 13 14 3,b 7 16 10 3,b 10 19 4 2,w 7 9 3 3,w 9 11 3 3,w 11 9 3 3,w 13 7 3 3',
+  gedung: 's 3 7 18 14,k 2 5 20 2,B 5 9 4 3,B 10 9 4 3,B 15 9 4 3,B 5 14 4 3,B 15 14 4 3,o 10 14 4 7',
+  viral: 'k 7 1 10 22,w 8 4 8 14,r 10 8 2 2,r 12 8 2 2,r 10 10 4 2,r 11 12 2 1/x'
+};
+const ikon = (nama, latar) => kanvas(24, 24, g => {
+  kotak(g, latar || '#8ed4ea', 0, 0, 24, 24);
+  const [isi, x] = (IKON[nama] || '').split('/');
+  isi.split(',').forEach(s => { const q = s.split(' '); if (q.length === 5) kotak(g, W[q[0]], +q[1], +q[2], +q[3], +q[4]); });
+  if (x) for (let i = 0; i < 19; i++) kotak(g, W.k, 2 + i, 2 + i, 3, 3);
+});
+const bintang = (n, kosong = '#b9c4cc') => {
+  const c = kanvas(36, 11, g => { for (let i = 0; i < 3; i++) for (const [a, y, l] of [[5, 0, 1], [4, 1, 3], [4, 2, 3], [0, 3, 11], [1, 4, 9], [2, 5, 7], [2, 6, 7], [2, 7, 7], [1, 8, 4], [6, 8, 4], [1, 9, 2], [8, 9, 2]]) kotak(g, i < n ? '#f2a900' : kosong, i * 12 + a, y, l, 1); });
+  c.className = 'bintang'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', n + ' dari 3 bintang'); return c;
+};
+function wajah(g, o, m) {
+  kotak(g, o.kulit, 0, 0, 16, 16); kotak(g, o.rambut, 0, 0, 16, 4); kotak(g, o.rambut, 0, 4, 2, 4); kotak(g, o.rambut, 14, 4, 2, 4);
+  if (o.jilbab) { kotak(g, o.jilbab, 0, 0, 16, 4); kotak(g, o.jilbab, 0, 0, 3, 16); kotak(g, o.jilbab, 13, 0, 3, 16); kotak(g, o.jilbab, 3, 14, 10, 2); }
+  const t = '#1c1512', a = '#5a4030', b = '#8c2b22';
+  kotak(g, '#fff', 3, 7, 4, 3); kotak(g, '#fff', 9, 7, 4, 3); kotak(g, t, 5, 7, 2, 3); kotak(g, t, 9, 7, 2, 3);
+  if (m === 'curiga') { kotak(g, t, 3, 6, 4, 1); kotak(g, t, 9, 5, 4, 1); }
+  else if (m === 'sedih') { kotak(g, t, 5, 5, 2, 1); kotak(g, t, 3, 6, 2, 1); kotak(g, t, 9, 5, 2, 1); kotak(g, t, 11, 6, 2, 1); }
+  else { kotak(g, a, 4, 5, 3, 1); kotak(g, a, 9, 5, 3, 1); }
+  if (m === 'senang') { kotak(g, b, 4, 11, 1, 1); kotak(g, b, 11, 11, 1, 1); kotak(g, b, 5, 12, 6, 1); kotak(g, '#e98f7a', 3, 10, 1, 1); kotak(g, '#e98f7a', 12, 10, 1, 1); }
+  else if (m === 'sedih') { kotak(g, b, 6, 12, 4, 1); kotak(g, b, 5, 13, 1, 1); kotak(g, b, 10, 13, 1, 1); }
+  else kotak(g, b, 6, 12, 4, 1);
+  if (o.kumis) kotak(g, o.rambut, 5, 11, 6, 1);
+  if (o.kacamata) for (const x of [2, 9]) { kotak(g, t, x, 6, 5, 1); kotak(g, t, x, 10, 5, 1); kotak(g, t, x, 6, 1, 5); kotak(g, t, x + 4, 6, 1, 5); }
+}
+const ORANG = {
+  anda: { nama: 'Anda, pegawai baru', kulit: '#d79a68', rambut: '#24180f', baju: '#c9ab72', celana: '#4b3a2a' },
+  ratna: { nama: 'Bu Ratna, kepala kantor', kulit: '#c98a5b', rambut: '#24180f', jilbab: '#7d5bb5', baju: '#c9ab72', celana: '#4b3a2a' },
+  darma: { nama: 'Pak Darma, warga', kulit: '#b87a4c', rambut: '#4a4642', baju: '#2f9a68', celana: '#2d4a78', kumis: 1 },
+  sari: { nama: 'Sari, sepupu Anda', kulit: '#d79a68', rambut: '#24180f', jilbab: '#e88b2d', baju: '#2f7fd6', celana: '#24303c' },
+  hendra: { nama: 'Pak Hendra, kepala bidang', kulit: '#c08355', rambut: '#6a6a6a', baju: '#c9ab72', celana: '#4b3a2a', kacamata: 1 },
+  bima: { nama: 'Bima, rekan kerja', kulit: '#b87a4c', rambut: '#3a2414', baju: '#c9ab72', celana: '#4b3a2a' }
+};
+GM.ORANG = ORANG;
+
+/* ---------- Dunia 3D ---------- */
+const ren = new THREE.WebGLRenderer({ antialias: true });
+ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; stage.appendChild(ren.domElement);
+const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, 1, 200);
+const langit = new THREE.HemisphereLight('#ffffff', '#dccfbd', .64), mata = new THREE.DirectionalLight('#fff3da', .62);
+mata.position.set(9, 15, 7); mata.castShadow = true; mata.shadow.mapSize.set(2048, 2048); mata.shadow.bias = -.0006; mata.shadow.normalBias = .03; sc.add(langit, mata);
+const G = new THREE.BoxGeometry(1, 1, 1), MAT = {}, V = new THREE.Vector3();
+const mt = w => MAT[w] || (MAT[w] = Object.assign(new THREE.MeshLambertMaterial({ color: w }), { userData: { w } }));
+const MI = new THREE.MeshLambertMaterial({ color: '#ffffff' });
+let R, benda = {}, halangan = [], batas = [6, 5], semua = [], anda, pemandu, bawaan, sementara, info = {};
+
+/* balok: x,z = tengah; y = alas */
+function b(p, w, x, y, z, a, t, d) { const m = new THREE.Mesh(G, mt(w)); m.scale.set(a, t, d); m.position.set(x, y + t / 2, z); m.castShadow = m.receiveShadow = true; p.add(m); return m; }
+function tekstur(c) { const t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; }
+function gambarDi(p, c, x, y, z, a, t, ry) { const m = new THREE.Mesh(new THREE.PlaneGeometry(a, t), new THREE.MeshLambertMaterial({ map: tekstur(c) })); m.position.set(x, y, z); m.rotation.y = ry || 0; p.add(m); return m; }
+/* tulisan dibuat dengan 80 piksel per satuan supaya tajam */
+function tulis(p, teks, latar, warna, x, y, z, a, t, ry) {
+  const baris = [].concat(teks), w = Math.round(a * 80), hh = Math.round(t * 80);
+  return gambarDi(p, kanvas(w, hh, g => {
+    kotak(g, latar, 0, 0, w, hh); g.fillStyle = warna; g.textAlign = 'center'; g.textBaseline = 'middle';
+    let u = Math.floor(hh / baris.length * .78); const huruf = () => g.font = '700 ' + u + 'px "Atkinson Hyperlegible",Arial,sans-serif';
+    huruf(); while (u > 8 && Math.max(...baris.map(s => g.measureText(s).width)) > w * .92) { u--; huruf(); }
+    baris.forEach((s, i) => g.fillText(s, w / 2, hh * (i + .5) / baris.length + 1));
+  }), x, y, z, a, t, ry);
+}
+/* satukan semua balok satu grup menjadi satu gambar supaya ringan di HP */
+function padatkan(g) {
+  g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(), l = [];
+  g.traverse(m => { if (m.isMesh && m.geometry === G && m.material.userData.w && !m.userData.gerak) l.push(m); });
+  if (!l.length) return;
+  const im = new THREE.InstancedMesh(G, MI, l.length), c = new THREE.Color(), x = new THREE.Matrix4();
+  l.forEach((m, i) => { im.setMatrixAt(i, x.multiplyMatrices(inv, m.matrixWorld)); im.setColorAt(i, c.set(m.material.userData.w)); m.parent.remove(m); });
+  im.castShadow = im.receiveShadow = true; im.frustumCulled = false; g.add(im);
+}
+const halang = (x, z, a, d) => halangan.push([x - a / 2 - .35, x + a / 2 + .35, z - d / 2 - .35, z + d / 2 + .35]);
+/* benda bertugas: berdiri = [x,z] tempat tokoh berdiri, tinggi = letak label */
+function grup(id, x, z, berdiri, tinggi, label) { const g = new THREE.Group(); g.position.set(x, 0, z); g.userData.id = id; R.add(g); benda[id] = { g, berdiri, tinggi, label }; return g; }
+
+const PROP = {
+  kado(g) { b(g, W.r, 0, 0, 0, .62, .5, .62); b(g, W.y, 0, 0, 0, .14, .52, .65); b(g, W.y, 0, 0, 0, .65, .52, .14); b(g, W.y, -.14, .52, 0, .2, .16, .14); b(g, W.y, .14, .52, 0, .2, .16, .14); },
+  amplop(g) { b(g, '#ffffff', 0, .1, 0, .7, .1, .5); b(g, W.r, 0, .19, 0, .16, .04, .16); },
+  uang(g) { b(g, W.g, 0, .05, 0, .7, .22, .4); b(g, '#ffffff', 0, .05, 0, .18, .24, .42); },
+  map(g) { b(g, W.y, 0, .08, 0, .66, .12, .5); b(g, '#ffffff', 0, .2, 0, .56, .03, .42); },
+  parsel(g) { b(g, W.O, 0, 0, 0, .8, .32, .6); b(g, W.r, -.2, .32, 0, .24, .26, .3); b(g, W.g, .06, .32, 0, .2, .38, .2); b(g, W.a, .28, .32, 0, .18, .2, .24); }
+};
+function prop(nama) { if (bawaan) sc.remove(bawaan); bawaan = null; semua.forEach(o => o.bawa = false); if (!nama) return; bawaan = new THREE.Group(); PROP[nama](bawaan); sc.add(bawaan); }
+
+function tokoh(id, x, z, ry) {
+  const o = ORANG[id], g = new THREE.Group(), tb = new THREE.Group(); g.add(tb); sc.add(g); g.position.set(x, 0, z); g.rotation.y = ry || 0;
+  const sendi = (px, py, w, a, t, d, u) => { const s = new THREE.Group(); s.position.set(px, py, 0); b(s, w, 0, -t, 0, a, t, d); b(s, u, 0, -t - .18, 0, a, .18, d); tb.add(s); return s; };
+  const kk = sendi(-.2, .75, o.celana, .34, .62, .36, '#1c1512'), kn = sendi(.2, .75, o.celana, .34, .62, .36, '#1c1512');
+  b(tb, o.baju, 0, .75, 0, .86, .85, .46); b(tb, '#ffffff', .22, 1.25, .24, .22, .14, .03);
+  const lk = sendi(-.56, 1.56, o.baju, .24, .55, .34, o.kulit), ln = sendi(.56, 1.56, o.baju, .24, .55, .34, o.kulit);
+  const c = kanvas(16, 16, q => wajah(q, o, 'biasa')), tx = tekstur(c), rb = mt(o.jilbab || o.rambut), kl = mt(o.jilbab || o.kulit);
+  const kp = new THREE.Mesh(new THREE.BoxGeometry(.92, .92, .86), [kl, kl, rb, kl, new THREE.MeshLambertMaterial({ map: tx }), rb]); kp.position.y = 2.08; kp.castShadow = true; tb.add(kp);
+  b(tb, o.jilbab || o.rambut, 0, 2.5, -.03, .98, .14, .94); b(tb, o.jilbab || o.rambut, 0, 1.95, -.44, .98, .6, .1);
+  const r = { id, g, tb, kk, kn, lk, ln, kp, bawa: false, jalan: 0, loncat: 0, mood(m) { wajah(c.getContext('2d'), o, m); tx.needsUpdate = true; } };
+  semua.push(r); return r;
+}
+const cariTokoh = id => semua.find(o => o.id === id);
+function buang(o) { sc.remove(o.g); semua = semua.filter(x => x !== o); }
+
+/* ---------- Gerak, jalur, kamera ---------- */
+const gerak = new Set();
+function tween(ms, f) { return new Promise(ok => { if (diam) ms = 1; let t = 0; const j = dt => { t += dt * 1000; const k = Math.min(t / ms, 1); f(k); if (k === 1) { gerak.delete(j); ok(); } }; gerak.add(j); }); }
+const jeda = ms => tween(ms, () => {});
+function hadap(o, x, z) { const a = Math.atan2(x - o.g.position.x, z - o.g.position.z), s = o.g.rotation.y; let d = (a - s) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return tween(150, k => o.g.rotation.y = s + d * k); }
+const kena = (x, z) => halangan.some(h => x > h[0] && x < h[1] && z > h[2] && z < h[3]);
+function lurus(a, c) { const n = Math.ceil(Math.hypot(c[0] - a[0], c[1] - a[1]) / .15); for (let i = 1; i < n; i++) if (kena(a[0] + (c[0] - a[0]) * i / n, a[1] + (c[1] - a[1]) * i / n)) return false; return true; }
+/* jalur menghindari perabot: BFS di petak setengah satuan, lalu diluruskan */
+function jalur(a, c) {
+  if (lurus(a, c)) return [c];
+  const s = .5, k = (i, j) => i + ',' + j, asal = [Math.round(a[0] / s), Math.round(a[1] / s)], tuju = [Math.round(c[0] / s), Math.round(c[1] / s)], dari = { [k(...asal)]: null }, q = [asal]; let ada = false;
+  while (q.length) {
+    const n = q.shift(); if (n[0] === tuju[0] && n[1] === tuju[1]) { ada = true; break; }
+    for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const x = n[0] + i, z = n[1] + j, akhir = x === tuju[0] && z === tuju[1];
+      if (k(x, z) in dari || Math.abs(x * s) > batas[0] || Math.abs(z * s) > batas[1] || (!akhir && kena(x * s, z * s))) continue;
+      dari[k(x, z)] = n; q.push([x, z]);
+    }
+  }
+  if (!ada) return [c];
+  const p = []; for (let n = tuju; n; n = dari[k(...n)]) p.unshift([n[0] * s, n[1] * s]);
+  p[0] = a; p[p.length - 1] = c; const h = []; let i = 0;
+  while (i < p.length - 1) { let j = p.length - 1; while (j > i + 1 && !lurus(p[i], p[j])) j--; h.push(p[j]); i = j; }
+  return h;
+}
+async function jalan(o, x, z) {
+  const p = o.g.position; if (Math.hypot(x - p.x, z - p.z) < .05) return;
+  for (const [tx, tz] of jalur([p.x, p.z], [x, z])) { const a = p.x, c = p.z, j = Math.hypot(tx - a, tz - c); await hadap(o, tx, tz); o.jalan = 1; await tween(j / 5 * 1000, k => { p.x = a + (tx - a) * k; p.z = c + (tz - c) * k; }); }
+  o.jalan = 0;
+}
+const fok = { x: 0, y: 1, z: 0, l: 15, t: 13 }, ke = { ...fok }; let awalFok = { ...fok }, putar = 0, yaw = 0;
+const sorot = (x, y, z, l) => Object.assign(ke, { x, y, z, l, t: l * .8 }), lepas = () => Object.assign(ke, awalFok);
+new ResizeObserver(() => { const w = stage.clientWidth, t = stage.clientHeight; if (!w || !t) return; ren.setSize(w, t); cam.aspect = w / t; }).observe(stage);
+let lama = performance.now(), wk = 0;
+function bingkai(n) {
+  requestAnimationFrame(bingkai);
+  const dt = Math.max(0, Math.min((n - lama) / 1000, .05)); lama = n; wk += dt;
+  for (const j of [...gerak]) j(dt);
+  if (info.tiap && !diam) info.tiap(wk, dt);
+  for (const o of semua) {
+    const s = o.jalan ? Math.sin(wk * 13) * .65 : 0; o.kk.rotation.x = s; o.kn.rotation.x = -s; o.lk.rotation.x = o.bawa ? -1.35 : o.loncat ? -2.7 : -s; o.ln.rotation.x = o.bawa ? -1.35 : o.loncat ? -2.7 : s;
+    o.tb.position.y = o.jalan ? Math.abs(s) * .1 : o.loncat ? Math.abs(Math.sin(wk * 7)) * .35 : 0; o.kp.position.y = 2.08 + (diam ? 0 : Math.sin(wk * 2.2 + o.g.id) * .015);
+    if (o.bawa && bawaan) { bawaan.position.set(0, 1.18, .72).applyAxisAngle(V.set(0, 1, 0), o.g.rotation.y).add(o.g.position); bawaan.rotation.y = o.g.rotation.y; }
+  }
+  const k = diam ? 1 : 1 - Math.exp(-dt * 4.5); for (const i in fok) fok[i] += (ke[i] - fok[i]) * k; yaw += (putar - yaw) * k;
+  const tg = Math.tan(cam.fov * Math.PI / 360), d = Math.max(fok.t / 2 / tg, fok.l / 2 / (tg * cam.aspect)), a = .74 + yaw, e = .6;
+  cam.position.set(fok.x + Math.sin(a) * Math.cos(e) * d, fok.y + Math.sin(e) * d, fok.z + Math.cos(a) * Math.cos(e) * d); cam.far = d + 80; cam.updateProjectionMatrix(); cam.lookAt(fok.x, fok.y, fok.z);
+  ren.render(sc, cam);
+  const w = stage.clientWidth, t = stage.clientHeight;
+  for (const el of tanda) {
+    const q = benda[el.dataset.id]; V.set(q.g.position.x, q.tinggi + (diam ? 0 : Math.sin(wk * 3) * .06), q.g.position.z).project(cam);
+    const m = el.offsetWidth / 2 + 4, x = Math.max(m, Math.min(w - m, (V.x + 1) / 2 * w)), y = Math.max(el.offsetHeight + 4, Math.min(t - 14, (1 - V.y) / 2 * t));
+    el.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;
+  }
+}
+
+/* ---------- Tanda dan ketukan ---------- */
+let tanda = [], pilih = null;
+/* daftar: [[id, label, kelas], ...]; hasilnya id yang diketuk */
+function ketuk(daftar) {
+  copot();
+  return new Promise(ok => {
+    pilih = id => { if (daftar.some(d => d[0] === id)) { copot(); ok(id); } };
+    tanda = daftar.map(([id, label, kelas]) => { const e = document.createElement('button'); e.className = 'tanda ' + (kelas || ''); e.dataset.id = id; e.textContent = label || benda[id].label; e.onclick = () => pilih && pilih(id); stage.appendChild(e); return e; });
+  });
+}
+function copot() { tanda.forEach(e => e.remove()); tanda = []; pilih = null; }
+let tekan = null; const sinar = new THREE.Raycaster();
+stage.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; tekan = { x: e.clientX, y: e.clientY, p: putar, g: 0 }; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e => { if (!tekan) return; const d = e.clientX - tekan.x; if (Math.hypot(d, e.clientY - tekan.y) > 8) tekan.g = 1; if (tekan.g) putar = Math.max(-.55, Math.min(.55, tekan.p - d * .004)); });
+stage.addEventListener('pointercancel', () => tekan = null);
+stage.addEventListener('pointerup', e => {
+  const q = tekan; tekan = null; if (!q || q.g || !pilih) return; const r = stage.getBoundingClientRect();
+  sinar.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, cam);
+  const k = sinar.intersectObject(R, true)[0]; let o = k && k.object; while (o && !o.userData.id) o = o.parent; if (o) pilih(o.userData.id);
+});
+
+/* ---------- Panel ---------- */
+function panel({ siapa = 'anda', mood = 'biasa', gambar, judul, kelas = '', html = '', tombol = [], lebar }) {
+  $('isi').className = lebar ? 'lebar' : ''; const w = $('wajah');
+  if (gambar) { w.width = w.height = 24; w.getContext('2d').drawImage(ikon(gambar), 0, 0); } else { w.width = w.height = 16; wajah(w.getContext('2d'), ORANG[siapa], mood); }
+  document.querySelectorAll('.dok').forEach(d => d.remove());
+  $('teks').innerHTML = `<h2 class="${kelas}">${judul || ORANG[siapa].nama}</h2>${html}`; $('aksi').replaceChildren(); $('panel').scrollTop = 0;
+  return new Promise(ok => tombol.forEach((t, i) => {
+    const o = typeof t === 'string' ? { teks: t } : t, e = document.createElement(o.href ? 'a' : 'button');
+    if (o.href) e.href = o.href; else e.onclick = () => { if (o.mati) return; $('aksi').replaceChildren(); ok(i); };
+    e.textContent = o.teks; if (o.isi) { const s = document.createElement('span'); s.append(o.isi); e.append(s); } if (o.mati) e.setAttribute('aria-disabled', 'true');
+    e.className = (o.kelas || '') + (tombol.length === 1 || o.utama ? ' utama' : ''); $('aksi').append(e);
+  }));
+}
+const acak = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- Adegan ---------- */
+function bersih() {
+  gerak.clear(); copot(); prop(); [...semua].forEach(buang); if (sementara) sc.remove(sementara); sementara = null;
+  if (R) { sc.remove(R); R.traverse(m => { if (m.isInstancedMesh) m.dispose(); else if (m.material && m.material.map) { m.material.map.dispose(); m.material.dispose(); m.geometry.dispose(); } }); }
+  R = new THREE.Group(); sc.add(R); benda = {}; halangan = []; batas = [6, 5]; pemandu = null; putar = 0;
+}
+function pasang(nama) {
+  bersih(); info = GM.adegan[nama]() || {}; if (info.batas) batas = info.batas;
+  Object.values(benda).forEach(q => padatkan(q.g)); const statis = new THREE.Group();
+  [...R.children].forEach(m => { if (m.isMesh) statis.add(m); }); R.add(statis); padatkan(statis);
+  sc.background = new THREE.Color(info.langit || '#8ed4ea'); langit.intensity = info.terang || .64; mata.color.set(info.sinar || '#fff3da');
+  const s = info.bayang || 11; Object.assign(mata.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 1, far: 50 }); mata.shadow.camera.updateProjectionMatrix();
+  awalFok = Object.assign({ x: -.2, y: 1.1, z: 0, l: 15.5, t: 13.4 }, info.fok); Object.assign(fok, awalFok); lepas();
+  anda = tokoh('anda', info.mulai[0], info.mulai[1], info.mulai[2]);
+  if (info.pemandu) { pemandu = tokoh('ratna', ...info.pemandu); halang(info.pemandu[0], info.pemandu[1], .5, .5); }
+}
+
+/* ---------- Langkah misi ---------- */
+let salah = 0;
+const nilai = () => salah <= 1 ? 3 : salah <= 3 ? 2 : 1;
+function catatSalah() { salah++; GM.gantiNilai(nilai()); }
+const keliru = (html, t = 'Coba lagi') => { anda.mood('sedih'); return panel({ mood: 'sedih', judul: 'Kurang tepat', kelas: 'buruk', html: `<p>${html}</p>`, tombol: [t] }).then(() => anda.mood('biasa')); };
+const benar = (html, t = 'Lanjut') => { anda.mood('senang'); anda.loncat = anda.bawa ? 0 : 1; return panel({ mood: 'senang', judul: 'Tepat', kelas: 'baik', html: `<p>${html}</p>`, tombol: [t] }).then(() => { anda.loncat = 0; anda.mood('biasa'); }); };
+async function keBenda(id, l = 6.5) { const q = benda[id], p = q.g.position; sorot(p.x, 1.5, p.z, l); await jalan(anda, ...q.berdiri); await hadap(anda, p.x, p.z); }
+async function lempar(id) { anda.bawa = false; const a = bawaan.position.clone(), q = benda[id], p = q.g.position, y = q.jatuh || 1; await tween(550, k => bawaan.position.set(a.x + (p.x - a.x) * k, a.y + (y - a.y) * k + Math.sin(k * Math.PI) * 1.4, a.z + (p.z - a.z) * k)); prop(); }
+/* anak tangga bernomor untuk urutan dan pasangan yang benar */
+const TANGGA = ['#d93a2b', '#e88b2d', '#ffd84a', '#2f9a68', '#1667c7', '#7d5bb5'];
+function mulaiTangga(n) { if (sementara) sc.remove(sementara); sementara = new THREE.Group(); sc.add(sementara); const [x, z] = info.tangga || [0, 0]; sementara.position.set(x, 0, z); sorot(x + (n - 1) * .3, 1.2, z, 8.5); }
+async function anakTangga(i, n) {
+  const g = new THREE.Group(), t = .35 + i * .3, w = TANGGA[i % 6]; b(g, w, 0, 0, 0, .72, t, .8); tulis(g, '' + (i + 1), w, i === 2 ? '#182838' : '#ffffff', 0, t + .012, 0, .6, .6).rotation.x = -Math.PI / 2;
+  g.position.x = i * .74 - (n - 1) * .37; sementara.add(g); await tween(380, k => g.position.y = (1 - k * k) * 4);
+}
+
+const LANGKAH = {
+  dialog: s => { const o = cariTokoh(s.siapa); if (o) o.mood(s.mood || 'biasa'); if (s.sorot) sorot(...s.sorot); return panel({ siapa: s.siapa, mood: s.mood, judul: s.judul, html: `<p>${s.teks}</p>`, tombol: [s.tombol || 'Lanjut'] }); },
+  async belajar(s) {
+    const id = Object.keys(s.benda), tahu = [];
+    while (tahu.length < id.length) {
+      lepas(); panel({ siapa: 'ratna', judul: `Pelajari benda: ${tahu.length} dari ${id.length}`, html: `<p>${tahu.length ? 'Lanjutkan ke benda berikutnya.' : 'Ketuk benda bertanda kuning. Geser gambar untuk memutar pandangan.'}</p>` });
+      const p = await ketuk(id.map(i => [i, '', tahu.includes(i) ? 'sudah' : ''])); panel({ judul: benda[p].label, html: '<p>Berjalan ke sana…</p>' });
+      await keBenda(p); const [gambar, judul, html] = s.benda[p]; await panel({ gambar, judul, html, tombol: ['Mengerti'] }); if (!tahu.includes(p)) tahu.push(p);
+    }
+    lepas();
+  },
+  async datang(s) {
+    lepas(); panel({ html: `<p>${s.teks || 'Ada yang datang…'}</p>`, judul: s.judul || 'Ada tamu' }); const o = tokoh(s.siapa, ...s.dari); o.mood(s.mood || 'biasa'); if (s.prop) { prop(s.prop); o.bawa = true; }
+    await Promise.all([jalan(o, ...s.ke), jalan(anda, ...s.anda)]); await Promise.all([hadap(o, ...s.anda), hadap(anda, ...s.ke)]); sorot((s.ke[0] + s.anda[0]) / 2, 1.4, (s.ke[1] + s.anda[1]) / 2, 7);
+  },
+  async pergi(s) { const o = cariTokoh(s.siapa); o.mood(s.mood || 'senang'); lepas(); if (s.teks) panel({ siapa: s.siapa, mood: s.mood || 'senang', html: `<p>${s.teks}</p>` }); await jalan(o, ...s.ke); if (o.bawa) prop(); buang(o); },
+  /* opsi: [teks, benar, alasan, efek]; efek 'ambil' = barang pindah ke tangan Anda */
+  async pilih(s) {
+    const tamu = cariTokoh(s.siapa);
+    for (;;) {
+      const op = acak(s.opsi), i = await panel({ siapa: s.siapa, mood: s.mood, judul: s.judul, html: `<p>${s.teks}</p>`, tombol: op.map(o => o[0]) }), o = op[i];
+      if (o[1]) { await benar(o[2]); return; }
+      catatSalah(); if (o[3] === 'ambil' && tamu) { tamu.bawa = false; anda.bawa = true; } else if (tamu) tamu.mood('curiga');
+      await jeda(350); await keliru(o[2]); if (o[3] === 'ambil' && tamu) { anda.bawa = false; tamu.bawa = true; } if (tamu) tamu.mood(s.mood || 'biasa');
+    }
+  },
+  /* membawa barang ke tempat yang tepat; tempat: {id: [label, benar, alasan]} */
+  async bawa(s) {
+    prop(s.prop); const q = benda[s.dari], p = q.g.position; bawaan.position.set(p.x + .5, q.taruh || 1, p.z); lepas();
+    sorot(p.x, 1.2, p.z, 7); await panel({ mood: 'curiga', judul: s.judul, html: `<p>${s.teks}</p>`, tombol: [s.tombol || 'Ambil'] }); await keBenda(s.dari); anda.bawa = true;
+    for (;;) {
+      lepas(); panel({ mood: 'curiga', judul: 'Bawa ke mana?', html: `<p>${s.tanya}</p>` }); const id = await ketuk(Object.keys(s.tempat).map(i => [i, s.tempat[i][0]]));
+      panel({ html: '<p>Berjalan ke sana…</p>', judul: s.tempat[id][0] }); await keBenda(id, 7); if (s.tempat[id][1]) { await lempar(id); await benar(s.tempat[id][2]); lepas(); return; } catatSalah(); await keliru(s.tempat[id][2], 'Cari tempat lain');
+    }
+  },
+  /* memilah barang ke dua tempat; butir: [prop, ikon, teks, id tempat, alasan] */
+  async pilah(s) {
+    lepas(); await jalan(anda, ...(s.berdiri || info.mulai)); let n = 0;
+    for (const [pr, gambar, teks, id, alasan] of acak(s.butir)) {
+      n++; prop(pr); anda.bawa = true;
+      for (;;) {
+        panel({ gambar, judul: `${s.judul} (${n} dari ${s.butir.length})`, html: `<p><b>${teks}</b></p><p>${s.tanya}</p>` }); const k = await ketuk(Object.keys(s.tempat).map(i => [i, s.tempat[i]]));
+        await hadap(anda, benda[k].g.position.x, benda[k].g.position.z); if (k === id) { await lempar(k); await panel({ gambar, judul: 'Tepat', kelas: 'baik', html: `<p>${alasan}</p>`, tombol: ['Lanjut'] }); break; }
+        catatSalah(); await keliru(alasan);
+      }
+    }
+  },
+  /* menyusun langkah berurutan */
+  async urut(s) {
+    mulaiTangga(s.butir.length); let sisa = acak(s.butir);
+    for (let i = 0; i < s.butir.length; i++) {
+      const susun = s.butir.slice(0, i).map(x => `<li>${x}</li>`).join('');
+      for (;;) {
+        const k = await panel({ siapa: 'ratna', judul: s.judul, html: `<p>${i ? 'Apa langkah berikutnya?' : s.teks}</p>${susun && `<ol>${susun}</ol>`}`, tombol: sisa.length > 1 ? sisa : [{ teks: sisa[0] }] });
+        if (sisa[k] === s.butir[i]) { sisa = sisa.filter((_, j) => j !== k); await anakTangga(i, s.butir.length); break; }
+        catatSalah(); await keliru(s.salah);
+      }
+    }
+    await benar(s.jelas); sc.remove(sementara); lepas();
+  },
+  /* memasangkan; pasang: [[petunjuk, jawaban], ...] */
+  async cocok(s) {
+    mulaiTangga(s.pasang.length); const daftar = acak(s.pasang); let sisa = acak(s.pasang.map(p => p[1])).concat(s.pengecoh || []);
+    for (let i = 0; i < daftar.length; i++) for (;;) {
+      const k = await panel({ siapa: 'ratna', judul: `${s.judul} (${i + 1} dari ${daftar.length})`, html: `<p>${s.teks}</p><p><b>${daftar[i][0]}</b></p>`, tombol: sisa });
+      if (sisa[k] === daftar[i][1]) { sisa = sisa.filter((_, j) => j !== k); await anakTangga(i, daftar.length); break; }
+      const pas = s.pasang.find(p => p[1] === sisa[k]); catatSalah(); await keliru(pas ? `<b>${sisa[k]}</b> cocok untuk: ${pas[0]}` : s.kecoh || 'Pilihan itu tidak cocok dengan petunjuknya.');
+    }
+    await benar(s.jelas); sc.remove(sementara); lepas();
+  },
+  /* mencari baris bermasalah di dokumen; baris: [teks, bermasalah, alasan] */
+  async cari(s) {
+    if (s.di) await keBenda(s.di, 7); const total = s.baris.filter(x => x[1]).length; let ketemu = 0;
+    panel({ gambar: 'cari', judul: `${s.judul} (0 dari ${total})`, html: `<p>${s.teks}</p>` });
+    await new Promise(ok => {
+      const d = document.createElement('div'); d.className = 'dok'; $('aksi').after(d);
+      s.baris.forEach(([teks, cacat, alasan]) => {
+        const e = document.createElement('button'); e.textContent = teks; d.append(e);
+        e.onclick = () => {
+          if (e.className || ketemu === total) return; e.className = cacat ? 'cacat' : 'aman'; if (cacat) ketemu++; else catatSalah();
+          $('teks').innerHTML = `<h2 class="${cacat ? 'baik' : 'buruk'}">${cacat ? 'Ketemu' : 'Baris ini benar'} (${ketemu} dari ${total})</h2><p>${alasan}</p>`; $('panel').scrollTop = 0;
+          if (ketemu === total) { const l = document.createElement('button'); l.className = 'utama'; l.textContent = 'Lanjut'; l.onclick = ok; $('aksi').replaceChildren(l); }
+        };
+      });
+    });
+    await benar(s.jelas); lepas();
+  }
+};
+async function jalankan(m) {
+  salah = 0; GM.gantiNilai(3); pasang(m.adegan);
+  for (let i = 0; i < m.langkah.length; i++) { $('maju').innerHTML = m.langkah.map((_, j) => `<i class="${j < i ? 'ok' : ''}"></i>`).join(''); await LANGKAH[m.langkah[i].t](m.langkah[i]); }
+  $('maju').innerHTML = m.langkah.map(() => '<i class="ok"></i>').join(''); prop(); lepas(); anda.mood('senang'); anda.loncat = 1; if (pemandu) { pemandu.mood('senang'); pemandu.loncat = 1; }
+  return nilai();
+}
+Object.assign(GM, { b, tulis, grup, halang, tokoh, ketuk, panel, pasang, bersih, jalankan, jalan, hadap, sorot, lepas, ikon, bintang, copot, W, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
+}
