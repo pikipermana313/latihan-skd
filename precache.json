@@ -169,6 +169,7 @@
 "assets/game/perabot.js",
 "assets/game/peraga.js",
 "assets/game/logika.js",
+"assets/game/bijak.js",
 "assets/game/main.js",
 "data/g/integritas.js",
 "data/g/nasionalisme.js",
@@ -179,5 +180,11 @@
 "data/g/stasiun-deret.js",
 "data/g/kantor-detektif.js",
 "data/g/pasar-kota.js",
-"data/g/galeri-bentuk.js"
+"data/g/galeri-bentuk.js",
+"data/g/bijak-layanan.js",
+"data/g/bijak-kolaborasi.js",
+"data/g/bijak-budaya.js",
+"data/g/bijak-digital.js",
+"data/g/bijak-dinas.js",
+"data/g/bijak-kebangsaan.js"
 ]

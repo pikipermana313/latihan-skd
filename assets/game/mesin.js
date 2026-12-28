@@ -131,7 +131,12 @@ const ORANG = {
   mira: { nama: 'Bu Mira, kepala bank', kulit: '#d79a68', rambut: '#24180f', jilbab: '#2f9a68', baju: '#0f5c38', celana: '#24303c' },
   joko: { nama: 'Pak Joko, kepala stasiun', kulit: '#b87a4c', rambut: '#d93a2b', baju: '#24476b', celana: '#24303c', kumis: 1 },
   tuti: { nama: 'Bu Tuti, pedagang', kulit: '#c98a5b', rambut: '#24180f', jilbab: '#d93a2b', baju: '#ffd84a', celana: '#6d4327' },
-  gilang: { nama: 'Gilang, pelukis', kulit: '#d79a68', rambut: '#7d5bb5', baju: '#ffffff', celana: '#24303c', kacamata: 1 }
+  gilang: { nama: 'Gilang, pelukis', kulit: '#d79a68', rambut: '#7d5bb5', baju: '#ffffff', celana: '#24303c', kacamata: 1 },
+  lestari: { nama: 'Bu Lestari, kepala balai', kulit: '#d79a68', rambut: '#24180f', jilbab: '#0f5c38', baju: '#2f9a68', celana: '#24303c' },
+  andre: { nama: 'Pak Andre, ketua tim', kulit: '#a8683c', rambut: '#24180f', baju: '#1667c7', celana: '#24303c', kacamata: 1 },
+  made: { nama: 'Bli Made, pegiat budaya', kulit: '#b87a4c', rambut: '#8a3f22', baju: '#ffffff', celana: '#6d4327', kumis: 1 },
+  citra: { nama: 'Citra, ahli TI', kulit: '#d79a68', rambut: '#3a2414', baju: '#7d5bb5', celana: '#24303c', kacamata: 1 },
+  agung: { nama: 'Pak Agung, penjaga pos', kulit: '#c08355', rambut: '#24180f', baju: '#d93a2b', celana: '#ffffff', kumis: 1 }
 };
 GM.ORANG = ORANG;
 
@@ -319,8 +324,10 @@ function pasang(nama) {
 }
 
 /* ---------- Langkah misi ---------- */
-let salah = 0;
-const nilai = () => salah <= 1 ? 3 : salah <= 3 ? 2 : 1;
+/* skor: bintang yang ditetapkan langkah tertentu (Kota Bijak memakai jumlah poin); null = dihitung dari jumlah salah */
+let salah = 0, skor = null;
+const nilai = () => skor || (salah <= 1 ? 3 : salah <= 3 ? 2 : 1);
+GM.tetapkanNilai = n => { skor = n; GM.gantiNilai(n); };
 function catatSalah() { salah++; GM.gantiNilai(nilai()); }
 const keliru = (html, t = 'Coba lagi') => { anda.mood('sedih'); return panel({ mood: 'sedih', judul: 'Kurang tepat', kelas: 'buruk', html: `<p>${html}</p>`, tombol: [t] }).then(() => anda.mood('biasa')); };
 const benar = (html, t = 'Lanjut') => { anda.mood('senang'); anda.loncat = anda.bawa ? 0 : 1; return panel({ mood: 'senang', judul: 'Tepat', kelas: 'baik', html: `<p>${html}</p>`, tombol: [t] }).then(() => { anda.loncat = 0; anda.mood('biasa'); }); };
@@ -432,10 +439,10 @@ const LANGKAH = GM.LANGKAH = {
   }
 };
 async function jalankan(m) {
-  salah = 0; GM.gantiNilai(3); pasang(m.adegan);
+  salah = 0; skor = null; GM.gantiNilai(3); pasang(m.adegan);
   for (let i = 0; i < m.langkah.length; i++) { $('maju').innerHTML = m.langkah.map((_, j) => `<i class="${j < i ? 'ok' : ''}"></i>`).join(''); if (GM.tutupPeraga && !['contoh', 'bersama', 'sendiri'].includes(m.langkah[i].t)) GM.tutupPeraga(); await LANGKAH[m.langkah[i].t](m.langkah[i]); }
   $('maju').innerHTML = m.langkah.map(() => '<i class="ok"></i>').join(''); if (GM.tutupPeraga) GM.tutupPeraga(); prop(); lepas(); anda.mood('senang'); anda.loncat = 1; if (pemandu) { pemandu.mood('senang'); pemandu.loncat = 1; }
   return nilai();
 }
-Object.assign(GM, { b, tulis, grup, halang, tokoh, ketuk, panel, pasang, bersih, jalankan, jalan, hadap, sorot, lepas, ikon, bintang, copot, W, sc, acak, tween, benar, keliru, catatSalah, pmd: () => pmd, pemandu: () => pemandu, info: () => info, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
+Object.assign(GM, { b, tulis, grup, halang, tokoh, ketuk, panel, pasang, bersih, jalankan, jalan, hadap, sorot, lepas, ikon, bintang, copot, W, sc, cariTokoh, buang, acak, tween, benar, keliru, catatSalah, pmd: () => pmd, pemandu: () => pemandu, info: () => info, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
 }

@@ -36,7 +36,8 @@
     }).join('');
     var $a = A.root();
     var game = B === 'TWK' ? '<a class="card" href="game.html" style="display:flex;gap:14px;align-items:center;margin-top:14px"><span style="font-size:2rem">🎮</span><span><b>Belajar sambil main: Kota ASN</b><br><span class="muted">24 misi 3D untuk semua bab TWK, lengkap dengan pengenalan istilah.</span></span></a>'
-      : B === 'TIU' ? '<a class="card" href="game.html#logika" style="display:flex;gap:14px;align-items:center;margin-top:14px"><span style="font-size:2rem">🎮</span><span><b>Belajar sambil main: Kota Logika</b><br><span class="muted">43 misi 3D untuk semua bab TIU. Tiap misi dimulai dari contoh yang dikerjakan langkah demi langkah.</span></span></a>' : '';
+      : B === 'TIU' ? '<a class="card" href="game.html#logika" style="display:flex;gap:14px;align-items:center;margin-top:14px"><span style="font-size:2rem">🎮</span><span><b>Belajar sambil main: Kota Logika</b><br><span class="muted">43 misi 3D untuk semua bab TIU. Tiap misi dimulai dari contoh yang dikerjakan langkah demi langkah.</span></span></a>'
+      : '<a class="card" href="game.html#bijak" style="display:flex;gap:14px;align-items:center;margin-top:14px"><span style="font-size:2rem">🎮</span><span><b>Belajar sambil main: Kota Bijak</b><br><span class="muted">24 misi 3D untuk semua bab TKP. Lihat akibat tiap tindakan, lalu susun poin 1 sampai 5.</span></span></a>';
     $a.innerHTML = '<div class="page-hero hero-materi"><div><span class="hero-ikon">📖</span><h1>Materi</h1><p>Baca materinya dulu, lalu latih soalnya.</p></div></div>' +
       '<div class="seg">' + A.SEC.map(function (b) { return '<button class="seg-b b-' + b + (B === b ? ' on' : '') + '" data-sec="' + b + '">' + A.ikonB[b] + ' ' + b + '</button>'; }).join('') + '</div>' +
       game + (isi ? '<div class="grid g2 stagger" style="margin-top:14px">' + isi + '</div>'

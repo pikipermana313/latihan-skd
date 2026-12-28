@@ -1,5 +1,5 @@
 /* Alur game: peta kota, daftar misi, dan kemajuan pemain (localStorage 'skd-game').
- * Dua kota: Kota ASN (TWK, game.html) dan Kota Logika (TIU, game.html#logika).
+ * Tiga kota: Kota ASN (TWK, game.html), Kota Logika (TIU, game.html#logika), dan Kota Bijak (TKP, game.html#bijak).
  * Alamat: game.html (peta), game.html#pelayanan (daftar misi), game.html#<id bab> (langsung ke misi).
  */
 {
@@ -12,7 +12,11 @@ const LOGIKA = { nama: 'Kota Logika', bidang: 'TIU', adegan: 'kotaLogika', alama
   ['bank', 'Bank Angka', 'Berhitung dan Perbandingan', 'Berhitung'], ['stasiun', 'Stasiun Deret', 'Deret Angka'], ['detektif', 'Kantor Detektif', 'Logika dan Verbal'],
   ['pasar', 'Pasar Kota', 'Soal Cerita'], ['galeri', 'Galeri Bentuk', 'Figural']
 ], pangkat: [[0, 'Pemula'], [8, 'Pengamat'], [25, 'Penalar'], [55, 'Analis'], [90, 'Ahli Logika'], [129, 'Mahaguru Logika']] };
-const kotaDari = t => LOGIKA.tempat.some(x => x[0] === t) ? LOGIKA : ASN;
+const BIJAK = { nama: 'Kota Bijak', bidang: 'TKP', adegan: 'kotaBijak', alamat: 'bijak', tempat: [
+  ['layanan', 'Balai Layanan', 'Pelayanan Publik'], ['kolaborasi', 'Gedung Kolaborasi', 'Jejaring Kerja'], ['digital', 'Pusat Digital', 'Teknologi Informasi dan Komunikasi', 'TIK'],
+  ['budaya', 'Balai Budaya', 'Sosial Budaya'], ['dinas', 'Kantor Dinas', 'Profesionalisme'], ['kebangsaan', 'Pos Kebangsaan', 'Anti-radikalisme']
+], pangkat: [[0, 'Pendatang'], [5, 'Penolong'], [12, 'Penengah'], [30, 'Penggerak'], [50, 'Panutan'], [72, 'Bijaksana']] };
+const SEMUA = [ASN, LOGIKA, BIJAK], kotaDari = t => SEMUA.find(K => K.tempat.some(x => x[0] === t));
 let simpan = { bintang: {} };
 try { const s = JSON.parse(localStorage.getItem('skd-game')); if (s && s.bintang) simpan = s; } catch (e) {}
 const catat = () => { try { localStorage.setItem('skd-game', JSON.stringify(simpan)); } catch (e) {} };
@@ -25,10 +29,10 @@ function kepala(judul, teks, tujuan, K) { $('judul').textContent = judul; docume
 GM.gantiNilai = n => { $('kanan').replaceChildren(bintang(n, '#4a5b6c')); };
 
 async function kota(K) {
-  kepala(K.nama, 'Materi', 'index.html#/belajar', K); pasang(K.adegan); const n = jml(K), lain = K === ASN ? LOGIKA : ASN; $('kanan').innerHTML = `<b>${pangkat(K, n)}</b><br>${n} bintang`;
+  kepala(K.nama, 'Materi', 'index.html#/belajar', K); pasang(K.adegan); const n = jml(K), lain = SEMUA.filter(x => x !== K); $('kanan').innerHTML = `<b>${pangkat(K, n)}</b><br>${n} bintang`;
   const naik = K.pangkat.find(p => p[0] > n);
   for (;;) {
-    panel({ mood: 'senang', judul: n ? 'Pilih tempat tugas' : 'Selamat datang di ' + K.nama, tombol: [{ teks: `Pindah ke ${lain.nama} (${lain.bidang})`, href: '#' + lain.alamat }], html: `<p>${n ? `Tiap gedung berisi satu subtema ${K.bidang}. Ketuk gedung untuk melanjutkan misi.` : `Tiap gedung berisi misi dari satu subtema ${K.bidang}. Mulai dari <b>${K.tempat[0][1]}</b>.`}${naik ? ` Pangkat berikutnya: <b>${naik[1]}</b>, ${naik[0] - n} bintang lagi.` : ''}</p>` });
+    panel({ mood: 'senang', judul: n ? 'Pilih tempat tugas' : 'Selamat datang di ' + K.nama, tombol: lain.map(x => ({ teks: `${x.nama} (${x.bidang})`, href: '#' + x.alamat, kelas: 'pendek' })), html: `<p>${n ? `Tiap gedung berisi satu subtema ${K.bidang}. Ketuk gedung untuk melanjutkan misi.` : `Tiap gedung berisi misi dari satu subtema ${K.bidang}. Mulai dari <b>${K.tempat[0][1]}</b>.`}${naik ? ` Pangkat berikutnya: <b>${naik[1]}</b>, ${naik[0] - n} bintang lagi.` : ''}</p>` });
     const id = await ketuk(K.tempat.map(([t, nama, topik, pendek]) => [t, (pendek || topik.replace(/.*\((.*)\)/, '$1')) + '\n' + nama, GM.misi[t] ? '' : 'kunci'])), T = K.tempat.find(t => t[0] === id), q = GM.benda()[id], p = q.g.position;
     GM.sorot(p.x, 1.6, p.z, 12); panel({ judul: T[1], html: `<p>Subtema: <b>${T[2]}</b></p><p>Berjalan ke sana…</p>` }); await jalan(GM.anda(), ...q.berdiri); await GM.hadap(GM.anda(), p.x, p.z);
     if (GM.misi[id]) { location.hash = id; return; }
@@ -50,7 +54,7 @@ async function misi(id) {
   document.querySelectorAll('.ringkas div').forEach((d, i) => d.prepend(ikon(m.ringkas[i][0]))); document.querySelector('#teks h2').append(' ', bintang(n));
   const i = await p; if (i === 0) location.hash = lanjut ? lanjut.id : K.alamat; else rute();
 }
-function rute() { copot(); const h = location.hash.slice(1); if (tempatMisi(h)) misi(h); else if (GM.misi[h]) daftar(h); else kota(h === 'logika' ? LOGIKA : ASN); }
+function rute() { copot(); const h = location.hash.slice(1); if (tempatMisi(h)) misi(h); else if (GM.misi[h]) daftar(h); else kota(SEMUA.find(K => K.alamat === h) || ASN); }
 addEventListener('hashchange', rute);
 /* Tinggi layar yang benar-benar terlihat. Aplikasi terpasang di sebagian HP Android melaporkan tinggi layar penuh,
  * padahal bilah status dan navigasi memakan tempat; bagian bawah panel diberi ruang supaya tombol tidak tertutup. */
