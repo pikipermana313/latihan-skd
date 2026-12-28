@@ -269,6 +269,15 @@ async function anakTangga(i, n) {
 
 const LANGKAH = {
   dialog: s => { const o = cariTokoh(s.siapa); if (o) o.mood(s.mood || 'biasa'); if (s.sorot) sorot(...s.sorot); return panel({ siapa: s.siapa, mood: s.mood, judul: s.judul, html: `<p>${s.teks}</p>`, tombol: [s.tombol || 'Lanjut'] }); },
+  /* pengenalan istilah di awal misi; istilah: [ikon, nama, penjelasan, id benda yang disorot (boleh kosong)] */
+  async kenali(s) {
+    for (let i = 0; i < s.istilah.length;) {
+      const [gambar, nama, html, id] = s.istilah[i], akhir = i === s.istilah.length - 1; if (id) { const p = benda[id].g.position; sorot(p.x, 1.6, p.z, 7.5); } else lepas();
+      const k = await panel({ gambar, judul: nama, html: `<p>${html}</p><p class="ke">Kenali istilah: ${i + 1} dari ${s.istilah.length}</p>`, tombol: [{ teks: akhir ? 'Mulai belajar' : 'Lanjut', utama: 1 }, ...(i ? [{ teks: 'Kembali' }] : [])] });
+      i += k ? -1 : 1;
+    }
+    lepas();
+  },
   async belajar(s) {
     const id = Object.keys(s.benda), tahu = [];
     while (tahu.length < id.length) {

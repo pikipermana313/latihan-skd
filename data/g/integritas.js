@@ -4,7 +4,15 @@
  */
 GM.misi.pelayanan = [
 { id: 'int-gratifikasi', n: 'Gratifikasi dan suap', adegan: 'loket', langkah: [
-  { t: 'dialog', siapa: 'ratna', mood: 'senang', teks: 'Selamat datang. Ini hari pertama Anda di loket. Sebelum warga datang, pelajari dulu <b>tiga benda</b> di ruangan ini.', tombol: 'Mulai' },
+  { t: 'dialog', siapa: 'ratna', mood: 'senang', teks: 'Selamat datang. Ini hari pertama Anda di loket. Sebelum warga datang, <b>kenali dulu istilahnya</b>, lalu pelajari tiga benda di ruangan ini.', tombol: 'Mulai' },
+  { t: 'kenali', istilah: [
+    ['kado', 'Gratifikasi', '<b>Pemberian</b> kepada pegawai, misalnya uang, barang, diskon, tiket, atau fasilitas.', 'papan'],
+    ['uang', 'Suap', 'Pemberian yang <b>ditukar dengan keputusan</b> atau perlakuan. Contohnya uang agar izin diloloskan.'],
+    ['gedung', 'KPK', '<b>Komisi Pemberantasan Korupsi</b>, lembaga negara yang mencegah dan memberantas korupsi. Laporan gratifikasi berujung di sini.'],
+    ['lapor', 'UPG', '<b>Unit Pengendalian Gratifikasi</b>, unit di kantor Anda yang menerima laporan gratifikasi dan meneruskannya ke KPK.', 'upg'],
+    ['serah', 'Rekanan', 'Perusahaan atau orang yang <b>bekerja sama dengan kantor</b>, misalnya pelaksana proyek.'],
+    ['konflik', 'Konflik kepentingan', 'Keadaan saat <b>urusan pribadi</b> bisa memengaruhi tugas Anda.'],
+    ['timbang', 'Penuntut umum', '<b>Jaksa</b> yang membuktikan kesalahan terdakwa di sidang.']] },
   { t: 'belajar', benda: {
     papan: ['kado', 'Apa itu gratifikasi?', '<p><b>Pemberian dalam arti luas</b>: uang, barang, rabat, tiket, atau fasilitas.</p><p>Jika terkait jabatan dan berlawanan dengan tugas, pemberian itu <b>dianggap suap</b>.</p>'],
     komputer: ['hari30', 'Kapan harus lapor?', '<p>Paling lambat <b>30 hari kerja</b> sejak diterima.</p><p>Lapor langsung ke <b>KPK</b> atau lewat <b>UPG</b>, unit pengendalian gratifikasi di kantor Anda.</p>'],
@@ -32,6 +40,12 @@ GM.misi.pelayanan = [
 
 { id: 'int-konflik', n: 'Konflik kepentingan', adegan: 'rapat', langkah: [
   { t: 'dialog', siapa: 'ratna', mood: 'senang', teks: 'Anda ditunjuk menjadi <b>juri lomba inovasi</b>. Sebelum menilai, kenali dulu apa itu konflik kepentingan.', tombol: 'Mulai' },
+  { t: 'kenali', istilah: [
+    ['konflik', 'Konflik kepentingan', 'Keadaan saat <b>urusan pribadi</b> bisa memengaruhi keputusan dalam tugas.', 'papan'],
+    ['timbang', 'Netral', '<b>Tidak memihak</b> siapa pun. Keputusan diambil berdasarkan aturan dan fakta.'],
+    ['nyatakan', 'Menyatakan konflik', '<b>Memberi tahu atasan</b> bahwa Anda punya hubungan dengan pihak yang sedang dinilai.'],
+    ['buku', 'UU dan Permen', '<b>UU</b> adalah undang-undang. <b>Permen</b> adalah peraturan menteri, yang mengatur lebih rinci.', 'buku'],
+    ['gedung', 'PANRB', '<b>Pendayagunaan Aparatur Negara dan Reformasi Birokrasi</b>, kementerian yang mengatur aparatur dan birokrasi.']] },
   { t: 'belajar', benda: {
     papan: ['konflik', 'Dua jenis konflik', '<p><b>Aktual:</b> kepentingan pribadi sudah bertemu dengan keputusan yang ditangani. Nyatakan, lalu jangan ikut memutuskan.</p><p><b>Potensial:</b> suatu saat bisa bersinggungan. Catatkan dan perbarui berkala.</p>'],
     buku: ['buku', 'Dasar aturannya', '<p><b>UU 30/2014:</b> pejabat yang punya konflik kepentingan dilarang menetapkan keputusan.</p><p><b>Permen PANRB 17/2024:</b> cara mengelola konflik kepentingan di instansi pemerintah.</p>'],
@@ -53,6 +67,12 @@ GM.misi.pelayanan = [
 
 { id: 'int-data', n: 'Kejujuran data dan laporan', adegan: 'data', langkah: [
   { t: 'dialog', siapa: 'ratna', teks: 'Besok laporan kinerja dikirim. Tugas Anda memastikan <b>datanya jujur</b>. Pelajari dulu ruangan ini.', tombol: 'Mulai' },
+  { t: 'kenali', istilah: [
+    ['grafik', 'Target dan capaian', '<b>Target</b> adalah hasil yang direncanakan. <b>Capaian</b> adalah hasil yang benar-benar diperoleh.', 'layar'],
+    ['keluarga', 'Responden', 'Orang yang <b>menjawab survei</b>. Datanya harus berasal dari mereka, bukan dari perkiraan.'],
+    ['cari', 'Dapat ditelusuri', 'Sumber data dan cara menghitungnya jelas, sehingga <b>orang lain bisa memeriksanya</b>.'],
+    ['kuitansi', 'Kuitansi', '<b>Bukti pembayaran</b> dari penjual. Ini dasar untuk mempertanggungjawabkan uang kantor.', 'brankas'],
+    ['palsu', 'Laporan fiktif', 'Laporan tentang kegiatan yang <b>tidak pernah dilakukan</b>.']] },
   { t: 'belajar', benda: {
     layar: ['palsu', 'Membuat atau mengubah?', '<p><b>Fabrikasi:</b> membuat data yang tidak pernah ada.</p><p><b>Falsifikasi:</b> mengubah data agar tampak bagus.</p>'],
     printer: ['catat', 'Laporan yang baik', '<p><b>Benar</b>, <b>lengkap</b>, <b>tepat waktu</b>, dan <b>dapat ditelusuri</b>.</p><p>Target tidak tercapai? Laporkan angka asli, sebabnya, dan rencana perbaikannya.</p>'],
@@ -80,6 +100,13 @@ GM.misi.pelayanan = [
 
 { id: 'int-tanggung', n: 'Tanggung jawab dan konsistensi', adegan: 'halaman', langkah: [
   { t: 'dialog', siapa: 'ratna', mood: 'senang', teks: 'Integritas berarti <b>pikiran, ucapan, dan tindakan selaras</b>, juga saat tidak diawasi. Mari berkeliling halaman kantor.', tombol: 'Mulai' },
+  { t: 'kenali', istilah: [
+    ['nilai', 'Integritas', '<b>Pikiran, ucapan, dan tindakan selaras</b>. Orang berintegritas jujur dan menepati janji.', 'tugu'],
+    ['jam', 'Konsisten', 'Bersikap <b>sama terus</b>, baik saat diawasi maupun tidak.'],
+    ['amanah', 'Amanah', 'Kepercayaan yang <b>dititipkan kepada Anda</b>, misalnya uang, barang, atau tugas.'],
+    ['lencana', 'ASN dan BerAKHLAK', '<b>ASN</b> adalah Aparatur Sipil Negara, yaitu PNS dan PPPK. <b>BerAKHLAK</b> adalah singkatan tujuh nilai dasarnya.', 'papan'],
+    ['catat', 'Akuntabel', 'Bisa <b>mempertanggungjawabkan</b> hasil dan prosesnya kepada pihak yang berhak.'],
+    ['uang', 'Bendahara', 'Petugas yang <b>menerima, menyimpan, dan membayarkan</b> uang kantor.', 'kasir']] },
   { t: 'belajar', benda: {
     tugu: ['nilai', 'Sembilan nilai antikorupsi', '<p><b>Inti:</b> jujur, disiplin, tanggung jawab.</p><p><b>Etos kerja:</b> kerja keras, sederhana, mandiri.</p><p><b>Sikap:</b> adil, berani, peduli.</p>'],
     mobil: ['mobil', 'Fasilitas dinas', '<p>Kendaraan, laptop, listrik, dan akun kantor <b>hanya untuk tugas</b>.</p><p>Waktu kerja juga amanah. Jangan dipakai mengurus usaha pribadi.</p>'],
@@ -102,6 +129,13 @@ GM.misi.pelayanan = [
 
 { id: 'int-lapor', n: 'Menyikapi pelanggaran orang lain', adegan: 'pengawas', langkah: [
   { t: 'dialog', siapa: 'ratna', teks: 'Melihat pelanggaran lalu diam berarti <b>membiarkannya berlanjut</b>. Namun, melapor pun ada caranya. Pelajari dulu.', tombol: 'Mulai' },
+  { t: 'kenali', istilah: [
+    ['cari', 'Inspektorat', '<b>Pengawas dari dalam</b> instansi pemerintah. Tugasnya memeriksa pelaksanaan kerja di instansinya.', 'inspektorat'],
+    ['jam', 'Maladministrasi', '<b>Pelayanan publik yang menyimpang</b>, misalnya menunda tanpa alasan atau berbelit-belit.'],
+    ['gedung', 'Ombudsman', 'Lembaga negara yang <b>mengawasi pelayanan publik</b>. Warga mengadukan maladministrasi ke sini.', 'saluran'],
+    ['tolak', 'KPK', '<b>Komisi Pemberantasan Korupsi</b>, tempat melaporkan dugaan korupsi.', 'saluran'],
+    ['perisai', 'LPSK', '<b>Lembaga Perlindungan Saksi dan Korban</b>. Pelapor juga bisa memperoleh perlindungannya.', 'perisai'],
+    ['rahasia', 'Jalur resmi', 'Saluran yang <b>memang disediakan untuk melapor</b>, sehingga laporan diproses dan kerahasiaannya dijaga.']] },
   { t: 'belajar', benda: {
     alur: ['jalur', 'Ingatkan atau laporkan?', '<p><b>Kesalahan kecil, baru sekali:</b> ingatkan secara pribadi.</p><p><b>Terulang:</b> laporkan ke atasan langsung.</p><p><b>Berat</b>, seperti korupsi atau pemalsuan: langsung laporkan.</p>'],
     saluran: ['gedung', 'Lapor ke mana?', '<p><b>Inspektorat:</b> pengawas internal instansi.</p><p><b>Ombudsman:</b> maladministrasi pelayanan publik.</p><p><b>KPK, Polri, Kejaksaan:</b> dugaan korupsi.</p>'],
