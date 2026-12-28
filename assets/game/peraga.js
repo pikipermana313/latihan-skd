@@ -179,7 +179,7 @@ function opsi(o) {
 async function tanya(q, kepala, soal) {
   for (;;) {
     tampil(q.v); const { l, tombol } = opsi(q.o), i = await panel({ siapa: GM.pmd(), judul: kepala, html: (soal ? `<p>${soal}</p>` : '') + `<p><b>${q.q}</b></p>` + (q.p ? `<p class="bantu"><b>Petunjuk:</b> ${q.p}</p>` : ''), tombol });
-    if (l[i].benar) { tampil(q.vb); await GM.benar(q.j); return; }
+    if (l[i].benar) { tampil(q.vb); await (q.ot ? GM.benar(q.j + GM.kertas(q.ot), 'Lanjut', 1) : GM.benar(q.j)); return; }
     GM.catatSalah(); await GM.keliru(l[i].s || q.s || q.p);
   }
 }

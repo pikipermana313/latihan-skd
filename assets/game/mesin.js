@@ -330,7 +330,7 @@ const nilai = () => skor || (salah <= 1 ? 3 : salah <= 3 ? 2 : 1);
 GM.tetapkanNilai = n => { skor = n; GM.gantiNilai(n); };
 function catatSalah() { salah++; GM.gantiNilai(nilai()); }
 const keliru = (html, t = 'Coba lagi') => { anda.mood('sedih'); return panel({ mood: 'sedih', judul: 'Kurang tepat', kelas: 'buruk', html: `<p>${html}</p>`, tombol: [t] }).then(() => anda.mood('biasa')); };
-const benar = (html, t = 'Lanjut') => { anda.mood('senang'); anda.loncat = anda.bawa ? 0 : 1; return panel({ mood: 'senang', judul: 'Tepat', kelas: 'baik', html: `<p>${html}</p>`, tombol: [t] }).then(() => { anda.loncat = 0; anda.mood('biasa'); }); };
+const benar = (html, t = 'Lanjut', lebar) => { anda.mood('senang'); anda.loncat = anda.bawa ? 0 : 1; return panel({ mood: 'senang', judul: 'Tepat', kelas: 'baik', lebar, html: `<p>${html}</p>`, tombol: [t] }).then(() => { anda.loncat = 0; anda.mood('biasa'); }); };
 async function keBenda(id, l = 6.5) { const q = benda[id], p = q.g.position; sorot(p.x, 1.5, p.z, l); await jalan(anda, ...q.berdiri); await hadap(anda, p.x, p.z); }
 async function lempar(id) { anda.bawa = false; const a = bawaan.position.clone(), q = benda[id], p = q.g.position, y = q.jatuh || 1; await tween(550, k => bawaan.position.set(a.x + (p.x - a.x) * k, a.y + (y - a.y) * k + Math.sin(k * Math.PI) * 1.4, a.z + (p.z - a.z) * k)); prop(); }
 /* anak tangga bernomor untuk urutan dan pasangan yang benar */
