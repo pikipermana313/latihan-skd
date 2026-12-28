@@ -1,20 +1,31 @@
 /* Halaman Materi (#/belajar dan #/belajar/<id jenis>).
  * Isi bab dimuat saat dibuka dari data/m/<id topik>.js, satu bab untuk tiap jenis soal di data/jenis.js:
  *   SKD.bab['<id jenis>'] = { inti, isi: [[judul, html], ...], hafal: [html, ...], contoh: { q, a } }
- * Pembantu isi: SKD.mT('kepala|kolom', 'sel|sel', ...) = tabel, SKD.mU('butir', ...) = daftar.
+ * Pembantu isi: SKD.mT('kepala|kolom', 'sel|sel', ...) = tabel, SKD.mU('butir', ...) = daftar,
+ *   SKD.mO('baris', ...) = otretan ({a|b} = pecahan, ~x~ = dicoret), SKD.mF(fig, 'keterangan') = gambar figural,
+ *   SKD.mK('tindakan poin 5', ..., 'tindakan poin 1') = tangga poin TKP.
  */
 (function () {
   'use strict';
   var IC = window.SKDGambar.ic;
   var A = window.SKDApp, h = A.h, B = 'TWK';
-  var ADA = ['nasionalisme', 'integritas', 'bela-negara', 'konsensus', 'bahasa'];   // topik yang sudah punya berkas data/m/
-  var GAME = ['integritas', 'nasionalisme', 'bela-negara', 'konsensus', 'bahasa'];   // topik yang misinya sudah ada di game.html (data/g/)
+  var ADA = ['nasionalisme', 'integritas', 'bela-negara', 'konsensus', 'bahasa',
+    'silogisme', 'induktif', 'analitis', 'berhitung', 'deret', 'perbandingan', 'cerita', 'fig-serial', 'fig-analogi', 'fig-matriks', 'analogi-kata',
+    'pelayanan', 'jejaring', 'sosbud', 'tik', 'profesionalisme', 'antiradikal'];   // topik yang sudah punya berkas data/m/
+  // misi game.html sudah ada untuk semua topik di ADA (data/g/)
   SKD.bab = {};
   SKD.mT = function (kepala) {
     function baris(s, t) { return '<tr>' + s.split('|').map(function (x) { return '<' + t + '>' + x + '</' + t + '>'; }).join('') + '</tr>'; }
     return '<div class="mt-wrap"><table class="mt"><thead>' + baris(kepala, 'th') + '</thead><tbody>' + [].slice.call(arguments, 1).map(function (r) { return baris(r, 'td'); }).join('') + '</tbody></table></div>';
   };
   SKD.mU = function () { return '<ul>' + [].map.call(arguments, function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
+  SKD.mO = function () {
+    return '<div class="mt-otret">' + [].map.call(arguments, function (x) {
+      return '<div>' + x.replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<span class="mt-pec"><span>$1</span><span>$2</span></span>').replace(/~([^~]+)~/g, '<s>$1</s>') + '</div>';
+    }).join('') + '</div>';
+  };
+  SKD.mF = function (fig, ket) { return '<figure class="mt-fig">' + window.Figural.stem(fig) + (ket ? '<figcaption>' + ket + '</figcaption>' : '') + '</figure>'; };
+  SKD.mK = function () { return '<ol class="mt-poin">' + [].map.call(arguments, function (x, i) { return '<li><b>' + (5 - i) + '</b><span>' + x + '</span></li>'; }).join('') + '</ol>'; };
 
   function ada(tid) { return ADA.indexOf(tid) >= 0; }
   A.adaBab = function (j) { return ada(j.topik) && !j.lama; };
@@ -51,13 +62,13 @@
     B = m.b;
     SKD.materi.forEach(function (x) { if (x.b === m.b && ada(x.id)) semua = semua.concat(babTopik(x.id)); });
     var i = semua.indexOf(j), prev = semua[i - 1], next = semua[i + 1];
-    var aksi = '<div class="btn-row">' + (GAME.indexOf(m.id) >= 0 ? '<a class="btn" href="game.html#' + j.id + '">' + IC('game') + ' Main misi</a>' : '') + '<a class="btn primary" href="#/latihan/' + j.id + '">' + IC('pensil') + ' Latihan bab ini</a><a class="btn" href="#/materi/' + m.id + '/' + j.id + '">' + IC('tangga') + ' Cara mengerjakan</a></div>';
+    var aksi = '<div class="btn-row">' + '<a class="btn" href="game.html#' + j.id + '">' + IC('game') + ' Main misi</a>' + '<a class="btn primary" href="#/latihan/' + j.id + '">' + IC('pensil') + ' Latihan bab ini</a><a class="btn" href="#/materi/' + m.id + '/' + j.id + '">' + IC('tangga') + ' Cara mengerjakan</a></div>';
     A.root().innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/belajar">← Semua materi</a></div>' +
       '<div class="page-hero b-' + m.b + '"><div><span class="hero-ikon">' + A.ikon(m.id) + '</span><span class="badge">' + h(m.n) + '</span><h1>' + h(j.n) + '</h1></div></div>' +
       '<article class="card mt-isi"><p class="mt-inti">' + d.inti + '</p>' +
       d.isi.map(function (s) { return '<h2>' + s[0] + '</h2>' + s[1]; }).join('') +
       '<div class="blok trik"><h4>' + IC('pin') + ' Wajib hafal</h4>' + SKD.mU.apply(null, d.hafal) + '</div>' +
-      '<div class="blok contoh"><h4>' + IC('catatan') + ' Contoh penerapan</h4><p>' + d.contoh.q + '</p><details><summary>Lihat jawaban</summary><p>' + d.contoh.a + '</p></details></div>' + aksi + '</article>' +
+      '<div class="blok contoh"><h4>' + IC('catatan') + ' Contoh penerapan</h4><div>' + d.contoh.q + '</div><details><summary>Lihat jawaban</summary><div>' + d.contoh.a + '</div></details></div>' + aksi + '</article>' +
       '<nav class="mt-nav" aria-label="Pindah bab">' + (prev ? '<a class="btn" href="#/belajar/' + prev.id + '">← ' + h(prev.n) + '</a>' : '<span></span>') + (next ? '<a class="btn" href="#/belajar/' + next.id + '">' + h(next.n) + ' →</a>' : '') + '</nav>' + A.footer();
   }
 
