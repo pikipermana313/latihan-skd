@@ -361,6 +361,7 @@
       case 'analisis': return parts[2] ? P.jenisTO(parts[1], parts[2]) : pageAnalisis();
       case 'banding': return P.banding(parts[1], parts[2]);
       case 'panduan': return pagePanduan();
+      case 'belajar': return P.belajar(parts[1]);
       case 'materi': return P.materi(parts[1], parts[2]);
       case 'latihan': return P.latihan(parts[1], parts[2]);
       case 'capaian': return P.capaian();

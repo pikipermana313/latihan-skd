@@ -1,4 +1,4 @@
-/* Beranda (kotak 1–5) dan kotak 2: Jenis Soal (penjelasan, cara cepat, tips). */
+/* Beranda (kotak 1–7) dan halaman Jenis Soal (penjelasan, cara cepat, tips). */
 (function () {
   'use strict';
   var A = window.SKDApp, h = A.h, SEC = A.SEC, SEC_NAME = A.SEC_NAME, PG = A.PG;
@@ -41,10 +41,11 @@
     }
     var nTopik = SKD.materi.length, nJenis = SKD.jenis.length, cap = A.capaianRingkas();
     var tiles = '<div class="grid g2 tiles stagger">' +
-      tile(3, '#/materi', '📚', 'Jenis Soal', 'Penjelasan tiap jenis, cara cepat, trik, dan jebakan.', 't-materi', nTopik + ' topik · ' + nJenis + ' jenis') +
-      tile(4, '#/latihan', '✏️', 'Latihan Soal', 'Satu soal per halaman, langsung tahu benar atau salah.', 't-latihan', ls.done + ' dikerjakan' + (ls.acc == null ? '' : ' · ' + ls.acc + '% tepat')) +
-      tile(5, '#/paket', '🎯', 'Try Out', 'Simulasi CAT 100 menit dengan 110 soal.', 't-paket', A.availablePaket().length + ' paket' + (n ? ' · terbaik ' + best : '')) +
-      tile(6, '#/panduan', '🧭', 'Panduan', 'Aturan, ambang batas, dan strategi per bagian.', 't-panduan', 'TWK · TIU · TKP') + '</div>';
+      tile(3, '#/belajar', '📖', 'Materi', 'Bacaan ringkas tiap bab: penjelasan, tabel, dan yang wajib dihafal.', 't-belajar wide', 'TWK · ' + SKD.jenis.filter(A.adaBab).length + ' bab') +
+      tile(4, '#/materi', '📚', 'Jenis Soal', 'Penjelasan tiap jenis, cara cepat, trik, dan jebakan.', 't-materi', nTopik + ' topik · ' + nJenis + ' jenis') +
+      tile(5, '#/latihan', '✏️', 'Latihan Soal', 'Satu soal per halaman, langsung tahu benar atau salah.', 't-latihan', ls.done + ' dikerjakan' + (ls.acc == null ? '' : ' · ' + ls.acc + '% tepat')) +
+      tile(6, '#/paket', '🎯', 'Try Out', 'Simulasi CAT 100 menit dengan 110 soal.', 't-paket', A.availablePaket().length + ' paket' + (n ? ' · terbaik ' + best : '')) +
+      tile(7, '#/panduan', '🧭', 'Panduan', 'Aturan, ambang batas, dan strategi per bagian.', 't-panduan', 'TWK · TIU · TKP') + '</div>';
 
     var capTile = tile(2, '#/capaian', '🏅', 'Ketercapaian', 'Centang jenis soal dan sub materi yang sudah kamu kuasai.', 't-capaian cap-tile', cap.k + '/' + cap.n + ' jenis dikuasai · ' + (cap.n ? Math.round(cap.k / cap.n * 100) : 0) + '%');
     var hari = new Date().getHours(), sapa = hari < 11 ? 'Selamat pagi' : hari < 15 ? 'Selamat siang' : hari < 19 ? 'Selamat sore' : 'Selamat malam';
@@ -85,7 +86,7 @@
       return '<details class="card jenis-det b-' + m.b + '" id="jn-' + j.id + '"' + open + '><summary><span class="jd-n">' + h(j.n) + ' ' + kisiBadge({ kisi: m.kisi && !j.lama }) + '</span><span class="badge">' + (st.n ? Math.round(st.done / st.n * 100) + '% dikerjakan · ' : '') + st.n + ' soal</span></summary>' +
         '<div class="jd-body"><p>' + h(j.ciri) + '</p>' + daftar('Cara mengerjakan', '🪜', j.cara, 'cara') + daftar('Trik dan rumus cepat', '⚡', j.trik, 'trik') +
         (j.contoh ? '<div class="blok contoh"><h4>📝 Contoh singkat</h4><p>' + j.contoh + '</p></div>' : '') +
-        '<div class="btn-row">' + (st.n ? '<a class="btn primary" href="#/latihan/' + j.id + '">✏️ Latihan jenis ini</a>' : '<span class="badge warn">soal latihan segera hadir</span>') + '</div></div></details>';
+        '<div class="btn-row">' + (st.n ? '<a class="btn primary" href="#/latihan/' + j.id + '">✏️ Latihan jenis ini</a>' : '<span class="badge warn">soal latihan segera hadir</span>') + (A.adaBab(j) ? '<a class="btn" href="#/belajar/' + j.id + '">📖 Baca materi</a>' : '') + '</div></div></details>';
     }).join('');
     $a.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/materi">← Semua topik</a><a class="btn sm" href="#/latihan/' + m.id + '">✏️ Latihan topik ini</a></div>' +
       '<div class="page-hero b-' + m.b + '"><div><span class="hero-ikon">' + A.ikon(m.id) + '</span><span class="badge">' + m.b + '</span> ' + kisiBadge(m) + '<h1>' + h(m.n) + '</h1><p>' + m.apa + '</p></div></div>' +

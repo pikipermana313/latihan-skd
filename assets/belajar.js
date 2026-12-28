@@ -1,0 +1,70 @@
+/* Halaman Materi (#/belajar dan #/belajar/<id jenis>).
+ * Isi bab dimuat saat dibuka dari data/m/<id topik>.js, satu bab untuk tiap jenis soal di data/jenis.js:
+ *   SKD.bab['<id jenis>'] = { inti, isi: [[judul, html], ...], hafal: [html, ...], contoh: { q, a } }
+ * Pembantu isi: SKD.mT('kepala|kolom', 'sel|sel', ...) = tabel, SKD.mU('butir', ...) = daftar.
+ */
+(function () {
+  'use strict';
+  var A = window.SKDApp, h = A.h, B = 'TWK';
+  var ADA = ['nasionalisme', 'integritas', 'bela-negara', 'konsensus', 'bahasa'];   // topik yang sudah punya berkas data/m/
+  SKD.bab = {};
+  SKD.mT = function (kepala) {
+    function baris(s, t) { return '<tr>' + s.split('|').map(function (x) { return '<' + t + '>' + x + '</' + t + '>'; }).join('') + '</tr>'; }
+    return '<div class="mt-wrap"><table class="mt"><thead>' + baris(kepala, 'th') + '</thead><tbody>' + [].slice.call(arguments, 1).map(function (r) { return baris(r, 'td'); }).join('') + '</tbody></table></div>';
+  };
+  SKD.mU = function () { return '<ul>' + [].map.call(arguments, function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
+
+  function ada(tid) { return ADA.indexOf(tid) >= 0; }
+  A.adaBab = function (j) { return ada(j.topik) && !j.lama; };
+  function babTopik(tid) { return A.topikJenis(tid).filter(A.adaBab); }
+
+  var muat = {};
+  function ambil(tid, ok, gagal) {
+    if (muat[tid] === true) return ok();
+    var s = document.createElement('script');
+    s.src = 'data/m/' + tid + '.js';
+    s.onload = function () { muat[tid] = true; ok(); };
+    s.onerror = function () { s.remove(); gagal(); };
+    document.head.appendChild(s);
+  }
+
+  function daftarBab() {
+    var isi = SKD.materi.filter(function (m) { return m.b === B && ada(m.id); }).map(function (m) {
+      return '<section class="card mt-topik b-' + m.b + '"><div class="tc-head"><span class="tc-ikon">' + A.ikon(m.id) + '</span><h3>' + h(m.n) + '</h3></div><ol>' +
+        babTopik(m.id).map(function (j) { return '<li><a href="#/belajar/' + j.id + '">' + h(j.n) + '</a></li>'; }).join('') + '</ol></section>';
+    }).join('');
+    var $a = A.root();
+    $a.innerHTML = '<div class="page-hero hero-materi"><div><span class="hero-ikon">📖</span><h1>Materi</h1><p>Baca materinya dulu, lalu latih soalnya.</p></div></div>' +
+      '<div class="seg">' + A.SEC.map(function (b) { return '<button class="seg-b b-' + b + (B === b ? ' on' : '') + '" data-sec="' + b + '">' + A.ikonB[b] + ' ' + b + '</button>'; }).join('') + '</div>' +
+      (isi ? '<div class="grid g2 stagger" style="margin-top:14px">' + isi + '</div>'
+        : '<div class="card" style="margin-top:14px"><b>Materi ' + B + ' segera hadir.</b><p class="muted">Sementara itu, cara mengerjakan tiap jenis soal ' + B + ' bisa dibaca di Jenis Soal.</p><a class="btn" href="#/materi">Buka Jenis Soal</a></div>') + A.footer();
+    $a.querySelectorAll('[data-sec]').forEach(function (b) { b.onclick = function () { B = b.dataset.sec; daftarBab(); }; });
+  }
+
+  function halamanBab(j) {
+    var m = A.materiById[j.topik], d = SKD.bab[j.id], semua = [];
+    B = m.b;
+    SKD.materi.forEach(function (x) { if (x.b === m.b && ada(x.id)) semua = semua.concat(babTopik(x.id)); });
+    var i = semua.indexOf(j), prev = semua[i - 1], next = semua[i + 1];
+    var aksi = '<div class="btn-row"><a class="btn primary" href="#/latihan/' + j.id + '">✏️ Latihan bab ini</a><a class="btn" href="#/materi/' + m.id + '/' + j.id + '">🪜 Cara mengerjakan</a></div>';
+    A.root().innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/belajar">← Semua materi</a></div>' +
+      '<div class="page-hero b-' + m.b + '"><div><span class="hero-ikon">' + A.ikon(m.id) + '</span><span class="badge">' + h(m.n) + '</span><h1>' + h(j.n) + '</h1></div></div>' +
+      '<article class="card mt-isi"><p class="mt-inti">' + d.inti + '</p>' +
+      d.isi.map(function (s) { return '<h2>' + s[0] + '</h2>' + s[1]; }).join('') +
+      '<div class="blok trik"><h4>📌 Wajib hafal</h4>' + SKD.mU.apply(null, d.hafal) + '</div>' +
+      '<div class="blok contoh"><h4>📝 Contoh penerapan</h4><p>' + d.contoh.q + '</p><details><summary>Lihat jawaban</summary><p>' + d.contoh.a + '</p></details></div>' + aksi + '</article>' +
+      '<nav class="mt-nav" aria-label="Pindah bab">' + (prev ? '<a class="btn" href="#/belajar/' + prev.id + '">← ' + h(prev.n) + '</a>' : '<span></span>') + (next ? '<a class="btn" href="#/belajar/' + next.id + '">' + h(next.n) + ' →</a>' : '') + '</nav>' + A.footer();
+  }
+
+  A.P.belajar = function (id) {
+    A.setNav('belajar');
+    var j = A.jenisById[id];
+    if (!j || !A.adaBab(j)) return daftarBab();
+    var hs = location.hash;
+    if (muat[j.topik] !== true) A.root().innerHTML = '<div class="card">Memuat materi…</div>';
+    ambil(j.topik, function () { if (location.hash === hs) halamanBab(j); }, function () {
+      if (location.hash === hs) A.root().innerHTML = '<div class="card"><b>Materi belum bisa dimuat.</b><p class="muted">Periksa sambungan internet, lalu coba lagi.</p><button class="btn primary" id="cobaLagi">Coba lagi</button></div>';
+      var c = document.getElementById('cobaLagi'); if (c) c.onclick = A.route;
+    });
+  };
+})();

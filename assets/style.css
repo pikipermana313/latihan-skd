@@ -658,3 +658,32 @@ a.card:active{transform:translateY(-1px) scale(.99)}
 .bd-row{grid-template-columns:minmax(0,1fr) 170px 170px auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:720px){.bd-row{grid-template-columns:1fr 1fr auto}}
+
+/* Halaman Materi (belajar.js) */
+.t-belajar{--tc:#d6456b}
+[data-theme=dark] .t-belajar{--tc:#fb7a9b}
+.mt-topik h3{margin:0}
+.mt-topik ol{margin:12px 0 0;padding-left:24px}
+.mt-topik li{padding:2px 0}
+.mt-topik li a{display:block;padding:7px 4px;font-weight:600}
+.mt-isi{max-width:860px;margin:0 auto;padding:26px 30px;line-height:1.7}
+.mt-isi h2{font-size:1.15rem;margin:28px 0 8px}
+.mt-isi p{margin:0 0 12px}
+.mt-isi ul,.mt-isi ol{margin:0 0 12px;padding-left:22px}
+.mt-isi li{margin:4px 0}
+.mt-inti{font-size:1.06rem}
+.mt-isi .blok{margin-top:22px}
+.mt-isi .contoh summary{cursor:pointer;font-weight:700;color:var(--primary);padding:4px 0}
+.mt-isi .btn-row{margin-top:22px}
+.mt-wrap{overflow-x:auto;margin:8px 0 14px;border:1px solid var(--line);border-radius:12px}
+.mt{width:100%;border-collapse:collapse;font-size:.93rem;line-height:1.5}
+.mt th,.mt td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.mt th{background:var(--primary-soft)}
+.mt tbody tr:last-child td{border-bottom:0}
+.mt td:first-child{font-weight:600}
+.mt-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:860px;margin:16px auto 0}
+@media (max-width:560px){.mt-isi{padding:18px 16px}.mt{font-size:.86rem}.mt th,.mt td{padding:7px 9px}}
+/* Tujuh menu tetap satu baris di layar sedang */
+.nav a{white-space:nowrap}
+@media (min-width:721px) and (max-width:1100px){.topbar{gap:10px}.nav{gap:0}.nav a{padding:8px 9px;font-size:.88rem}}
+@media (min-width:721px) and (max-width:900px){.brand>span:last-child{display:none}}
