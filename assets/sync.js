@@ -202,7 +202,7 @@
 
   /* ---------- Pasang ---------- */
   var btn = document.createElement('button');
-  btn.className = 'icon-btn acct-btn'; btn.id = 'acctBtn'; btn.setAttribute('aria-label', 'Akun dan sinkron'); btn.textContent = '👤';
+  btn.className = 'icon-btn acct-btn'; btn.id = 'acctBtn'; btn.setAttribute('aria-label', 'Akun dan sinkron'); btn.innerHTML = window.SKDGambar.ic('orang');
   var theme = document.getElementById('themeBtn'); theme.parentNode.insertBefore(btn, theme);
   btn.onclick = openAccount;
   fromLink();

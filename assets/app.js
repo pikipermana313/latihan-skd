@@ -1,6 +1,7 @@
 /* Latihan SKD CPNS — aplikasi satu halaman, tanpa server. */
 (function () {
   'use strict';
+  var IC = window.SKDGambar.ic;
   var SEC = ['TWK', 'TIU', 'TKP'];
   var SEC_NAME = { TWK: 'Tes Wawasan Kebangsaan', TIU: 'Tes Intelegensia Umum', TKP: 'Tes Karakteristik Pribadi' };
   var PG = { TWK: 65, TIU: 80, TKP: 166 };          // nilai ambang batas formasi umum
@@ -79,7 +80,11 @@
     return '<div class="ring" style="--p:' + p + ';--c:' + (color || 'var(--primary)') + '"><div><span>' + val + '<small>' + label + '</small></span></div></div>';
   }
   function setNav(name) {
-    document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('active', a.dataset.nav === name); });
+    var bawah = { materi: 'belajar', panduan: 'home' }[name] || name;   // menu bawah hanya lima, jadi dua halaman ikut induknya
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      var on = a.dataset.nav === (a.dataset.ic ? bawah : name);
+      a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
     document.getElementById('nav').classList.remove('open');
     document.body.dataset.page = name;
   }
@@ -168,7 +173,7 @@
       '<div class="exam-head"><span class="badge">' + (latihan ? 'Mode Latihan' : 'Simulasi CAT') + '</span><span class="title">' + h(s.title) + '</span>' +
       '<span class="muted small">' + answered + '/' + n + ' dijawab</span>' +
       '<span class="timer" id="timer">--:--</span>' +
-      '<button class="btn sm" id="exitBtn" title="' + (s.deadline ? 'Hentikan waktu, simpan, lalu keluar' : 'Simpan & keluar') + '">' + (s.deadline ? '⏸ Jeda & keluar' : 'Keluar') + '</button>' +
+      '<button class="btn sm" id="exitBtn" title="' + (s.deadline ? 'Hentikan waktu, simpan, lalu keluar' : 'Simpan & keluar') + '">' + (s.deadline ? IC('jeda') + ' Jeda & keluar' : 'Keluar') + '</button>' +
       '<button class="btn sm primary" id="finishBtn">Selesai</button></div>' +
       '<div class="exam"><div class="card">' +
       '<div class="qnum">Soal ' + (s.cur + 1) + ' dari ' + n + ' <span class="badge ' + q.b + '">' + q.b + '</span><span class="badge" style="background:var(--bg);color:var(--muted)">' + h(q.t) + '</span></div>' +
@@ -201,9 +206,9 @@
     var t = document.getElementById('timer'); if (!t || !active) { clearInterval(timerId); return; }
     if (active.deadline) {
       var left = active.deadline - Date.now();
-      t.textContent = '⏱ ' + fmtTime(left); t.classList.toggle('low', left < 5 * 60 * 1000);
+      t.textContent = fmtTime(left); t.classList.toggle('low', left < 5 * 60 * 1000);
       if (left <= 0) { clearInterval(timerId); toast('Waktu habis! Jawaban dikumpulkan otomatis.'); finishSession(); }
-    } else t.textContent = '⏱ ' + fmtTime(Date.now() - active.start);
+    } else t.textContent = fmtTime(Date.now() - active.start);
   }
   function choose(Lt) {
     var s = active; if (s.mode === 'latihan' && s.ans[s.cur] != null) return;
@@ -251,7 +256,8 @@
 
   function pagePaket() {
     setNav('paket');
-    $app.innerHTML = '<h1>Kerjakan Try Out</h1><p class="muted">Setiap paket berisi 110 soal (TWK 30, TIU 35, TKP 45) seperti SKD sungguhan. <b>Simulasi CAT</b>: 100 menit, nilai dan pembahasan muncul di akhir. <b>Mode Latihan</b>: tanpa batas waktu, pembahasan muncul setiap kali kamu menjawab.</p>' +
+    $app.innerHTML = '<div class="page-hero"><div><span class="hero-ikon">' + IC('target') + '</span><h1>Try Out</h1><p>110 soal seperti SKD sungguhan: TWK 30, TIU 35, TKP 45.</p></div></div>' +
+      '<div class="dua-mode"><div>' + IC('jam') + '<span><b>Simulasi CAT</b>100 menit, nilai dan pembahasan di akhir</span></div><div>' + IC('lampu') + '<span><b>Mode Latihan</b>tanpa batas waktu, pembahasan langsung muncul</span></div></div>' +
       '<div class="grid g2">' + availablePaket().map(paketCard).join('') + '</div>' +
       '<div class="card" style="margin-top:16px"><h3>Simulasi acak campuran</h3><p class="muted">110 soal diambil acak dari semua paket CPNS (paket kedinasan tidak ikut) dengan komposisi resmi. Cocok untuk try out ulang tanpa hafal urutan.</p><button class="btn primary" id="mixBtn">Mulai simulasi acak</button></div>' + footer();
     bindPaketButtons();
@@ -272,13 +278,13 @@
       var pgLine = full ? '<div class="bar" style="margin-top:10px"><span style="width:' + (s.skor / s.max * 100) + '%;background:' + color + '"></span><i class="pg" style="left:' + (PG[b] / s.max * 100) + '%"></i></div><div class="small muted" style="margin-top:4px">Ambang batas ' + PG[b] + ' · ' + (s.skor >= PG[b] ? '<b style="color:var(--ok)">Memenuhi</b>' : '<b style="color:var(--bad)">Kurang ' + (PG[b] - s.skor) + '</b>') + '</div>' : '';
       return '<div class="card"><div class="sec-score">' + ring(s.skor, s.max, '/ ' + s.max, color) + '<div><span class="badge ' + b + '">' + b + '</span><div style="margin-top:6px" class="small">' + (b === 'TKP' ? 'Poin 5: <b>' + s.benar + '</b> · lainnya: ' + s.salah : 'Benar <b>' + s.benar + '</b> · Salah ' + s.salah) + ' · Kosong ' + s.kosong + '</div></div></div>' + pgLine + '</div>';
     }).join('');
-    var verdict = full ? '<div class="lulus ' + (r.lulus ? 'y' : 'n') + '">' + (r.lulus ? '✔ Memenuhi ambang batas SKD' : '✘ Belum memenuhi ambang batas') + '</div>' : '';
+    var verdict = full ? '<div class="lulus ' + (r.lulus ? 'y' : 'n') + '">' + (r.lulus ? IC('centang') + ' Memenuhi ambang batas SKD' : IC('silang') + ' Belum memenuhi ambang batas') + '</div>' : '';
     var tips = '';
     if (full && !r.lulus) {
       var low = SEC.filter(function (b) { return sc.sec[b].skor < PG[b]; });
       tips = '<div class="explain bad" style="margin-top:14px"><h4>Yang perlu dikejar</h4><div class="body">' + low.map(function (b) { var need = PG[b] - sc.sec[b].skor; return '• ' + b + ': kurang ' + need + ' poin' + (b === 'TKP' ? ' (sekitar ' + Math.ceil(need / 2) + ' soal yang poinnya naik dari 3 ke 5)' : ' (≈ ' + Math.ceil(need / 5) + ' jawaban benar lagi)'); }).join('\n') + '\nIngat: semua bagian harus lulus. Nilai total tinggi tidak menolong jika satu bagian di bawah ambang batas.</div></div>';
     }
-    $app.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/">← Beranda</a></div>' +
+    $app.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/">← Beranda</a><a class="btn sm" href="#/kemajuan">' + IC('grafik') + ' Kemajuan</a></div>' +
       '<div class="card" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><div><div class="muted small">' + h(r.title) + ' · ' + fmtDate(r.date) + ' · ' + fmtTime(r.dur) + '</div><div class="score-big">' + sc.total + ' <span class="muted" style="font-size:1.2rem">/ ' + (sc.sec.TWK.max + sc.sec.TIU.max + sc.sec.TKP.max) + '</span></div><div style="margin-top:8px">' + verdict + '</div></div>' +
       '<div class="btn-row" style="margin-left:auto"><a class="btn primary" href="#/bahas/' + r.id + '">Lihat pembahasan</a>' + (r.pid ? '<button class="btn" id="again">Ulangi paket</button>' : '') + '</div></div>' + tips +
       '<div class="grid g3" style="margin-top:16px">' + secCards + '</div>' + (full ? window.SKDAnalisis.tren(r.id) : '') +
@@ -316,22 +322,21 @@
     $app.querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { f.v = b.dataset.f; pageBahas(id); }; });
   }
 
-  function pageAnalisis() {
-    setNav('home');
-    if (!history.length) { $app.innerHTML = '<h1>Analisis</h1><div class="card empty">Belum ada data. Kerjakan satu paket atau latihan topik dulu, lalu analisis kelemahanmu akan muncul di sini.<div style="margin-top:14px"><a class="btn primary" href="#/paket">Mulai latihan</a></div></div>' + footer(); return; }
-    var AN = window.SKDAnalisis, pilih = history.filter(function (r) { return r.id === pageAnalisis.id; })[0], recs = pilih ? [pilih] : history;
+  /* Bagian "Analisis Try Out" di halaman Kemajuan. el = wadahnya. */
+  function isiAnalisis(el) {
+    if (!history.length) { el.innerHTML = '<div class="card empty">' + IC('grafik', 'besar') + '<p>Belum ada data. Selesaikan satu try out, lalu kekuatan, kelemahan, dan waktu tiap soal muncul di sini.</p><a class="btn primary" href="#/paket">Mulai try out</a></div>'; return; }
+    var AN = window.SKDAnalisis, pilih = history.filter(function (r) { return r.id === isiAnalisis.id; })[0], recs = pilih ? [pilih] : history;
     var sumber = history.length > 1 ? '<label class="an-sumber"><span class="small muted">Data yang dianalisis</span><select id="anSrc"><option value="">Gabungan ' + history.length + ' sesi</option>' + history.map(function (r) { return '<option value="' + h(r.id) + '"' + (pilih === r ? ' selected' : '') + '>' + h(r.title) + ' · ' + fmtDate(r.date) + '</option>'; }).join('') + '</select></label>' : '';
-    $app.innerHTML = '<h1>Analisis Hasil Try Out</h1><p class="muted">Kekuatan, kelemahan, dan kecepatanmu di tiap jenis soal yang ada di menu Latihan.</p>' + AN.tren(pilih ? pilih.id : '') +
-      '<div style="margin-top:28px">' + sumber + '</div>' + AN.html(recs, pilih ? score(pilih.refs, pilih.ans) : null, pilih && pilih.full ? pgOf(pilih.pid) : null) +
-      '<div class="section-title"><h2>Semua riwayat</h2><button class="btn sm danger" id="clearH">Hapus riwayat</button></div><div class="card" style="padding:6px 12px;overflow:auto"><table class="tbl">' + histHead() + history.map(histRow).join('') + '</table></div>' + footer();
-    AN.bind($app);
-    var src = document.getElementById('anSrc'); if (src) src.onchange = function () { pageAnalisis.id = this.value; pageAnalisis(); };
+    el.innerHTML = sumber + AN.html(recs, pilih ? score(pilih.refs, pilih.ans) : null, pilih && pilih.full ? pgOf(pilih.pid) : null, true) + AN.tren(pilih ? pilih.id : '') +
+      '<details class="card lipat"><summary>' + IC('jam') + '<b>Semua riwayat</b><span class="small muted">' + history.length + ' sesi</span></summary><div style="overflow:auto"><table class="tbl">' + histHead() + history.map(histRow).join('') + '</table></div><div class="btn-row" style="margin-top:12px"><button class="btn sm danger" id="clearH">Hapus riwayat</button></div></details>';
+    AN.bind(el);
+    var src = document.getElementById('anSrc'); if (src) src.onchange = function () { isiAnalisis.id = this.value; isiAnalisis(el); };
     document.getElementById('clearH').onclick = function () { confirmBox('Hapus semua riwayat?', 'Seluruh skor dan data analisis di browser ini akan dihapus permanen.', 'Hapus', function () { history = []; save('skd-hclr', Date.now()); save('skd-history', history); route(); }, true); };
   }
 
   function pagePanduan() {
     setNav('panduan');
-    $app.innerHTML = '<div class="prose"><h1>Panduan SKD CPNS</h1>' +
+    $app.innerHTML = '<div class="page-hero"><div><span class="hero-ikon">' + IC('kompas') + '</span><h1>Panduan SKD CPNS</h1><p>Aturan, ambang batas, dan strategi tiap bagian.</p></div></div><div class="prose">' +
       '<div class="grid g3">' + SEC.map(function (b) { return '<div class="card"><span class="badge ' + b + '">' + b + '</span><h3 style="margin:8px 0">' + SEC_NAME[b] + '</h3><div class="kv"><span>Jumlah soal</span><b>' + ({ TWK: 30, TIU: 35, TKP: 45 })[b] + '</b></div><div class="kv"><span>Nilai maksimal</span><b>' + ({ TWK: 150, TIU: 175, TKP: 225 })[b] + '</b></div><div class="kv"><span>Ambang batas</span><b>' + PG[b] + '</b></div><div class="kv"><span>Penilaian</span><b>' + (b === 'TKP' ? '1–5 tiap opsi' : 'Benar 5, salah 0') + '</b></div></div>'; }).join('') + '</div>' +
       '<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Aturan penting</h3><ul>' +
       '<li>Waktu total <b>100 menit</b> untuk 110 soal, kurang dari 1 menit per soal.</li>' +
@@ -343,7 +348,7 @@
       '<div class="card"><h3 style="margin-top:0"><span class="badge TWK">TWK</span> Strategi</h3><ul class="small"><li>Materi: Nasionalisme, Integritas, Bela Negara, Pilar Negara (Pancasila, UUD 1945, NKRI, Bhinneka), Bahasa Indonesia.</li><li>Soal studi kasus: pilih jawaban yang <b>konstitusional, damai, inklusif, dan berjangka panjang</b>.</li><li>Waspadai opsi yang memaksa, diskriminatif, atau sekadar simbolis.</li><li>Hafal pasal kunci UUD 1945 (Pasal 1, 18, 27–34, 37) serta sejarah sidang BPUPKI/PPKI.</li></ul></div>' +
       '<div class="card"><h3 style="margin-top:0"><span class="badge TIU">TIU</span> Strategi</h3><ul class="small"><li>Kerjakan dulu soal cepat (analogi, silogisme, deret). Tunda soal cerita panjang.</li><li>Deret: cek selisih, selisih bertingkat, kali/bagi, lalu pola lompat (ganjil-genap).</li><li>Silogisme: "Semua A adalah B" tidak berarti "Semua B adalah A".</li><li>Hitung cepat: 12,5% = 1/8, 37,5% = 3/8, 62,5% = 5/8, 87,5% = 7/8.</li></ul></div>' +
       '<div class="card"><h3 style="margin-top:0"><span class="badge TKP">TKP</span> Strategi</h3><ul class="small"><li>6 aspek: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti-Radikalisme.</li><li>Poin 5 biasanya: <b>proaktif, solutif, sesuai aturan, mengutamakan kepentingan organisasi/publik</b>.</li><li>Poin rendah: pasif, menyalahkan, melanggar prosedur, emosional, mementingkan diri.</li><li>Semua opsi bernilai. Pilih yang <b>paling</b> ideal, bukan sekadar baik.</li></ul></div></div>' +
-      '<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Cara memakai situs ini</h3><ol><li>Kerjakan satu paket dengan <b>Mode Latihan</b> untuk memahami pola dan membaca pembahasan.</li><li>Ambil paket berikutnya dengan <b>Simulasi CAT</b> 100 menit agar terbiasa dengan tekanan waktu.</li><li>Buka <b>Analisis & riwayat lengkap</b> di Beranda, lalu latih subtopik terlemah lewat menu <b>Pembahasan</b>.</li><li>Ulangi soal yang pernah salah sampai semuanya hijau.</li></ol><p class="small muted">Pintasan keyboard saat ujian: <kbd>A</kbd>–<kbd>E</kbd> memilih jawaban, <kbd>←</kbd>/<kbd>→</kbd> pindah soal, <kbd>R</kbd> menandai ragu-ragu. Progres tersimpan otomatis. Untuk berhenti sejenak, tekan <b>⏸ Jeda & keluar</b>: sisa waktu disimpan dan baru berjalan lagi saat kamu menekan Lanjutkan di Beranda. Jika browser tertutup tanpa menekan Jeda, waktu tetap berjalan.</p></div>' +
+      '<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Cara memakai situs ini</h3><ol><li>Kerjakan satu paket dengan <b>Mode Latihan</b> untuk memahami pola dan membaca pembahasan.</li><li>Ambil paket berikutnya dengan <b>Simulasi CAT</b> 100 menit agar terbiasa dengan tekanan waktu.</li><li>Buka <b>Analisis & riwayat lengkap</b> di Beranda, lalu latih subtopik terlemah lewat menu <b>Pembahasan</b>.</li><li>Ulangi soal yang pernah salah sampai semuanya hijau.</li></ol><p class="small muted">Pintasan keyboard saat ujian: <kbd>A</kbd>–<kbd>E</kbd> memilih jawaban, <kbd>←</kbd>/<kbd>→</kbd> pindah soal, <kbd>R</kbd> menandai ragu-ragu. Progres tersimpan otomatis. Untuk berhenti sejenak, tekan <b>' + IC('jeda') + ' Jeda & keluar</b>: sisa waktu disimpan dan baru berjalan lagi saat kamu menekan Lanjutkan di Beranda. Jika browser tertutup tanpa menekan Jeda, waktu tetap berjalan.</p></div>' +
       '<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Sumber & catatan</h3><ul class="small"><li>Pola soal diolah dari: Simulasi CAT SKD BKN (cat.bkn.go.id/simulasi) serta try out RekrutmenCPNS.id (Batch #44, Road to CPNS 2026, Road to CPNS 2027). Semua soal sudah <b>ditulis ulang</b> dan tidak menyalin teks aslinya.</li><li>Paket prediksi disusun dari analisis frekuensi subtopik dan kisi-kisi SKD terbaru (KepmenPANRB tentang nilai ambang batas).</li><li>Situs ini bukan situs resmi BKN/KemenPANRB.</li></ul></div></div>' + footer();
   }
 
@@ -358,19 +363,22 @@
       case 'ujian': return renderExam();
       case 'paket': return pagePaket();
       case 'topik': location.replace('#/latihan'); return;
-      case 'analisis': return parts[2] ? P.jenisTO(parts[1], parts[2]) : pageAnalisis();
+      case 'analisis': return parts[2] ? P.jenisTO(parts[1], parts[2]) : P.kemajuan('analisis');
+      case 'kemajuan': return P.kemajuan(parts[1]);
       case 'banding': return P.banding(parts[1], parts[2]);
       case 'panduan': return pagePanduan();
       case 'belajar': return P.belajar(parts[1]);
       case 'materi': return P.materi(parts[1], parts[2]);
       case 'latihan': return P.latihan(parts[1], parts[2]);
-      case 'capaian': return P.capaian();
+      case 'capaian': return P.kemajuan('capaian');
       case 'hasil': return pageHasil(parts[1]);
       case 'bahas': return pageBahas(parts[1]);
       default: window.scrollTo({ top: 0 }); return P.home();
     }
   }
-  window.addEventListener('hashchange', function () { route(); var hh = location.hash; if (hh !== '#/ujian' && hh.indexOf('#/latihan/') !== 0) window.scrollTo({ top: 0 }); });
+  window.addEventListener('hashchange', function () { route(); var hh = location.hash; if (hh !== '#/ujian' && hh !== '#/analisis' && hh !== '#/capaian' && hh.indexOf('#/latihan/') !== 0) window.scrollTo({ top: 0 }); });
+  document.querySelectorAll('.bawah [data-ic]').forEach(function (a) { a.innerHTML = IC(a.dataset.ic) + '<span>' + a.textContent + '</span>'; });
+  document.getElementById('themeBtn').innerHTML = IC('tema');
   document.getElementById('themeBtn').onclick = function () {
     var d = document.documentElement, dark = d.dataset.theme !== 'dark';
     if (dark) d.dataset.theme = 'dark'; else delete d.dataset.theme;
@@ -380,7 +388,7 @@
   /* ---------- Dipakai berkas lain (beranda.js, latihan.js) ---------- */
   window.SKDApp = {
     P: P, route: route, h: h, toast: toast, load: load, save: save, shuffle: shuffle, ring: ring, footer: footer, setNav: setNav,
-    modal: modal, closeModal: closeModal, confirmBox: confirmBox, fmtTime: fmtTime, fmtDate: fmtDate, histHead: histHead, histRow: histRow,
+    modal: modal, closeModal: closeModal, confirmBox: confirmBox, fmtTime: fmtTime, fmtDate: fmtDate, histHead: histHead, histRow: histRow, isiAnalisis: isiAnalisis,
     SEC: SEC, SEC_NAME: SEC_NAME, PG: PG, L: L, Q: Q, pointsFor: pointsFor, isRight: isRight, availablePaket: availablePaket, allRefs: allRefs,
     root: function () { return $app; }, history: function () { return history; }, active: function () { return active; }, dropActive: function () { active = null; save('skd-active', null); },
     /* Dipanggil sync.js setelah data dari perangkat lain digabung ke localStorage */

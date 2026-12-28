@@ -5,6 +5,7 @@
  */
 (function () {
   'use strict';
+  var IC = window.SKDGambar.ic;
   var A = window.SKDApp, h = A.h, SEC = A.SEC;
 
   /* ---------- Rekomendasi waktu (detik per soal) ----------
@@ -162,14 +163,14 @@
   A.P.jenisTO = pageJenis;
 
   function tabelSoal(o) {
-    return '<details class="card an-det"><summary><b>⏱ Detik pengerjaan tiap soal</b> <span class="small muted">' + o.soal.length + ' soal</span></summary><div style="overflow:auto"><table class="tbl an-tbl"><tr><th>No</th><th>Jenis soal</th><th>Hasil</th><th>Waktumu</th><th>Saran</th><th>Selisih</th></tr>' +
+    return '<details class="card an-det"><summary><b>' + IC('jam') + ' Detik pengerjaan tiap soal</b> <span class="small muted">' + o.soal.length + ' soal</span></summary><div style="overflow:auto"><table class="tbl an-tbl"><tr><th>No</th><th>Jenis soal</th><th>Hasil</th><th>Waktumu</th><th>Saran</th><th>Selisih</th></tr>' +
       o.soal.map(function (x) {
         var s = x.d - x.s, hs = lencanaSoal(x);
         return '<tr><td>' + x.no + '</td><td><span class="badge ' + x.b + '">' + x.b + '</span> ' + h(x.j.n) + '</td><td>' + hs + '</td><td>' + (x.d ? '<b>' + x.d + '</b> dtk' : '–') + '</td><td>' + x.s + ' dtk</td><td>' + (x.d ? '<span class="' + (x.d > x.s * 1.25 ? 'lama' : 'muted') + '">' + (s > 0 ? '+' : s < 0 ? '−' : '') + Math.abs(s) + '</span>' : '–') + '</td></tr>';
       }).join('') + '</table></div></details>';
   }
 
-  function html(recs, sc, pg) {
+  function html(recs, sc, pg, lipat) {
     var o = olah(recs), kurang = {};
     if (sc && pg) SEC.forEach(function (b) { if (sc.sec[b].skor < pg[b]) kurang[b] = 1; });
     var pr = prioritas(o, kurang), dalam = o.list.filter(function (x) { return x.kisi; }), nUji = dalam.filter(function (x) { return x.jw; }).length;
@@ -191,9 +192,9 @@
 
     return '<div class="an">' +
       '<div class="section-title"><h2>Kesimpulan</h2></div><div class="card">' + kesimpulan(o, kurang, pr) + wk + catatan + '</div>' +
-      '<div class="section-title"><h2>Semua jenis soal</h2><span class="muted small">klik satu jenis untuk melihat soal dan analisisnya</span></div>' +
+      (lipat ? '<details class="card lipat" id="anRinci"><summary>' + IC('kaca') + '<b>Rincian tiap jenis soal</b><span class="small muted">ketuk untuk membuka</span></summary><p class="small muted">Klik satu jenis untuk melihat soal dan analisisnya.</p>' : '<div class="section-title"><h2>Semua jenis soal</h2><span class="muted small">klik satu jenis untuk melihat soal dan analisisnya</span></div>') +
       '<div class="filters an-f">' + chip('anb', 'semua', 'Semua bagian') + SEC.map(function (b) { return chip('anb', b, b); }).join('') + '</div><div class="filters">' + f.map(function (x) { return chip('anf', x[0], x[1] + ' <span></span>'); }).join('') + '</div><p class="muted" id="anKosong" hidden>Tidak ada jenis soal untuk pilihan ini.</p><div class="stack">' + tab + (recs.length === 1 ? tabelSoal(o) : '') + '</div>' +
-      '<p class="small muted">Kuat: TWK/TIU minimal 80% benar, TKP rata-rata minimal 4,5 poin. Di bawah itu dihitung lemah. Waktu berwarna merah berarti lebih dari 1,25 kali saran. Saran waktu dibuat situs ini dengan membagi 100 menit menurut beban tiap jenis soal, bukan ketentuan BKN.</p></div>';
+      '<p class="small muted">Kuat: TWK/TIU minimal 80% benar, TKP rata-rata minimal 4,5 poin. Di bawah itu dihitung lemah. Waktu berwarna merah berarti lebih dari 1,25 kali saran. Saran waktu dibuat situs ini dengan membagi 100 menit menurut beban tiap jenis soal, bukan ketentuan BKN.</p>' + (lipat ? '</details>' : '') + '</div>';
   }
 
   function bind(root) {
@@ -225,6 +226,7 @@
       a.onclick = function () { asal = { hash: location.hash, jenis: a.getAttribute('href'), y: window.scrollY, pil: pil }; };
     });
     saring(); bindTren(root);
+    var rinci = document.getElementById('anRinci'); if (balik && rinci) rinci.open = true;
     if (balik) setTimeout(function () { window.scrollTo({ top: balik.y, behavior: 'instant' }); }, 0);
   }
 
@@ -339,15 +341,5 @@
   }
   A.P.banding = pageBanding;
 
-  function ringkas() {
-    var r = A.history()[0];
-    if (!r) return '<div class="card an-ring"><h2>📊 Analisis hasil Try Out</h2><p class="muted small">Selesaikan satu try out untuk melihat kekuatan, kelemahan, waktu tiap soal, dan latihan yang harus diutamakan.</p><a class="btn sm primary" href="#/paket">Mulai try out</a></div><div class="kotak-gap"></div>';
-    var o = olah([r]), pr = prioritas(o, {}), k = o.uji.filter(function (x) { return x.kisi && x.st === 'kuat'; }), l = o.uji.filter(function (x) { return x.kisi && x.st === 'lemah'; });
-    return '<div class="card an-ring"><h2>📊 Analisis hasil Try Out</h2><div class="small muted">' + h(r.title) + ' · ' + r.sc.total + ' poin · ' + A.fmtDate(r.date) + '</div>' +
-      '<div class="an-hit"><span class="badge ok">' + k.length + ' jenis kuat</span><span class="badge bad">' + l.length + ' jenis lemah</span></div>' +
-      (pr.length ? '<div class="small"><b>Utamakan:</b> ' + pr.slice(0, 3).map(function (x) { return '<a href="#/latihan/' + x.j.id + '">' + h(x.j.n) + '</a>'; }).join(', ') + '</div>' : '') +
-      '<div class="btn-row" style="margin-top:12px"><a class="btn sm primary" href="#/analisis">Buka analisis lengkap</a><a class="btn sm" href="#/hasil/' + r.id + '">Hasil try out ini</a></div></div><div class="kotak-gap"></div>';
-  }
-
-  window.SKDAnalisis = { html: html, bind: bind, ringkas: ringkas, saran: saran, olah: olah, alasan: alasan, tren: tren };
+  window.SKDAnalisis = { html: html, bind: bind, saran: saran, olah: olah, alasan: alasan, tren: tren };
 })();

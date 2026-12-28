@@ -1,7 +1,7 @@
 /* Service worker: situs tetap bisa dibuka tanpa internet.
  * Strategi: tanya server dulu (selalu versi terbaru saat online),
  * jika gagal pakai salinan tersimpan. */
-var CACHE = 'latihan-skd-v71';
+var CACHE = 'latihan-skd-v72';
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return fetch('./precache.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (list) {
@@ -16,6 +16,13 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   var req = e.request;
+  // Huruf Google: pakai salinan dulu supaya tampilan tetap sama tanpa internet
+  if (req.method === 'GET' && /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(req.url)) {
+    e.respondWith(caches.match(req.url).then(function (m) {
+      return m || fetch(req).then(function (res) { if (res.ok) { var c2 = res.clone(); caches.open(CACHE).then(function (c) { c.put(req.url, c2); }); } return res; });
+    }));
+    return;
+  }
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   // no-cache: selalu tanya server dulu, jangan pakai salinan 10 menit milik browser
   e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(function (res) {

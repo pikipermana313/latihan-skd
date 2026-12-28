@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Latihan SKD CPNS — Simulasi CAT & Pembahasan</title>
 <meta name="description" content="Latihan soal SKD CPNS (TWK, TIU, TKP) dengan simulasi CAT, pembahasan mudah dipahami, dan analisis kelemahan.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%235b4fe9'/><text x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>S</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232f7d54'/><text x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>S</text></svg>">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<meta name="theme-color" content="#5b4fe9">
+<meta name="theme-color" content="#fbf8f1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Latihan SKD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;600;700;800;900&display=swap" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script>try{if(localStorage.getItem('skd-theme')==='dark'||(!localStorage.getItem('skd-theme')&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
@@ -24,13 +27,19 @@
     <a href="#/materi" data-nav="materi">Jenis Soal</a>
     <a href="#/latihan" data-nav="latihan">Latihan</a>
     <a href="#/paket" data-nav="paket">Try Out</a>
-    <a href="#/capaian" data-nav="capaian">Ketercapaian</a>
+    <a href="#/kemajuan" data-nav="kemajuan">Kemajuan</a>
     <a href="#/panduan" data-nav="panduan">Panduan</a>
   </nav>
-  <a href="#/" class="icon-btn home-btn" id="homeBtn" title="Beranda" aria-label="Beranda">🏠</a>
-  <button class="icon-btn" id="themeBtn" title="Ganti tema" aria-label="Ganti tema">◐</button>
+  <button class="icon-btn" id="themeBtn" title="Ganti tema" aria-label="Ganti tema"></button>
 </header>
 <main id="app" class="app"></main>
+<nav class="bawah" id="bawah" aria-label="Menu utama">
+  <a href="#/" data-nav="home" data-ic="rumah">Beranda</a>
+  <a href="#/belajar" data-nav="belajar" data-ic="buku">Materi</a>
+  <a href="#/latihan" data-nav="latihan" data-ic="pensil">Latihan</a>
+  <a href="#/paket" data-nav="paket" data-ic="target">Try Out</a>
+  <a href="#/kemajuan" data-nav="kemajuan" data-ic="grafik">Kemajuan</a>
+</nav>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-box" id="modalBox"></div></div>
 <div id="toast" class="toast"></div>
 
@@ -88,6 +97,7 @@
 <script src="data/latihan.js"></script>
 <script src="data/jenis.js"></script>
 <!-- Aplikasi -->
+<script src="assets/gambar.js"></script>
 <script src="assets/figural.js"></script>
 <script src="assets/pool.js"></script>
 <script src="assets/app.js"></script>
@@ -96,6 +106,7 @@
 <script src="assets/belajar.js"></script>
 <script src="assets/capaian.js"></script>
 <script src="assets/analisis.js"></script>
+<script src="assets/kemajuan.js"></script>
 <script src="assets/sync.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 </body>
