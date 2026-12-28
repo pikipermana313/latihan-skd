@@ -5,7 +5,7 @@
 const { $, panel, ketuk, pasang, jalankan, jalan, bintang, ikon, copot } = GM;
 const TEMPAT = [
   ['pelayanan', 'Kantor Pelayanan', 'Integritas'], ['museum', 'Museum Kebangsaan', 'Nasionalisme'], ['siaga', 'Pos Siaga', 'Bela Negara'],
-  ['konstitusi', 'Gedung Konstitusi', 'Empat Konsensus Kebangsaan'], ['redaksi', 'Kantor Redaksi', 'Bahasa Indonesia']
+  ['konstitusi', 'Gedung Konstitusi', 'Empat Konsensus Kebangsaan (Pilar Negara)'], ['redaksi', 'Kantor Redaksi', 'Bahasa Indonesia']
 ];
 const PANGKAT = [[0, 'CPNS'], [5, 'Petugas'], [12, 'Petugas Ahli'], [30, 'Koordinator'], [50, 'Kepala Kantor'], [72, 'Teladan']];
 let simpan = { bintang: {} };
@@ -22,9 +22,9 @@ async function kota() {
   kepala('Kota ASN', 'Materi', 'index.html#/belajar'); pasang('kota'); const n = jml(); $('kanan').innerHTML = `<b>${pangkat(n)}</b><br>${n} bintang`;
   const naik = PANGKAT.find(p => p[0] > n);
   for (;;) {
-    panel({ mood: 'senang', judul: n ? 'Pilih tempat tugas' : 'Selamat datang di Kota ASN', html: `<p>${n ? 'Ketuk gedung untuk melanjutkan misi.' : 'Tiap gedung berisi misi dari satu topik TWK. Mulai dari <b>Kantor Pelayanan</b>.'}${naik ? ` Pangkat berikutnya: <b>${naik[1]}</b>, ${naik[0] - n} bintang lagi.` : ''}</p>` });
-    const id = await ketuk(TEMPAT.map(([t, nama]) => [t, nama, GM.misi[t] ? '' : 'kunci'])), T = TEMPAT.find(t => t[0] === id), q = GM.benda()[id], p = q.g.position;
-    GM.sorot(p.x, 1.6, p.z, 12); panel({ judul: T[1], html: '<p>Berjalan ke sana…</p>' }); await jalan(GM.anda(), ...q.berdiri); await GM.hadap(GM.anda(), p.x, p.z);
+    panel({ mood: 'senang', judul: n ? 'Pilih tempat tugas' : 'Selamat datang di Kota ASN', html: `<p>${n ? 'Tiap gedung berisi satu subtema TWK. Ketuk gedung untuk melanjutkan misi.' : 'Tiap gedung berisi misi dari satu subtema TWK. Mulai dari <b>Kantor Pelayanan</b>.'}${naik ? ` Pangkat berikutnya: <b>${naik[1]}</b>, ${naik[0] - n} bintang lagi.` : ''}</p>` });
+    const id = await ketuk(TEMPAT.map(([t, nama, topik]) => [t, topik.replace(/.*\((.*)\)/, '$1') + '\n' + nama, GM.misi[t] ? '' : 'kunci'])), T = TEMPAT.find(t => t[0] === id), q = GM.benda()[id], p = q.g.position;
+    GM.sorot(p.x, 1.6, p.z, 12); panel({ judul: T[1], html: `<p>Subtema: <b>${T[2]}</b></p><p>Berjalan ke sana…</p>` }); await jalan(GM.anda(), ...q.berdiri); await GM.hadap(GM.anda(), p.x, p.z);
     if (GM.misi[id]) { location.hash = id; return; }
     await panel({ gambar: 'gedung', judul: T[1], html: `<p>Misi <b>${T[2]}</b> segera hadir. Sementara itu, materinya bisa dibaca di halaman Materi.</p>`, tombol: ['Kembali ke peta'] }); GM.lepas();
   }

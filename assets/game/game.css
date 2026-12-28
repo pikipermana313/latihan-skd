@@ -15,6 +15,7 @@ h1{font-size:28px;flex:1;line-height:.95}
 #stage{flex:1;position:relative;min-height:0;overflow:hidden;touch-action:none;cursor:grab}
 #stage canvas{position:absolute;inset:0;display:block}
 .tanda{position:absolute;left:0;top:0;min-height:44px;padding:6px 12px;border:3px solid var(--ink);background:var(--kuning);color:var(--ink);font:700 15px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;border-radius:0;max-width:150px}
+.tanda small{display:block;font-weight:400;font-size:.85em}
 .tanda::after{content:"";position:absolute;left:50%;bottom:-11px;width:12px;height:8px;margin-left:-6px;background:var(--ink)}
 .tanda.sudah{background:#bfe8c8}.tanda.kunci{background:#d3dce2;color:#3c4b58}
 #panel{background:#fff;border-top:5px solid var(--ink);padding:14px 16px calc(16px + max(var(--bawah,0px),env(safe-area-inset-bottom,0px)));min-height:calc(212px + var(--bawah,0px));max-height:60vh;max-height:calc(var(--tinggi,100dvh)*.6 + var(--bawah,0px));overflow-y:auto}

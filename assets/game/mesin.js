@@ -249,12 +249,12 @@ function bingkai(n) {
 
 /* ---------- Tanda dan ketukan ---------- */
 let tanda = [], pilih = null;
-/* daftar: [[id, label, kelas], ...]; hasilnya id yang diketuk */
+/* daftar: [[id, label, kelas], ...]; label boleh dua baris (dipisah \n), baris kedua kecil; hasilnya id yang diketuk */
 function ketuk(daftar) {
   copot();
   return new Promise(ok => {
     pilih = id => { if (daftar.some(d => d[0] === id)) { copot(); ok(id); } };
-    tanda = daftar.map(([id, label, kelas]) => { const e = document.createElement('button'); e.className = 'tanda ' + (kelas || ''); e.dataset.id = id; e.textContent = label || benda[id].label; e.onclick = () => pilih && pilih(id); stage.appendChild(e); return e; });
+    tanda = daftar.map(([id, label, kelas]) => { const e = document.createElement('button'); e.className = 'tanda ' + (kelas || ''); e.dataset.id = id; const [atas, bawah] = (label || benda[id].label).split('\n'); e.textContent = atas; if (bawah) { const s = document.createElement('small'); s.textContent = bawah; e.append(s); } e.onclick = () => pilih && pilih(id); stage.appendChild(e); return e; });
   });
 }
 function copot() { tanda.forEach(e => e.remove()); tanda = []; pilih = null; }
