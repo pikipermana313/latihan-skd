@@ -81,4 +81,38 @@ M['num-bilangan'] = {
   hafal: ['FPB pangkat terkecil, KPK pangkat terbesar.', 'FPB × KPK = hasil kali dua bilangan.', 'Habis dibagi 3 atau 9: lihat jumlah digit.', '1 bukan prima, 2 prima genap satu-satunya.'],
   contoh: { q: 'Tersedia 48 buku dan 60 pensil. Semuanya dibagikan ke dalam paket yang isinya sama tanpa sisa. Berapa paket paling banyak, dan apa isinya?', a: O('48 = 2⁴ × 3', '60 = 2² × 3 × 5', 'FPB = 2² × 3 = 12 paket', 'Buku per paket: 48 ÷ 12 = 4', 'Pensil per paket: 60 ÷ 12 = 5') }
 };
+
+M['num-taksir'] = {
+  inti: 'Soal taksiran bertanya "paling mendekati". Kamu tidak perlu hasil persis. Bulatkan tiap bilangan ke angka yang mudah, hitung, lalu pilih opsi terdekat.',
+  isi: [
+    ['Ciri soalnya', U('Ada kata <i>paling mendekati</i>, <i>kira-kira</i>, atau <i>perkiraan</i>.', 'Angkanya sengaja jelek, tetapi dekat dengan angka bulat: 297, 41, 0,249.', 'Jarak antaropsi cukup jauh.')],
+    ['Membulatkan', T('Angka|Bulatkan menjadi', '297|300', '41|40', '1.989|2.000', '24,7%|25% atau 1/4', '0,126|0,125 atau 1/8', '19/58|20/60 atau 1/3')],
+    ['Perkalian', O('Hasil 297 × 41 kira-kira', '300 × 40 = 12.000') + '<p>Kalikan angka depannya dulu, 3 × 4 = 12, lalu tempelkan semua nolnya.</p>'],
+    ['Pembulatan yang saling menyeimbangkan', '<p>Pada perkalian, bulatkan satu angka ke atas dan satu ke bawah bila bisa. Pada pembagian, bulatkan keduanya ke arah yang sama.</p>' + O('Kali: 48 × 32 → 50 × 30 = 1.500', 'Bagi: 1.560 ÷ 31 → 1.500 ÷ 30 = 50')],
+    ['Mengubah desimal dan persen menjadi pecahan', T('Bentuk|Pecahan|Cara cepat', '0,5 atau 50%|1/2|bagi 2', '0,25 atau 25%|1/4|bagi 4', '0,2 atau 20%|1/5|bagi 5', '0,125 atau 12,5%|1/8|bagi 8', '0,75 atau 75%|3/4|bagi 4, kali 3') + '<p>Bila desimalnya menjadi <b>pembagi</b>, balik caranya: membagi 0,25 sama dengan mengalikan 4.</p>'],
+    ['Pecahan bersusun', O('Hasil 487 × 119/38 kira-kira', '500 × 120/40', '= 500 × 3 = 1.500') + '<p>Pilih pembulatan yang membuat penyebutnya habis dibagi.</p>'],
+    ['Pada soal cerita', '<p>Contoh: dari 3.198 paket, 1/4 sudah dibagikan. Berapa kira-kira sisanya?</p>' + O('Sisa = 1 − 1/4 = 3/4', '3.200 ÷ 4 = 800', '800 × 3 = 2.400')],
+    ['Jebakan umum', U('Menghitung bagian yang diambil, padahal yang ditanya sisanya.', 'Salah jumlah nol. Hitung lagi nolnya sebelum memilih.', 'Membulatkan terlalu jauh, misalnya 45 menjadi 50 saat jarak opsinya rapat.', 'Menghitung sampai persis sehingga waktu habis.')],
+    ['Langkah mengerjakan', '<ol><li>Lihat jarak antaropsi.</li><li>Bulatkan tiap angka ke bentuk yang mudah.</li><li>Hitung angka depannya, lalu nolnya.</li><li>Pilih opsi terdekat. Jangan dihitung ulang secara persis.</li></ol>']
+  ],
+  hafal: ['Kali: satu ke atas, satu ke bawah.', 'Bagi: keduanya ke arah yang sama.', 'Dibagi 0,25 = dikali 4; dibagi 0,125 = dikali 8.', 'Angka depan dulu, nol belakangan.'],
+  contoh: { q: 'Nilai yang paling mendekati hasil dari 24,8% × 3.980 ÷ 0,51 adalah ....', a: 'Sekitar 2.000. Bulatkan 24,8% menjadi 1/4, 3.980 menjadi 4.000, dan 0,51 menjadi 1/2. Jadi, 4.000 ÷ 4 = 1.000, lalu 1.000 × 2 = 2.000.' }
+};
+
+M['num-setara'] = {
+  inti: 'Soal ini meminta operasi lain yang hasilnya sama. Kuncinya: pada perkalian, satu angka dikali dan angka lain dibagi dengan bilangan yang sama. Pada pembagian, keduanya dikali atau dibagi bersama.',
+  isi: [
+    ['Bentuk pertanyaannya', U('Operasi yang hasilnya sama dengan 24 × 35.', 'Pasangan yang kedua ruasnya sama.', 'Tanda yang tepat: &lt;, &gt;, atau =.', 'Semua hasilnya sama, <b>kecuali</b> satu.')],
+    ['Aturan perkalian: satu dikali, satu dibagi', O('24 × 35', '= (24 ÷ 2) × (35 × 2)', '= 12 × 70 = 840')],
+    ['Aturan pembagian: keduanya diperlakukan sama', O('630 ÷ 45', '= (630 ÷ 9) ÷ (45 ÷ 9)', '= 70 ÷ 5 = 14')],
+    ['Mencoret dengan angka satuan', '<p>Kalikan angka satuannya saja. 24 × 35 berakhiran 0 karena 4 × 5 = 20. Opsi 23 × 37 berakhiran 1, jadi langsung dicoret. Bila akhirannya sama, baru periksa lebih jauh.</p>'],
+    ['Mencoret dengan faktor', '<p>Hasil yang sama harus punya faktor yang sama. 24 × 35 memuat faktor 7. Opsi 32 × 26 tidak memuat faktor 7, jadi pasti salah.</p>' + T('Habis dibagi|Cirinya', '3|Jumlah angkanya habis dibagi 3', '4|Dua angka terakhir habis dibagi 4', '5|Berakhiran 0 atau 5', '9|Jumlah angkanya habis dibagi 9')],
+    ['Membandingkan dua perkalian', '<p>Samakan dulu salah satu angkanya, lalu bandingkan angka yang lain.</p>' + O('36 × 65 dan 45 × 50', '36 × 65 = 2.340', '45 × 50 = 2.250', 'Jadi 36 × 65 lebih besar')],
+    ['Soal pindah kemasan', '<p>Ada 24 kardus berisi 35 botol. Semua botol dipindahkan ke kardus berisi 40. Jumlah botolnya tetap, jadi ini soal hasil yang sama.</p>' + O('24 × 35 = 840', '840 ÷ 40 = 21')],
+    ['Jebakan umum', U('Menambah satu angka dan mengurangi angka lain. 24 × 35 <b>tidak</b> sama dengan 26 × 33.', 'Memakai aturan perkalian pada pembagian.', 'Tidak membaca kata <i>kecuali</i>.')],
+    ['Langkah mengerjakan', '<ol><li>Tentukan operasinya: kali atau bagi.</li><li>Coret opsi lewat angka satuan.</li><li>Coret lagi lewat faktor 3, 7, atau 9.</li><li>Hitung persis hanya opsi yang tersisa.</li></ol>']
+  ],
+  hafal: ['Kali: satu dikali, satu dibagi.', 'Bagi: keduanya dikali atau dibagi bersama.', 'Periksa angka satuan sebelum menghitung.', 'Tambah-kurang tidak menjaga hasil kali.'],
+  contoh: { q: 'Operasi yang hasilnya sama dengan 45 × 28 adalah .... (18 × 70, 48 × 25, atau 35 × 38)', a: '18 × 70. Hitung 45 × 28 = 1.260 dan 18 × 70 = 1.260. Opsi 48 × 25 = 1.200 dan 35 × 38 = 1.330, jadi keduanya tidak sama.' }
+};
 })();

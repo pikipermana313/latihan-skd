@@ -11,7 +11,7 @@ const ASN = { nama: 'Kota ASN', bidang: 'TWK', adegan: 'kota', alamat: '', tempa
 const LOGIKA = { nama: 'Kota Logika', bidang: 'TIU', adegan: 'kotaLogika', alamat: 'logika', tempat: [
   ['bank', 'Bank Angka', 'Berhitung dan Perbandingan', 'Berhitung'], ['stasiun', 'Stasiun Deret', 'Deret Angka'], ['detektif', 'Kantor Detektif', 'Logika dan Verbal'],
   ['pasar', 'Pasar Kota', 'Soal Cerita'], ['galeri', 'Galeri Bentuk', 'Figural']
-], pangkat: [[0, 'Pemula'], [8, 'Pengamat'], [25, 'Penalar'], [55, 'Analis'], [90, 'Ahli Logika'], [129, 'Mahaguru Logika']] };
+], pangkat: [[0, 'Pemula'], [8, 'Pengamat'], [25, 'Penalar'], [55, 'Analis'], [80, 'Ahli Logika'], [111, 'Mahaguru Logika']] };
 const BIJAK = { nama: 'Kota Bijak', bidang: 'TKP', adegan: 'kotaBijak', alamat: 'bijak', tempat: [
   ['layanan', 'Balai Layanan', 'Pelayanan Publik'], ['kolaborasi', 'Gedung Kolaborasi', 'Jejaring Kerja'], ['digital', 'Pusat Digital', 'Teknologi Informasi dan Komunikasi', 'TIK'],
   ['budaya', 'Balai Budaya', 'Sosial Budaya'], ['dinas', 'Kantor Dinas', 'Profesionalisme'], ['kebangsaan', 'Pos Kebangsaan', 'Anti-radikalisme']

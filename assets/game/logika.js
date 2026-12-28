@@ -25,7 +25,10 @@ const KOTA = {
   pasar: { siapa: 'tuti', pintu: 'Pasar Kota', tema: ['museum', 'hijau'], hias: [['kios', 'B'], ['karung', 'C'], ['kios', 'B', { w: W.g }], ['timbangan', 'C']], papan: 'papan' },
   galeri: { siapa: 'gilang', pintu: 'Galeri', tema: ['ungu', 'putih'], hias: [['lukisan', 'B'], ['kubus', 'C'], ['lukisan', 'B', { m: 1 }], ['patung', 'C']], papan: 'papan' }
 };
+/* misi dari jenis soal di luar patokan (sama dengan SKD.jenisSimpan di data/jenis.js) tidak dipasang */
+const SIMPAN = ['num-pangkat', 'num-statistik', 'num-bilangan', 'kuan-bangun', 'cer-jadwal', 'cer-himpunan'];
 GM.logika = (gedung, topik, id, n, o) => {
+  if (SIMPAN.includes(id)) return;
   const K = KOTA[gedung], l = GM.misi[gedung] = GM.misi[gedung] || [], u = l.length % 2, siapa = K.siapa, benda = { papan: [K.papan, 'A', 'Papan pelajaran', { j: topik, k: [[W.r], [W.y], [W.b]] }] };
   Object.entries(o.kotak || {}).forEach(([i, [label, s, w]], k) => benda[i] = ['kotak', 'DGF'[k], label, { s, w }]);
   GM.ruang(id, { tema: K.tema[u], pintu: K.pintu, siapa, benda, hias: [K.hias[u * 2], K.hias[u * 2 + 1]] });

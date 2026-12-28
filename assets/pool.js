@@ -35,7 +35,8 @@
   };
 
   function jenisOf(q, topik) {
-    var list = SKD.jenis.filter(function (j) { return j.topik === topik; });
+    if (topik === 'verbal') return SKD.jenisSemua.filter(function (j) { return j.id === 'ind-argumen'; })[0];   // soal argumen lama: jenis ind-argumen
+    var list = SKD.jenisSemua.filter(function (j) { return j.topik === topik; });
     if (!list.length) return null;
     if (q.fig && q.fig.odd) { var o = list.filter(function (j) { return j.id === 'fa-beda'; })[0]; if (o) return o; }
     var text = String(q.q || '') + (KAJI_E[topik] ? ' ' + String(q.e || '') : '');
@@ -53,9 +54,10 @@
       var isJ = sid.indexOf('j-') === 0;
       (SKD.soal[sid] || []).forEach(function (q, i) {
         var j;
-        if (isJ) j = SKD.jenis.filter(function (x) { return x.id === sid.slice(2); })[0];
-        else j = (q.j && SKD.jenis.filter(function (x) { return x.id === q.j; })[0]) || jenisOf(q, topikOf(q, sid));
-        if (!j) return;
+        if (q.arsip) return;                      // soal paket yang sudah diganti
+        if (isJ) j = SKD.jenisSemua.filter(function (x) { return x.id === sid.slice(2); })[0];
+        else j = (q.j && SKD.jenisSemua.filter(function (x) { return x.id === q.j; })[0]) || jenisOf(q, topikOf(q, sid));
+        if (!j || j.simpan) return;
         pool[j.id].push({ ref: sid + ':' + i, pr: isJ ? 0 : (sid.indexOf('lat-') === 0 ? 1 : 2), lv: isJ ? (q.lv || 'setara') : (sid.indexOf('lat-') === 0 ? 'setara' : (packLv[sid] || 'setara')) });
       });
     });

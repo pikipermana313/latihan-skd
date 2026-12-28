@@ -9,8 +9,8 @@
   A.ikonB = IKON_B;
 
   /* ---------- Data dan penyimpanan ---------- */
-  var JBY = {}; SKD.jenis.forEach(function (j) { JBY[j.id] = j; });
-  var MBY = {}; SKD.materi.forEach(function (m) { MBY[m.id] = m; });
+  var JBY = {}; SKD.jenisSemua.forEach(function (j) { JBY[j.id] = j; });   // termasuk yang disembunyikan, untuk riwayat
+  var MBY = {}; SKD.materiSemua.forEach(function (m) { MBY[m.id] = m; });
   A.jenisById = JBY; A.materiById = MBY;
   var store = A.load('skd-lat', {});                 // ref -> [skor 0..1, waktu]
   var meta = A.load('skd-lat-meta', { days: {} });    // hari -> jumlah soal dijawab
@@ -39,7 +39,8 @@
   function jenisStat(id) { return statOf(jenisRefs(id)); }
   function topikJenis(tid) { return SKD.jenis.filter(function (j) { return j.topik === tid; }); }
   function topikStat(tid) { var refs = []; topikJenis(tid).forEach(function (j) { refs = refs.concat(jenisRefs(j.id)); }); return statOf(refs); }
-  function wrongRefs() { return Object.keys(store).filter(function (r) { return store[r][0] < 1 && Q(r); }); }
+  function tampil(r) { var j = JBY[SKD.jenisSoal(r)]; return !(j && j.simpan); }
+  function wrongRefs() { return Object.keys(store).filter(function (r) { return store[r][0] < 1 && Q(r) && tampil(r); }); }
   function lvCount(id) { var c = { setara: 0, sulit: 0 }; (pool()[id] || []).forEach(function (x) { c[x.lv] = (c[x.lv] || 0) + 1; }); return c; }
 
   /* Ringkasan untuk kotak Status di Beranda */
@@ -83,7 +84,7 @@
   var cfg = { lv: 'semua', mode: 'baru', n: 10 };
 
   function bar(p, cls) { return '<div class="bar thick ' + (cls || '') + '"><span style="width:' + (p || 0) + '%"></span></div>'; }
-  function kisiBadge(ok) { return ok ? '<span class="badge ok">Kisi-kisi 674</span>' : '<span class="badge warn">Di luar kisi-kisi</span>'; }
+  function kisiBadge(ok) { return ok ? '<span class="badge ok">Sesuai patokan</span>' : '<span class="badge warn">Di luar patokan</span>'; }
   var TIU_KEL = [
     [IC('obrolan') + ' Verbal (penalaran)', ['silogisme', 'induktif', 'analitis', 'analogi-kata', 'verbal']],
     [IC('angka') + ' Numerik', ['berhitung', 'deret', 'perbandingan', 'cerita', 'kecukupan', 'deret-huruf']],
@@ -124,7 +125,7 @@
   function pageTopik(tid) {
     A.setNav('latihan');
     var m = MBY[tid], $a = A.root();
-    if (!m) { location.replace('#/latihan'); return; }
+    if (!m || !topikJenis(tid).length) { location.replace('#/latihan'); return; }
     ensureTopik(tid, function () { renderTopik(m); });
   }
   function ensureTopik(tid, cb) {
@@ -151,7 +152,7 @@
   function mixKey(id) { return String(id).indexOf('campur-') === 0 ? String(id).slice(7) : null; }
   function mixJenis(id) {
     var k = mixKey(id);
-    if (!k) return JBY[id] ? [JBY[id]] : [];
+    if (!k) return JBY[id] && !JBY[id].simpan ? [JBY[id]] : [];
     if (SEC.indexOf(k) >= 0) return SKD.jenis.filter(function (j) { var m = MBY[j.topik]; return m && m.b === k; });
     return MBY[k] ? topikJenis(k) : [];
   }

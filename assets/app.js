@@ -23,7 +23,7 @@
   function Q(ref) { var s = ref.split(':'); return (SKD.soal[s[0]] || [])[+s[1]]; }
   function refsOf(pid) {
     var list = SKD.soal[pid] || [], refs = [];
-    SEC.forEach(function (b) { list.forEach(function (q, i) { if (q.b === b) refs.push(pid + ':' + i); }); });
+    SEC.forEach(function (b) { list.forEach(function (q, i) { if (q.b === b && !q.pengganti) refs.push(pid + ':' + (q.arsip || i)); }); });
     return refs;
   }
   function allRefs() { var r = []; availablePaket().forEach(function (p) { r = r.concat(refsOf(p.id)); }); return r; }

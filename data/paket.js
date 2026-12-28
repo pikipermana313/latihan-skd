@@ -56,7 +56,7 @@ window.SKD = {
       desc: '110 soal baru setingkat latihan lebih sulit, dengan kasus dan pola yang berbeda dari Paket 11 sampai 14. Pembahasan TWK dan TIU memuat alasan setiap opsi yang salah.',
       level: 'Sulit', tag: 'Buatan analisis' },
     { id: 'p16', nama: 'Paket 16', judul: 'Pola Bimbel: Kecukupan Data dan Figural',
-      desc: '110 soal baru dengan susunan ala try out bimbel: 12 soal pilar negara, 7 kecukupan data, 8 figural, dan 2 analogi kata. Sebagian jenis TIU di luar kisi-kisi 674, jadi pakai sebagai latihan tambahan.',
+      desc: '110 soal baru dengan susunan ala try out bimbel: 12 soal pilar negara, 7 kecukupan data, 8 figural, dan 2 analogi kata. Kecukupan data dan analogi kata tidak tertulis di Kepmen 674, tetapi biasa muncul di try out bimbel.',
       level: 'Sulit', tag: 'Buatan analisis' }
   ],
   soal: {},

@@ -1,5 +1,6 @@
 /* Materi halaman Pembahasan.
- * kisi: true = tercantum di KepmenPANRB 674/2026; false = latihan tambahan.
+ * kisi: true = dipakai sebagai patokan belajar (TWK dan TKP: KepmenPANRB 674/2026; TIU: 10 PDF dan try out bimbel paket 46-48).
+ * Topik TIU yang semua jenisnya disimpan tidak ditampilkan (lihat akhir data/jenis.js).
  * cara/trik/jebakan: daftar butir (boleh HTML sederhana).
  */
 SKD.materi = [
@@ -37,7 +38,7 @@ SKD.materi = [
   trik: ['Modus ponens: P→Q, P ⟹ Q.', 'Modus tollens: P→Q, bukan Q ⟹ bukan P.', 'Rantai: P→Q, Q→R ⟹ P→R.', 'Disjungsi: P atau Q, bukan P ⟹ Q.', 'Ada premis "sebagian" → simpulan hampir pasti "sebagian".', 'Ingkaran: "semua" ↔ "ada yang tidak"; "P→Q" diingkari menjadi "P dan bukan Q". Setara: bukan Q → bukan P.'],
   jebakan: ['Dari P→Q dan Q <b>tidak</b> bisa disimpulkan P.', 'Dari bukan P <b>tidak</b> bisa disimpulkan bukan Q.', 'Jangan memakai pengetahuan dunia nyata; premis boleh tidak masuk akal.'] },
 { id: 'induktif', b: 'TIU', n: 'Penalaran Induktif', kisi: true,
-  apa: 'Dari data atau pengamatan terpisah, pilih generalisasi, penjelasan, atau perkiraan yang paling berpeluang benar.',
+  apa: 'Dari data atau pengamatan, pilih kesimpulan yang paling berpeluang benar, atau pernyataan yang memperkuat dan memperlemah kesimpulan.',
   cara: ['Catat cakupan data: berapa sampel, di mana, kapan.', 'Cek apakah ada faktor lain yang berubah bersamaan.', 'Pilih simpulan yang pas dengan cakupan, tidak lebih.'],
   trik: ['Kunci biasanya memakai "cenderung", "kemungkinan", "umumnya", "pada kondisi serupa".', 'Coret "selalu", "pasti", "satu-satunya", "hanya", "seluruh".', 'Dua perubahan bersamaan → sebab belum bisa dipastikan.'],
   jebakan: ['Menyamakan hubungan dengan sebab-akibat.', 'Menggeneralisasi dari sampel sukarela ke semua orang.', 'Simpulan menarik yang tidak ada datanya.'] },
@@ -49,14 +50,14 @@ SKD.materi = [
 
 /* ---------------- TIU: numerik ---------------- */
 { id: 'berhitung', b: 'TIU', n: 'Berhitung', kisi: true,
-  apa: 'Operasi hitung sederhana: pecahan, desimal, persen, akar, pangkat, dan urutan operasi.',
-  cara: ['Ubah semua ke bentuk termudah (pecahan atau desimal).', 'Dahulukan kurung, pangkat/akar, kali/bagi, lalu tambah/kurang.', 'Taksir besar jawabannya untuk menyaring opsi.'],
-  trik: ['12,5% = 1/8; 37,5% = 3/8; 62,5% = 5/8; 16⅔% = 1/6; 33⅓% = 1/3.', 'a% dari b = b% dari a.', 'a² − b² = (a−b)(a+b); a² + 2ab + b² = (a+b)².', 'Kali 25 = kali 100 bagi 4; kali 5 = kali 10 bagi 2.', 'Cek digit satuan untuk eliminasi cepat.'],
+  apa: 'Hitung cepat: taksiran, operasi yang hasilnya sama, pecahan, desimal, persen, dan urutan operasi.',
+  cara: ['Ubah semua ke bentuk termudah (pecahan atau desimal).', 'Dahulukan kurung, kali/bagi, lalu tambah/kurang.', 'Taksir besar jawabannya untuk menyaring opsi.'],
+  trik: ['12,5% = 1/8; 37,5% = 3/8; 62,5% = 5/8; 16⅔% = 1/6; 33⅓% = 1/3.', 'a% dari b = b% dari a.', 'Pada perkalian, satu angka dikali dan angka lain dibagi dengan bilangan yang sama: hasilnya tetap.', 'Kali 25 = kali 100 bagi 4; kali 5 = kali 10 bagi 2.', 'Cek digit satuan untuk eliminasi cepat.'],
   jebakan: ['Mengerjakan tambah sebelum kali.', 'Salah geser koma pada pembagian desimal.', 'Naik 20% lalu turun 20% bukan kembali semula (menjadi 96%).'] },
 { id: 'deret', b: 'TIU', n: 'Deret Angka', kisi: true,
   apa: 'Menemukan pola hubungan angka, dalam baris, tabel, atau susunan vertikal.',
   cara: ['Cek selisih; bila belum tampak, cek selisih tingkat dua.', 'Cek kali/bagi.', 'Pisahkan suku ganjil dan genap bila angka naik-turun.', 'Pada tabel, uji pola per baris lalu per kolom.'],
-  trik: ['Angka meloncat cepat → kali, pangkat, atau hasil kali dua suku sebelumnya.', 'Deret panjang (7 suku lebih) → hampir selalu dua atau tiga larik.', 'Hafal kuadrat sampai 25 dan kubik sampai 10.', 'Diminta dua suku: cari satu dulu, lalu coret opsi.'],
+  trik: ['Angka meloncat cepat → kali, pangkat, atau hasil kali dua suku sebelumnya.', 'Deret panjang (7 suku lebih) → hampir selalu dua atau tiga larik.', 'Hafal kuadrat sampai 15 dan kubik sampai 5.', 'Diminta dua suku: cari satu dulu, lalu coret opsi.'],
   jebakan: ['Urutan dua suku di opsi sengaja dibalik.', 'Pola cocok di awal tetapi gagal di suku terakhir yang diketahui.'] },
 { id: 'perbandingan', b: 'TIU', n: 'Perbandingan Kuantitatif', kisi: true,
   apa: 'Membandingkan dua besaran (P dan Q) dari dua atau tiga data.',
@@ -64,9 +65,9 @@ SKD.materi = [
   trik: ['x² = n memberi dua nilai: positif dan negatif. x³ = n hanya satu.', 'Uji nilai ekstrem: negatif, nol, pecahan, terbesar, terkecil.', 'Hubungan berubah antarnilai → "tidak dapat ditentukan".', 'Tidak perlu hasil persis; cukup tahu mana yang lebih besar.'],
   jebakan: ['Lupa nilai negatif.', 'Mengabaikan syarat "bilangan bulat" atau "positif".', 'Memilih "tidak dapat ditentukan" padahal syarat sudah membatasi nilai.'] },
 { id: 'cerita', b: 'TIU', n: 'Soal Cerita', kisi: true,
-  apa: 'Analisis kuantitatif dari cerita: pekerja, debit, jarak-waktu, harga, rata-rata, perbandingan, bunga, peluang.',
+  apa: 'Hitungan dari cerita: biaya paling hemat, pekerja, debit, jarak dan waktu, harga dan diskon, umur, serta perbandingan.',
   cara: ['Tulis yang diketahui dan yang ditanya beserta satuannya.', 'Samakan satuan.', 'Pilih model: senilai, berbalik nilai, atau laju gabungan.', 'Cek apakah jawaban masuk akal.'],
-  trik: ['Kerja bersama: jumlahkan bagian per waktu (1/a + 1/b); pembuang dikurangkan.', 'Pekerja: orang × hari = total pekerjaan.', 'Berpapasan: jarak ÷ jumlah kecepatan; menyusul: jarak ÷ selisih kecepatan.', 'Rata-rata: nilai baru = rata baru × n baru − rata lama × n lama.', 'Diskon bertingkat dikalikan, bukan dijumlah.'],
+  trik: ['Kerja bersama: jumlahkan bagian per waktu (1/a + 1/b); pembuang dikurangkan.', 'Pekerja: orang × hari = total pekerjaan.', 'Berpapasan: jarak ÷ jumlah kecepatan; menyusul: jarak ÷ selisih kecepatan.', 'Biaya paling hemat: bandingkan total, bukan harga satuan.', 'Diskon bertingkat dikalikan, bukan dijumlah.'],
   jebakan: ['Yang ditanya "tambahan", bukan total.', 'Yang ditanya jam, bukan lama waktu.', 'Lupa bahwa salah satu berangkat lebih dulu.'] },
 
 /* ---------------- TIU: figural ---------------- */
@@ -76,7 +77,7 @@ SKD.materi = [
   trik: ['Mulai dari unsur yang paling mencolok.', 'Rotasi umum: 45°, 90°, 135°; cek arah jarum jam atau sebaliknya.', 'Isian sering berselang: gambar ke-5 sama dengan ke-1.'],
   jebakan: ['Opsi yang benar di dua unsur tetapi salah di satu.', 'Garis yang diputar 180° tampak sama dengan 0°.'] },
 { id: 'fig-analogi', b: 'TIU', n: 'Figural Analogi', kisi: true,
-  apa: 'Menemukan hubungan gambar 1 → 2, lalu menerapkannya pada gambar 3.',
+  apa: 'Menemukan hubungan gambar 1 → 2, lalu menerapkannya pada gambar 3. Termasuk soal ketidaksamaan: mencari satu gambar yang berbeda.',
   cara: ['Sebutkan perubahannya dengan kata-kata.', 'Terapkan pada gambar ketiga sebelum melihat opsi.', 'Cocokkan dengan opsi.'],
   trik: ['Perubahan yang sering: tukar luar-dalam, tambah sisi, balik isian, cermin, putar.', 'Terapkan aturan yang sama, bukan hasil yang mirip dengan gambar 2.'],
   jebakan: ['Mencocokkan bentuk, bukan hubungan.', 'Hanya sebagian perubahan yang diterapkan.'] },
@@ -86,9 +87,9 @@ SKD.materi = [
   trik: ['Tiga bentuk berbeda per baris → tiap bentuk muncul sekali di baris dan kolom.', 'Kolom ketiga sering gabungan (tumpukan) atau jumlah dari kolom 1 dan 2.', 'Jumlah sisi atau titik sering membentuk deret: tambah tetap atau kelipatan.'],
   jebakan: ['Berhenti setelah satu unsur cocok.', 'Hanya memeriksa baris terakhir.'] },
 
-/* ---------------- TIU: di luar kisi-kisi ---------------- */
-{ id: 'analogi-kata', b: 'TIU', n: 'Analogi Kata', kisi: false,
-  apa: 'Mencari pasangan kata dengan hubungan yang sama. Tidak tercantum di Kepmen 674 (analogi yang tercantum hanya bentuk figural).',
+/* ---------------- TIU: tidak tertulis di Kepmen 674 ---------------- */
+{ id: 'analogi-kata', b: 'TIU', n: 'Analogi Kata', kisi: true,
+  apa: 'Mencari pasangan kata dengan hubungan yang sama. Tidak tertulis di Kepmen 674, tetapi muncul di try out bimbel, biasanya hanya 2 soal.',
   cara: ['Buat kalimat penghubung, misalnya "A dipakai untuk mengukur B".', 'Uji kalimat itu pada tiap opsi.'],
   trik: ['Bila dua opsi cocok, perjelas kalimatnya.', 'Perhatikan urutan dan kelas kata.'],
   jebakan: ['Pasangan yang berkaitan tema tetapi hubungannya lain.', 'Urutan terbalik.'] },
@@ -97,8 +98,8 @@ SKD.materi = [
   cara: ['Tentukan klaim utamanya.', 'Cari alasan yang menopangnya.', 'Uji tiap opsi: menguatkan, melemahkan, atau tidak relevan.'],
   trik: ['Asumsi = hal yang harus benar agar argumen berlaku; ingkari, lihat apakah argumen runtuh.', 'Pelemah terkuat biasanya memunculkan penyebab lain.'],
   jebakan: ['Pernyataan benar tetapi tidak berkaitan dengan klaim.'] },
-{ id: 'kecukupan', b: 'TIU', n: 'Kecukupan Data', kisi: false,
-  apa: 'Menentukan apakah pernyataan (1), (2), atau gabungannya cukup untuk menjawab. Tidak tercantum di Kepmen 674.',
+{ id: 'kecukupan', b: 'TIU', n: 'Kecukupan Data', kisi: true,
+  apa: 'Menentukan apakah pernyataan (1), (2), atau gabungannya cukup untuk menjawab. Tidak tertulis di Kepmen 674, tetapi muncul di materi dan try out bimbel, sampai 7 soal per paket.',
   cara: ['Uji (1) sendirian.', 'Lupakan (1), uji (2) sendirian.', 'Baru gabungkan bila keduanya tidak cukup.'],
   trik: ['Yang dicari "bisa dijawab pasti atau tidak", tidak perlu menghitung sampai selesai.', 'Jawaban "pasti tidak" juga berarti cukup.', 'Dua persamaan kelipatan hanya dihitung satu informasi.'],
   jebakan: ['Membawa informasi (1) saat menguji (2).', 'Lupa nilai negatif.'] },

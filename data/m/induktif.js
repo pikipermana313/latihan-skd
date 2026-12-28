@@ -46,4 +46,20 @@ M['ind-prediksi'] = {
   hafal: ['Selisih mirip → pakai rata-rata selisih.', 'Data musiman dibandingkan dengan musim yang sama.', 'Data sedikit → uji coba dulu, lalu pantau.', 'Kisaran lebih wajar daripada angka pasti.'],
   contoh: { q: 'Pengunjung perpustakaan lima bulan terakhir: 200, 215, 228, 243, 256. Berapa perkiraan wajar bulan berikutnya?', a: 'Sekitar 270. Selisihnya 15, 13, 15, 13, dengan rata-rata (15 + 13 + 15 + 13) ÷ 4 = 14. Jadi, 256 + 14 = 270.' }
 };
+
+M['ind-argumen'] = {
+  inti: 'Argumen terdiri atas data dan kesimpulan. Opsi yang memperkuat membuat kesimpulan lebih dapat dipercaya. Opsi yang memperlemah memberi alasan untuk meragukannya. Anggap semua opsi benar, lalu nilai pengaruhnya.',
+  isi: [
+    ['Temukan dulu bagian argumennya', T('Bagian|Contoh', 'Data|Setelah kamera dipasang, pencurian turun', 'Kesimpulan|Kamera membuat pelaku takut', 'Celah|Apakah ada penyebab lain?') + '<p>Kesimpulan biasanya mengikuti kata <i>menyimpulkan bahwa</i>, <i>berpendapat</i>, <i>karena itu</i>, atau <i>sehingga</i>.</p>'],
+    ['Empat cara memperkuat', T('Cara|Contoh', 'Ada pembanding|Di jalan tanpa kamera, pencurian tetap', 'Penyebab lain disingkirkan|Jumlah polisi dan ronda tidak berubah', 'Penjelasan prosesnya|Pelaku mengaku menghindari kamera', 'Sebab dihentikan, akibat hilang|Saat kamera rusak, pencurian naik lagi')],
+    ['Lima cara memperlemah', T('Cara|Contoh', 'Ada penyebab lain|Ronda malam dimulai pada bulan yang sama', 'Terjadi juga tanpa sebab itu|Jalan tanpa kamera juga turun', 'Akibat lebih dulu muncul|Pencurian sudah turun sebelum kamera dipasang', 'Sebab-akibatnya terbalik|Kamera dipasang di tempat yang memang sudah aman', 'Datanya bermasalah|Warga berhenti melapor')],
+    ['Opsi yang tidak berpengaruh', '<p>Opsi ini memakai kata yang sama dengan bacaan, tetapi tidak menyentuh hubungan data dan kesimpulan. Contoh: harga kamera, warna kamera, atau siapa yang meresmikannya. Ujilah dengan pertanyaan: <i>kalau ini benar, apakah saya jadi lebih percaya atau lebih ragu?</i> Bila tidak keduanya, coret.</p>'],
+    ['Soal "kecuali"', '<p>Empat opsi memperlemah dan satu tidak, atau sebaliknya. Tandai tiap opsi dengan + (memperkuat), − (memperlemah), atau 0. Jawabannya adalah tanda yang berbeda sendiri.</p>'],
+    ['Asumsi', '<p>Asumsi adalah hal yang tidak ditulis, tetapi harus benar agar kesimpulan berlaku. Cara mengujinya: ingkari opsinya. Bila argumennya runtuh, opsi itu asumsinya.</p>'],
+    ['Jebakan umum', U('Memilih opsi yang <b>kebalikannya</b>: diminta memperlemah, tetapi memilih penguat.', 'Menolak opsi karena menurutmu tidak nyata. Anggap saja benar.', 'Memilih opsi yang hanya mengulang data bacaan.', 'Memilih opsi yang membahas usulan, bukan kesimpulan.')],
+    ['Langkah mengerjakan', '<ol><li>Baca pertanyaannya dulu: memperkuat, memperlemah, atau kecuali?</li><li>Tandai kesimpulan dalam satu kalimat pendek.</li><li>Beri tanda +, −, atau 0 pada tiap opsi.</li><li>Pilih yang paling langsung menyentuh kesimpulan.</li></ol>']
+  ],
+  hafal: ['Penguat terbaik: ada pembanding.', 'Pelemah terbaik: ada penyebab lain.', 'Anggap semua opsi benar.', 'Tandai +, −, atau 0.'],
+  contoh: { q: 'Sebuah kantor mengganti kursi kerja. Sebulan kemudian, keluhan sakit punggung pegawai berkurang. Kepala kantor menyimpulkan bahwa kursi baru mengurangi sakit punggung. Pernyataan apa yang paling memperlemah?', a: 'Contohnya: "Pada bulan yang sama, kantor mulai mengadakan senam peregangan setiap pagi." Pernyataan itu memberi penyebab lain. "Kursi baru berwarna abu-abu" tidak berpengaruh, sedangkan "Pegawai yang masih memakai kursi lama tetap mengeluh" justru memperkuat.' }
+};
 })();

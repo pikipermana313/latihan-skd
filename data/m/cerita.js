@@ -116,4 +116,21 @@ M['cer-jadwal'] = {
   hafal: ['Bersama lagi → KPK.', 'Hari: bagi 7, pakai sisanya.', '30 hari: April, Juni, September, November.', 'Hitungan "berapa kali": cek apakah yang pertama ikut.'],
   contoh: { q: 'Ari piket setiap 6 hari, Beni setiap 8 hari, dan Candra setiap 9 hari. Mereka piket bersama pada hari Senin. Hari apa mereka piket bersama lagi?', a: O('6 = 2 × 3, 8 = 2³, 9 = 3²', 'KPK = 2³ × 3² = 72 hari', '72 ÷ 7 = 10 sisa 2', 'Senin + 2 hari = Rabu') }
 };
+
+M['cer-optimasi'] = {
+  inti: 'Optimasi biaya bertanya pilihan yang paling murah. Hitung total tiap pilihan sampai selesai. Harga satuan termurah atau diskon terbesar belum tentu memberi total termurah.',
+  isi: [
+    ['Tujuh bentuk yang sering keluar', T('Bentuk|Yang dihitung', 'Satu jenis kendaraan atau kamar|Bagi, bulatkan ke atas, kali harga', 'Paket boleh digabung|Paket termurah per isi, lalu sisanya', 'Harga + ongkos kirim|Jumlahkan', 'Diskon + biaya admin|Harga setelah diskon, tambah admin', 'Beli n gratis 1|Banyak barang yang dibayar', 'Biaya tetap + per unit|Tetap + unit × biaya', 'Rute dan transit|Semua tiket + biaya transit')],
+    ['Satu jenis: bulatkan ke atas', '<p>130 siswa, bus berkapasitas 40 dengan sewa Rp900.000.</p>' + O('130 ÷ 40 = 3,25', 'Perlu 4 bus', '4 × 900.000 = 3.600.000') + '<p>Tiga bus hanya memuat 120 siswa, jadi 10 siswa tertinggal.</p>'],
+    ['Paket gabungan', '<p>Perlu 90 kotak. Paket A isi 20 Rp150.000, paket B isi 50 Rp350.000.</p>' + O('A per kotak: 150.000 ÷ 20 = 7.500', 'B per kotak: 350.000 ÷ 50 = 7.000', '2 B: 2 × 350.000 = 700.000 (isi 100)', '1 B + 2 A: 350.000 + 300.000 = 650.000 (isi 90)') + '<p>Paket B lebih murah per kotak, tetapi gabungannya yang paling hemat. Coba selalu dua atau tiga susunan di sekitar jumlah yang diperlukan.</p>'],
+    ['Diskon dan biaya admin', O('Harga 400.000', 'Diskon 20%, admin 15.000:', '400.000 − 80.000 + 15.000 = 335.000', 'Diskon 18%, tanpa admin:', '400.000 − 72.000 = 328.000') + '<p>Diskon yang lebih kecil ternyata lebih hemat.</p>'],
+    ['Beli 5 gratis 1', '<p>Dengan membayar 5, kamu mendapat 6. Untuk 24 barang ada 24 ÷ 6 = 4 kelompok, jadi yang dibayar 4 × 5 = 20 barang.</p>'],
+    ['Biaya tetap dan biaya per unit', '<p>Biaya tetap dihitung <b>satu kali</b>. Makin banyak unitnya, makin menguntungkan penyedia yang biaya per unitnya kecil.</p>' + O('A: 20.000 + 8 × 85.000 = 700.000', 'B: 120.000 + 8 × 55.000 = 560.000')],
+    ['Rute', '<p>Gambar titik kota dan tulis harga di garisnya. Banyak transit = banyak kota singgah. Tambahkan biaya transit untuk setiap kota singgah.</p>'],
+    ['Jebakan umum', U('Membulatkan ke bawah sehingga ada yang tidak terangkut.', 'Lupa ongkos kirim, admin, atau biaya transit.', 'Berhenti pada harga satuan termurah.', 'Tidak membaca syarat <i>harus tepat</i>, <i>satu jenis</i>, atau <i>boleh digabung</i>.')],
+    ['Langkah mengerjakan', '<ol><li>Garis bawahi syaratnya.</li><li>Hitung total tiap pilihan pada satu baris.</li><li>Tambahkan biaya tambahan.</li><li>Bandingkan totalnya, lalu pilih yang terkecil.</li></ol>']
+  ],
+  hafal: ['Bandingkan total, bukan harga satuan.', 'Orang dan barang: bulatkan ke atas.', 'Biaya tetap dihitung satu kali.', 'Beli n gratis 1: bagi dengan n + 1.'],
+  contoh: { q: 'Panitia perlu 70 kaus. Paket A isi 10 Rp450.000, paket B isi 25 Rp1.050.000. Paket boleh digabung. Berapa biaya termurah?', a: 'Rp3.000.000. Susunan 2 paket B dan 2 paket A berisi 50 + 20 = 70 kaus dengan biaya 2.100.000 + 900.000 = 3.000.000. Pembandingnya: 7 paket A = 3.150.000 dan 3 paket B = 3.150.000.' }
+};
 })();

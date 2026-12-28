@@ -14,7 +14,7 @@
   var W_TOPIK = { nasionalisme: 40, integritas: 45, 'bela-negara': 40, konsensus: 40, bahasa: 45,
     silogisme: 55, induktif: 60, analitis: 100, berhitung: 65, perbandingan: 55, deret: 60, cerita: 90, 'fig-serial': 45, 'fig-analogi': 45, 'fig-matriks': 50,
     'deret-huruf': 45, 'analogi-kata': 20, verbal: 60, kecukupan: 60 };
-  var W_JENIS = { 'nas-sejarah': 35, 'bn-sejarah': 35, 'bn-nilai': 35, 'pil-uud': 35, 'pil-lembaga': 35, 'bhs-paragraf': 60, 'bhs-kata': 35, 'ana-cocok': 90, 'ana-peringkat': 80, 'cer-himpunan': 80 };
+  var W_JENIS = { 'nas-sejarah': 35, 'bn-sejarah': 35, 'bn-nilai': 35, 'pil-uud': 35, 'pil-lembaga': 35, 'bhs-paragraf': 60, 'bhs-kata': 35, 'ana-cocok': 90, 'ana-peringkat': 80, 'cer-himpunan': 80, 'num-taksir': 40, 'num-setara': 50, 'kc-data': 75 };
   function saran(id) { var j = A.jenisById[id]; return W_JENIS[id] || (j && W_TOPIK[j.topik]) || 40; }
 
   function kisi(j) { var m = A.materiById[j.topik]; return !!(m && m.kisi && !j.lama); }
@@ -89,7 +89,7 @@
 
   function baris(x, src) {
     var w = x.nd ? x.d / x.nd : 0;
-    return '<div class="an-item an-row" data-st="' + x.st + '"><div class="an-n"><a class="an-link" href="#/analisis/' + src + '/' + x.j.id + '">' + h(x.j.n) + '</a><div>' + lencana(x) + (x.kisi ? '' : '<span class="badge abu">Di luar kisi-kisi</span>') + '</div><span class="an-buka">' + (x.n ? 'Lihat ' + x.n + ' soal →' : 'Belum ada soal') + '</span></div>' +
+    return '<div class="an-item an-row" data-st="' + x.st + '"><div class="an-n"><a class="an-link" href="#/analisis/' + src + '/' + x.j.id + '">' + h(x.j.n) + '</a><div>' + lencana(x) + (x.kisi ? '' : '<span class="badge abu">Di luar patokan</span>') + '</div><span class="an-buka">' + (x.n ? 'Lihat ' + x.n + ' soal →' : 'Belum ada soal') + '</span></div>' +
       '<div class="an-h"><span class="small muted">Hasil</span>' + hasil(x) + '</div>' +
       '<div class="an-w"><span class="small muted">Waktumu</span><b class="' + (x.tempo === 'lambat' ? 'lama' : '') + '">' + (w ? dtk(w) : '–') + '</b></div><div class="an-w"><span class="small muted">Saran</span>' + dtk(x.s) + '</div>' +
       '<a class="btn sm" href="#/latihan/' + x.j.id + '">Latih</a></div>';

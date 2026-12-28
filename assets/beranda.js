@@ -59,25 +59,23 @@
   }
 
   /* ================= JENIS SOAL ================= */
-  var MST = { b: 'TWK', kisi: false };
-  function kisiBadge(m) { return m.kisi ? '<span class="badge ok">Kisi-kisi 674</span>' : '<span class="badge warn">Di luar kisi-kisi</span>'; }
+  var MST = { b: 'TWK' };
+  function kisiBadge(m) { return m.kisi ? '<span class="badge ok">Sesuai patokan</span>' : '<span class="badge warn">Di luar patokan</span>'; }
   function daftar(judul, ikon, arr, cls) { return arr && arr.length ? '<div class="blok ' + (cls || '') + '"><h4>' + ikon + ' ' + judul + '</h4><ul>' + arr.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' : ''; }
 
   function pageMateri(tid, jid) {
     A.setNav('materi');
     var $a = A.root(), m = A.materiById[tid];
-    if (!m) {
-      var list = SKD.materi.filter(function (x) { return x.b === MST.b && (!MST.kisi || x.kisi); });
+    if (!m || !A.topikJenis(tid).length) {
+      var list = SKD.materi.filter(function (x) { return x.b === MST.b; });
       var card = function (x) {
         var js = A.topikJenis(x.id);
         return '<a class="card topik-card b-' + x.b + '" href="#/materi/' + x.id + '"><div class="tc-head"><span class="tc-ikon">' + A.ikon(x.id) + '</span><div><h3>' + h(x.n) + '</h3><div>' + kisiBadge(x) + '</div></div></div><p class="muted small">' + x.apa + '</p><div class="tc-foot"><span class="small muted">' + js.length + ' jenis soal</span><b class="small">Pelajari →</b></div>' + bar2(A.topikStat(x.id)) + '</a>';
       };
       $a.innerHTML = '<div class="page-hero hero-materi"><div><span class="hero-ikon">' + IC('lampu') + '</span><h1>Jenis Soal</h1><p>Kenali tiap jenis soal, pelajari cara cepatnya, lalu latih di kotak Latihan Soal.</p></div></div>' +
         '<div class="seg">' + SEC.map(function (b) { return '<button class="seg-b b-' + b + (MST.b === b ? ' on' : '') + '" data-sec="' + b + '">' + A.ikonB[b] + ' ' + b + '</button>'; }).join('') + '</div>' +
-        '<label class="chip"><input type="checkbox" id="onlyKisi"' + (MST.kisi ? ' checked' : '') + '> Hanya yang masuk kisi-kisi 674</label>' +
         '<p class="muted small" style="margin:10px 0 14px">' + SEC_NAME[MST.b] + '</p>' + A.gridTopik(MST.b, list, card) + A.footer();
       $a.querySelectorAll('[data-sec]').forEach(function (b) { b.onclick = function () { MST.b = b.dataset.sec; pageMateri(); }; });
-      document.getElementById('onlyKisi').onchange = function () { MST.kisi = this.checked; pageMateri(); };
       A.ensureSec(MST.b, function (baru) { if (baru && location.hash === '#/materi') { A.root().classList.add('tenang'); pageMateri(); } });
       return;
     }

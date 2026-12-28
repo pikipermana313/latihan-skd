@@ -11,8 +11,11 @@
  */
 (function () {
   SKD.jenis = [];
+  /* Patokan TIU = 10 PDF latihan + try out bimbel milik pemakai. Jenis di daftar ini tidak ada di patokan:
+     tidak ditampilkan di Materi, Latihan, game, dan hitungan kemajuan. Berkas dan riwayatnya tetap ada. */
+  SKD.jenisSimpan = ['num-pangkat', 'num-statistik', 'num-bilangan', 'kuan-bangun', 'cer-jadwal', 'cer-himpunan', 'der-huruf', 'vb-bacaan'];
   SKD.jenisBerkas = {};            // id jenis -> true bila ada berkas data/j/<id>.js
-  ['num-campuran', 'num-pangkat', 'num-persen', 'num-statistik', 'num-bilangan', 'kuan-nilai', 'kuan-variabel', 'kuan-bangun', 'der-suken', 'der-lompat', 'der-tabel', 'der-vert', 'der-fibo', 'der-kali', 'der-aritm', 'cer-jadwal', 'cer-jarak', 'cer-umur', 'cer-campuran', 'cer-himpunan', 'cer-kerja', 'cer-untung', 'sil-kuantor', 'sil-kondisi', 'sil-atau', 'ana-urut', 'ana-kelompok', 'ana-cocok', 'ana-peringkat', 'ind-generalisasi', 'ind-sebab', 'ind-prediksi', 'fs-rotasi', 'fs-jumlah', 'fs-isi', 'fa-transform', 'fa-bentuk', 'fa-beda', 'fm-latin', 'fm-gerak', 'nas-identitas', 'nas-cinta', 'nas-sejarah', 'nas-global', 'nas-persatuan', 'int-gratifikasi', 'int-konflik', 'int-data', 'int-tanggung', 'int-lapor', 'bn-nilai', 'bn-peran', 'bn-ancaman', 'bn-sejarah', 'pil-pancasila', 'pil-uud', 'pil-lembaga', 'pil-nkri', 'pil-bhinneka', 'bhs-efektif', 'bhs-ejaan', 'bhs-kata', 'bhs-paragraf', 'bhs-makna', 'pel-keluhan', 'pel-inklusi', 'pel-etika', 'pel-sistem', 'jej-lintas', 'jej-konflik', 'jej-mitra', 'jej-relasi', 'sos-adat', 'sos-ibadah', 'sos-ejek', 'sos-mediasi', 'tik-aman', 'tik-hoaks', 'tik-ai', 'tik-adopsi', 'prof-tenggat', 'prof-salah', 'prof-kritik', 'prof-etika', 'rad-ajakan', 'rad-benci', 'rad-dekat', 'rad-simbol'].forEach(function (i) { SKD.jenisBerkas[i] = true; });   // jenis yang sudah punya berkas soal
+  ['num-taksir', 'num-setara', 'cer-optimasi', 'ind-argumen', 'kc-data', 'num-campuran', 'num-pangkat', 'num-persen', 'num-statistik', 'num-bilangan', 'kuan-nilai', 'kuan-variabel', 'kuan-bangun', 'der-suken', 'der-lompat', 'der-tabel', 'der-vert', 'der-fibo', 'der-kali', 'der-aritm', 'cer-jadwal', 'cer-jarak', 'cer-umur', 'cer-campuran', 'cer-himpunan', 'cer-kerja', 'cer-untung', 'sil-kuantor', 'sil-kondisi', 'sil-atau', 'ana-urut', 'ana-kelompok', 'ana-cocok', 'ana-peringkat', 'ind-generalisasi', 'ind-sebab', 'ind-prediksi', 'fs-rotasi', 'fs-jumlah', 'fs-isi', 'fa-transform', 'fa-bentuk', 'fa-beda', 'fm-latin', 'fm-gerak', 'nas-identitas', 'nas-cinta', 'nas-sejarah', 'nas-global', 'nas-persatuan', 'int-gratifikasi', 'int-konflik', 'int-data', 'int-tanggung', 'int-lapor', 'bn-nilai', 'bn-peran', 'bn-ancaman', 'bn-sejarah', 'pil-pancasila', 'pil-uud', 'pil-lembaga', 'pil-nkri', 'pil-bhinneka', 'bhs-efektif', 'bhs-ejaan', 'bhs-kata', 'bhs-paragraf', 'bhs-makna', 'pel-keluhan', 'pel-inklusi', 'pel-etika', 'pel-sistem', 'jej-lintas', 'jej-konflik', 'jej-mitra', 'jej-relasi', 'sos-adat', 'sos-ibadah', 'sos-ejek', 'sos-mediasi', 'tik-aman', 'tik-hoaks', 'tik-ai', 'tik-adopsi', 'prof-tenggat', 'prof-salah', 'prof-kritik', 'prof-etika', 'rad-ajakan', 'rad-benci', 'rad-dekat', 'rad-simbol'].forEach(function (i) { SKD.jenisBerkas[i] = true; });   // jenis yang sudah punya berkas soal
   function J(id, topik, n, ciri, cara, trik, kw, opsi, contoh) {
     SKD.jenis.push({ id: id, topik: topik, n: n, ciri: ciri, cara: cara.split('|'), trik: trik ? trik.split('|') : [], kw: kw || '', d: /d/.test(opsi || ''), lama: /l/.test(opsi || ''), contoh: contoh || '' });
   }
@@ -170,6 +173,11 @@
     'Lihat pola ulang dalam data.|Pilih langkah yang proporsional: persiapkan, pantau, evaluasi.|Hindari tindakan ekstrem berdasarkan data yang sedikit.',
     'Perkiraan boleh, kepastian angka tidak.|Pantau hasil setelah mengambil tindakan.',
     'perkiraan|prediksi|keputusan|tindakan yang|langkah|rencana|diperkirakan|didukung data');
+  J('ind-argumen', 'induktif', 'Memperkuat dan memperlemah argumen',
+    'Ada pendapat beserta alasannya; pilih pernyataan yang paling memperkuat, memperlemah, atau dikecualikan.',
+    'Tentukan pendapat dan alasannya.|Lingkari perintahnya: memperkuat, memperlemah, atau kecuali.|Uji tiap opsi: membuat pendapat makin yakin, makin ragu, atau tidak berpengaruh.',
+    'Penguat terbaik: data pembanding yang keadaannya sama.|Pelemah terbaik: ada penyebab lain, atau sebabnya ada tetapi akibatnya tidak muncul.',
+    '', '', 'Pendapat: lampu jalan mengurangi kecelakaan malam. Pelemah: pada bulan yang sama jalan juga diperbaiki.');
 
   J('ana-urut', 'analitis', 'Urutan dan posisi',
     'Beberapa orang atau benda menempati urutan, baris, kursi, atau lantai dengan sejumlah syarat.',
@@ -217,6 +225,16 @@
     'Faktorkan bilangan ke faktor prima.|FPB ambil pangkat terkecil, KPK pangkat terbesar.|Gunakan aturan habis dibagi 3, 4, 9, 11.',
     'FPB × KPK = hasil kali dua bilangan.|Habis dibagi 9: jumlah digitnya habis dibagi 9.',
     'kpk|fpb|faktor|kelipatan|bilangan prima|habis dibagi|digit|angka satuan|bilangan genap|bilangan ganjil', '', 'KPK 24 dan 36 = 72.');
+  J('num-taksir', 'berhitung', 'Taksiran hasil hitung',
+    'Soal meminta nilai yang paling mendekati hasil, bukan hasil persisnya.',
+    'Bulatkan tiap bilangan ke angka yang mudah.|Sederhanakan dulu, baru kalikan atau bagi.|Pilih opsi terdekat, lalu cek arah pembulatannya.',
+    'Bulatkan satu naik dan satu turun supaya kesalahannya saling menutup.|Pecahan aneh didekati pecahan mudah: 21/39 ≈ 1/2.|Bagi 0,25 sama dengan kali 4.',
+    '', '', '397 × 51 ≈ 400 × 50 = 20.000.');
+  J('num-setara', 'berhitung', 'Operasi yang hasilnya sama',
+    'Diminta operasi lain, atau pasangan operasi, yang hasilnya sama.',
+    'Perkalian: satu bilangan dikali, yang lain dibagi bilangan yang sama.|Pembagian: kedua bilangan dikali atau dibagi bilangan yang sama.|Bila tidak tampak, hitung hasilnya lalu bandingkan.',
+    '36 × 75 = (36 ÷ 4) × (75 × 4) = 9 × 300.|Coret opsi lewat angka satuan atau taksiran.',
+    '', '', '32 × 45 = 1.440 = 36 × 40.');
 
   J('kuan-nilai', 'perbandingan', 'Membandingkan dua nilai',
     'Dua kuantitas P dan Q dibandingkan: lebih besar, lebih kecil, sama, atau tidak dapat ditentukan.',
@@ -309,6 +327,11 @@
     'Tentukan modal sebagai 100%.|Hitung diskon bertingkat satu per satu, bukan dijumlah.|Bandingkan hasil akhir tiap tawaran.',
     'Diskon 20% lalu 10% = pengali 0,8 × 0,9 = 0,72.|Untung% = untung dibagi modal.',
     'harga|diskon|untung|rugi|bunga|modal|laba|tabungan|dijual|potongan', 'd', 'Harga 100 → +20% → 120 → −25% → 90 (turun 10%).');
+  J('cer-optimasi', 'cerita', 'Optimasi biaya',
+    'Ada beberapa paket, kendaraan, toko, atau rute; pilih yang biayanya paling kecil dan syaratnya terpenuhi.',
+    'Tandai syarat: harus pas, paling sedikit, atau maksimal anggaran.|Hitung biaya total tiap pilihan, termasuk ongkos dan biaya tambahan.|Pilih total terkecil yang masih memenuhi syarat.',
+    'Harga per satuan termurah belum tentu total termurah.|Hasil bagi yang bersisa dibulatkan ke atas.|Cek gabungan paket besar dan paket kecil.',
+    '', '', '100 kotak: 2 paket isi 50 seharga Rp800.000 = Rp1.600.000.');
   J('fs-rotasi', 'fig-serial', 'Serial: rotasi dan pergeseran',
     'Gambar berputar atau berpindah posisi tiap langkah dengan besar tetap.',
     'Hitung besar putaran dari gambar 1 ke 2.|Terapkan putaran yang sama ke gambar berikutnya.|Periksa unsur lain (isian, jumlah) secara terpisah.',
@@ -333,9 +356,9 @@
     'Hitung perubahan jumlah sisi.|Perhatikan isian yang dibalik atau dipertahankan.|Terapkan ke gambar ketiga.',
     'Isian dibalik: kosong menjadi penuh.|Jumlah sisi bertambah satu.', 'bentuk|sisi|isian dibalik');
   J('fa-beda', 'fig-analogi', 'Ketidaksamaan (cari yang berbeda)',
-    'Empat gambar mengikuti satu aturan, satu lainnya berbeda (muncul di soal kedinasan, 406/2026).',
+    'Empat gambar mengikuti satu aturan, satu lainnya berbeda .',
     'Bandingkan unsur gambar satu per satu.|Cari aturan yang dimiliki empat gambar.|Pilih gambar yang melanggar aturan.',
-    'Hitung jumlah sisi, isian, dan arah.|Aturannya sering tersembunyi pada satu unsur kecil.', '', 'l');
+    'Hitung jumlah sisi, isian, dan arah.|Aturannya sering tersembunyi pada satu unsur kecil.', '', '');
 
   J('fm-latin', 'fig-matriks', 'Matriks: bentuk dan isian bergilir',
     'Matriks 3×3 dengan setiap bentuk atau isian muncul sekali pada tiap baris dan kolom.',
@@ -364,9 +387,9 @@
     'Baca pertanyaan lebih dulu.|Cari kalimat dalam teks yang menjawab.|Pilih yang didukung teks, bukan opini sendiri.',
     'Jawaban tidak boleh menambah informasi di luar teks.', '', 'dl');
   J('kc-data', 'kecukupan', 'Kecukupan data',
-    'Dua pernyataan disediakan; apakah cukup untuk menjawab pertanyaan? (lama, di luar kisi-kisi 674).',
+    'Dua pernyataan disediakan; apakah cukup untuk menjawab pertanyaan?',
     'Cek pernyataan (1) saja, lalu (2) saja.|Bila belum cukup, cek gabungan keduanya.|Pilih opsi sesuai hasil.',
-    'Cukup berarti satu jawaban pasti, bukan banyak kemungkinan.', '', 'dl');
+    'Cukup berarti satu jawaban pasti, bukan banyak kemungkinan.|Jawaban "pasti tidak" juga berarti cukup.', '', 'd', 'Berapa x? (1) 2x + 3 = 11. (2) x genap. Jawaban: (1) saja cukup, karena x pasti 4.');
 
   /* ================= TKP ================= */
   J('pel-keluhan', 'pelayanan', 'Menghadapi keluhan dan emosi warga',
@@ -488,4 +511,10 @@
     'Pegang kewajiban sebagai warga negara.|Ajak diskusi dengan fakta.|Laporkan bila mengarah pada kekerasan.',
     'Hormat pada bendera adalah bagian kewajiban warga.|Kritik terhadap pemerintah boleh, penolakan negara tidak.',
     'upacara|bendera|hormat|pajak|pemilihan|golput|demokrasi|kewarganegaraan');
+  /* jenisSemua = semua jenis (untuk memetakan soal lama dan membaca riwayat); jenis = yang ditampilkan. */
+  SKD.jenisSemua = SKD.jenis;
+  SKD.jenisSemua.forEach(function (j) { if (SKD.jenisSimpan.indexOf(j.id) >= 0) j.simpan = j.lama = true; });
+  SKD.jenis = SKD.jenisSemua.filter(function (j) { return !j.simpan; });
+  SKD.materiSemua = SKD.materi;
+  SKD.materi = SKD.materiSemua.filter(function (m) { return SKD.jenis.some(function (j) { return j.topik === m.id; }); });
 })();

@@ -33,4 +33,20 @@ M['fa-bentuk'] = {
   hafal: ['Tulis angka sisi, lalu hitung selisihnya.', 'Isian dan bentuk diperiksa terpisah.', 'Jumlah sudut = jumlah sisi.', 'Dua bentuk dalam satu gambar bisa punya aturan berbeda.'],
   contoh: { q: 'Gambar apa yang tepat untuk tanda tanya?' + F({ ana: [{ s: 'square', f: 1 }, { s: 'hexagon' }, { s: 'pentagon', f: 1 }, null] }), a: 'Segi tujuh kosong. Sisinya 4 menjadi 6, bertambah dua, sehingga 5 menjadi 7. Isiannya dibalik dari penuh menjadi kosong.' + F({ seq: [{ s: 'heptagon' }] }) }
 };
+
+M['fa-beda'] = {
+  inti: 'Pada soal ketidaksamaan, empat gambar mengikuti satu aturan dan satu gambar melanggarnya. Cari aturan yang dimiliki empat gambar, bukan sekadar gambar yang tampak aneh.',
+  isi: [
+    ['Urutan pemeriksaan', T('Periksa|Pertanyaannya', 'Jumlah|Berapa bangunnya? Ganjil atau genap?', 'Sisi|Berapa sisi luar dan dalam?', 'Isian|Berapa yang hitam, berapa yang kosong?', 'Letak|Yang sama bersebelahan atau berseberangan?', 'Arah|Diputar atau dicerminkan?')],
+    ['Aturan jumlah', F({ seq: [[{ s: 'square', x: 30, z: 14 }, { s: 'square', x: 70, z: 14 }], [{ s: 'triangle', x: 30, z: 14 }, { s: 'triangle', x: 70, z: 14 }], [{ s: 'circle', x: 50, y: 28, z: 13 }, { s: 'circle', x: 28, y: 70, z: 13 }, { s: 'circle', x: 72, y: 70, z: 13 }]] }, 'Dua gambar pertama memuat 2 bangun, gambar ketiga memuat 3. Jenis bangunnya memang berbeda-beda, jadi bukan itu aturannya.')],
+    ['Aturan sisi dan titik', F({ seq: [[{ s: 'triangle', z: 42 }, { s: 'dot', x: 38, y: 56, z: 10 }, { s: 'dot', x: 50, y: 56, z: 10 }, { s: 'dot', x: 62, y: 56, z: 10 }], [{ s: 'square', z: 42 }, { s: 'dot', x: 42, y: 42, z: 10 }, { s: 'dot', x: 58, y: 42, z: 10 }, { s: 'dot', x: 42, y: 58, z: 10 }, { s: 'dot', x: 58, y: 58, z: 10 }]] }, 'Banyak titik sama dengan banyak sisi. Aturan lain yang sering dipakai: titik = sisi − 2, atau sisi dalam = sisi luar + 1.')],
+    ['Aturan isian', '<p>Hitung yang hitam dan yang kosong secara terpisah. Empat gambar bisa sama-sama memuat 3 hitam dan 2 kosong, walaupun bentuk dan susunannya berbeda.</p>'],
+    ['Putar atau cermin', F({ seq: [[{ s: 'arrow', z: 30, r: 0 }, { s: 'circle', x: 76, y: 50, z: 11, f: 1 }], [{ s: 'arrow', z: 30, r: 90 }, { s: 'circle', x: 50, y: 76, z: 11, f: 1 }], [{ s: 'arrow', z: 30, r: 0 }, { s: 'circle', x: 24, y: 50, z: 11, f: 1 }]] }, 'Gambar 1 dan 2 sama setelah diputar: lingkaran di sebelah kanan arah panah. Gambar 3 hasil pencerminan: lingkarannya di sebelah kiri.') + '<p>Bayangkan kamu berjalan searah panah. Tanyakan: bendanya di tangan kanan atau di tangan kiri?</p>'],
+    ['Urutan searah jarum jam', '<p>Bila ada tiga bangun melingkar, sebutkan urutannya searah jarum jam mulai dari bangun yang sama. Gambar yang diputar tetap berurutan sama. Gambar yang dicerminkan urutannya terbalik.</p>'],
+    ['Jebakan umum', U('Memilih gambar hanya karena bentuknya lain, padahal kelima gambar memang berbeda bentuk.', 'Berhenti pada ciri yang membagi gambar menjadi 3 dan 2. Aturan yang benar membagi 4 dan 1.', 'Mengira gambar yang diputar sebagai gambar yang berbeda.')],
+    ['Langkah mengerjakan', '<ol><li>Hitung jumlah bangun pada tiap gambar.</li><li>Hitung sisinya.</li><li>Hitung yang hitam dan yang kosong.</li><li>Periksa letak dan arah.</li><li>Pastikan empat gambar lain benar-benar memenuhi aturannya.</li></ol>']
+  ],
+  hafal: ['Aturan yang benar membagi gambar 4 dan 1.', 'Urutan: jumlah, sisi, isian, letak, arah.', 'Putar boleh, cermin tidak.', 'Uji dengan tangan kanan dan kiri.'],
+  contoh: { q: 'Gambar mana yang berbeda?' + F({ seq: [[{ s: 'square', x: 29, z: 18, f: 1 }, { s: 'square', x: 71, z: 18 }], [{ s: 'triangle', x: 29, z: 18, f: 1 }, { s: 'pentagon', x: 71, z: 18 }], [{ s: 'pentagon', x: 29, z: 18, f: 1 }, { s: 'pentagon', x: 71, z: 18 }], [{ s: 'pentagon', x: 29, z: 18, f: 1 }, { s: 'triangle', x: 71, z: 18 }]] }), a: 'Gambar ketiga. Jumlah sisi pada gambar lain 4 + 4 = 8, 3 + 5 = 8, dan 5 + 3 = 8. Pada gambar ketiga, jumlahnya 5 + 5 = 10.' }
+};
 })();
