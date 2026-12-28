@@ -21,7 +21,7 @@ M['num-campuran'] = {
 M['num-pangkat'] = {
   inti: 'Soal pangkat dan akar jarang meminta hitungan panjang. Hampir semuanya bisa dipendekkan dengan selisih kuadrat, faktor kuadrat, atau sifat pangkat.',
   isi: [
-    ['Kuadrat dan kubik', T('Bilangan|Kuadrat|Bilangan → kuadrat', '11|121|21 → 441', '12|144|22 → 484', '13|169|23 → 529', '14|196|24 → 576', '15|225|25 → 625', '16|256|26 → 676', '17|289|27 → 729', '18|324|28 → 784', '19|361|29 → 841', '20|400|30 → 900') + '<p>Kubik 1 sampai 10: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1.000.</p>'],
+    ['Kuadrat dan kubik', T('1 sampai 10|11 sampai 20|21 sampai 30', '1² = 1|11² = 121|21² = 441', '2² = 4|12² = 144|22² = 484', '3² = 9|13² = 169|23² = 529', '4² = 16|14² = 196|24² = 576', '5² = 25|15² = 225|25² = 625', '6² = 36|16² = 256|26² = 676', '7² = 49|17² = 289|27² = 729', '8² = 64|18² = 324|28² = 784', '9² = 81|19² = 361|29² = 841', '10² = 100|20² = 400|30² = 900') + '<p>Kubik 1 sampai 10: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1.000.</p>'],
     ['Sifat pangkat', T('Bentuk|Menjadi|Contoh', 'aᵐ × aⁿ|pangkat dijumlah|2³ × 2⁴ = 2⁷', 'aᵐ ÷ aⁿ|pangkat dikurangi|3⁵ ÷ 3² = 3³', '(aᵐ)ⁿ|pangkat dikali|(2³)² = 2⁶', 'a⁰|1|7⁰ = 1', 'a⁻ⁿ|1/aⁿ|2⁻³ = 1/8', 'a pangkat 1/2|√a|25 pangkat 1/2 = 5')],
     ['Selisih kuadrat', '<p>a² − b² = (a − b)(a + b)</p>' + O('47² − 33²', '= (47 − 33) × (47 + 33)', '= 14 × 80 = 1.120') + '<p>Dipakai juga untuk perkalian di sekitar bilangan bulat: 97 × 103 = 100² − 3² = 9.991.</p>'],
     ['Kuadrat jumlah dan selisih', '<p>(a + b)² = a² + 2ab + b² dan (a − b)² = a² − 2ab + b².</p>' + O('52² = (50 + 2)²', '= 2.500 + 200 + 4 = 2.704')],
@@ -30,7 +30,7 @@ M['num-pangkat'] = {
     ['Merasionalkan penyebut', O('{6|√3} = {6|√3} × {√3|√3}', '= {6√3|3} = 2√3')],
     ['Jebakan umum', U('√(9 + 16) = √25 = 5, bukan 3 + 4.', '(a + b)² bukan a² + b².', '−3² = −9, sedangkan (−3)² = 9.', 'Pangkat hanya boleh dijumlah bila bilangan pokoknya sama.')]
   ],
-  hafal: ['a² − b² = (a − b)(a + b).', 'Kuadrat 11 sampai 30 dan kubik 1 sampai 10.', 'Akar dijumlah hanya bila isi akarnya sama.', 'Kali → pangkat dijumlah. Bagi → pangkat dikurangi.'],
+  hafal: ['a² − b² = (a − b)(a + b).', 'Kuadrat 1 sampai 30 dan kubik 1 sampai 10.', 'Akar dijumlah hanya bila isi akarnya sama.', 'Kali → pangkat dijumlah. Bagi → pangkat dikurangi.'],
   contoh: { q: 'Berapa hasil √(65² − 25²)?', a: O('65² − 25² = (65 − 25) × (65 + 25)', '= 40 × 90 = 3.600', '√3.600 = 60') + '<p>Tanpa selisih kuadrat, Anda harus menghitung 4.225 − 625 lebih dulu.</p>' }
 };
 
