@@ -80,9 +80,8 @@
     return '<div class="ring" style="--p:' + p + ';--c:' + (color || 'var(--primary)') + '"><div><span>' + val + '<small>' + label + '</small></span></div></div>';
   }
   function setNav(name) {
-    var bawah = { materi: 'belajar', panduan: 'home' }[name] || name;   // menu bawah hanya lima, jadi dua halaman ikut induknya
     document.querySelectorAll('[data-nav]').forEach(function (a) {
-      var on = a.dataset.nav === (a.dataset.ic ? bawah : name);
+      var on = a.dataset.nav === name;
       a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     document.getElementById('nav').classList.remove('open');
@@ -348,7 +347,7 @@
       '<div class="card"><h3 style="margin-top:0"><span class="badge TWK">TWK</span> Strategi</h3><ul class="small"><li>Materi: Nasionalisme, Integritas, Bela Negara, Pilar Negara (Pancasila, UUD 1945, NKRI, Bhinneka), Bahasa Indonesia.</li><li>Soal studi kasus: pilih jawaban yang <b>konstitusional, damai, inklusif, dan berjangka panjang</b>.</li><li>Waspadai opsi yang memaksa, diskriminatif, atau sekadar simbolis.</li><li>Hafal pasal kunci UUD 1945 (Pasal 1, 18, 27–34, 37) serta sejarah sidang BPUPKI/PPKI.</li></ul></div>' +
       '<div class="card"><h3 style="margin-top:0"><span class="badge TIU">TIU</span> Strategi</h3><ul class="small"><li>Kerjakan dulu soal cepat (analogi, silogisme, deret). Tunda soal cerita panjang.</li><li>Deret: cek selisih, selisih bertingkat, kali/bagi, lalu pola lompat (ganjil-genap).</li><li>Silogisme: "Semua A adalah B" tidak berarti "Semua B adalah A".</li><li>Hitung cepat: 12,5% = 1/8, 37,5% = 3/8, 62,5% = 5/8, 87,5% = 7/8.</li></ul></div>' +
       '<div class="card"><h3 style="margin-top:0"><span class="badge TKP">TKP</span> Strategi</h3><ul class="small"><li>6 aspek: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti-Radikalisme.</li><li>Poin 5 biasanya: <b>proaktif, solutif, sesuai aturan, mengutamakan kepentingan organisasi/publik</b>.</li><li>Poin rendah: pasif, menyalahkan, melanggar prosedur, emosional, mementingkan diri.</li><li>Semua opsi bernilai. Pilih yang <b>paling</b> ideal, bukan sekadar baik.</li></ul></div></div>' +
-      '<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Cara memakai situs ini</h3><ol><li>Kerjakan satu paket dengan <b>Mode Latihan</b> untuk memahami pola dan membaca pembahasan.</li><li>Ambil paket berikutnya dengan <b>Simulasi CAT</b> 100 menit agar terbiasa dengan tekanan waktu.</li><li>Buka <b>Analisis & riwayat lengkap</b> di Beranda, lalu latih subtopik terlemah lewat menu <b>Pembahasan</b>.</li><li>Ulangi soal yang pernah salah sampai semuanya hijau.</li></ol><p class="small muted">Pintasan keyboard saat ujian: <kbd>A</kbd>–<kbd>E</kbd> memilih jawaban, <kbd>←</kbd>/<kbd>→</kbd> pindah soal, <kbd>R</kbd> menandai ragu-ragu. Progres tersimpan otomatis. Untuk berhenti sejenak, tekan <b>' + IC('jeda') + ' Jeda & keluar</b>: sisa waktu disimpan dan baru berjalan lagi saat kamu menekan Lanjutkan di Beranda. Jika browser tertutup tanpa menekan Jeda, waktu tetap berjalan.</p></div>' +
+      '<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Cara memakai situs ini</h3><ol><li>Kerjakan satu paket dengan <b>Mode Latihan</b> untuk memahami pola dan membaca pembahasan.</li><li>Ambil paket berikutnya dengan <b>Simulasi CAT</b> 100 menit agar terbiasa dengan tekanan waktu.</li><li>Buka <b>Jalan menuju kantor</b> di Beranda untuk melihat analisis, lalu latih materi terlemah lewat <b>Fokus hari ini</b>.</li><li>Ulangi soal yang pernah salah sampai semuanya hijau.</li></ol><p class="small muted">Pintasan keyboard saat ujian: <kbd>A</kbd>–<kbd>E</kbd> memilih jawaban, <kbd>←</kbd>/<kbd>→</kbd> pindah soal, <kbd>R</kbd> menandai ragu-ragu. Progres tersimpan otomatis. Untuk berhenti sejenak, tekan <b>' + IC('jeda') + ' Jeda & keluar</b>: sisa waktu disimpan dan baru berjalan lagi saat kamu menekan Lanjutkan di Beranda. Jika browser tertutup tanpa menekan Jeda, waktu tetap berjalan.</p></div>' +
       '<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Sumber & catatan</h3><ul class="small"><li>Pola soal diolah dari: Simulasi CAT SKD BKN (cat.bkn.go.id/simulasi) serta try out RekrutmenCPNS.id (Batch #44, Road to CPNS 2026, Road to CPNS 2027). Semua soal sudah <b>ditulis ulang</b> dan tidak menyalin teks aslinya.</li><li>Paket prediksi disusun dari analisis frekuensi subtopik dan kisi-kisi SKD terbaru (KepmenPANRB tentang nilai ambang batas).</li><li>Situs ini bukan situs resmi BKN/KemenPANRB.</li></ul></div></div>' + footer();
   }
 
@@ -367,7 +366,8 @@
       case 'kemajuan': return P.kemajuan(parts[1]);
       case 'banding': return P.banding(parts[1], parts[2]);
       case 'panduan': return pagePanduan();
-      case 'belajar': return P.belajar(parts[1]);
+      case 'fokus': return P.fokus();
+      case 'belajar': return P.belajar(parts[1], parts[2]);
       case 'materi': return P.materi(parts[1], parts[2]);
       case 'latihan': return P.latihan(parts[1], parts[2]);
       case 'capaian': return P.kemajuan('capaian');
@@ -377,7 +377,7 @@
     }
   }
   window.addEventListener('hashchange', function () { route(); var hh = location.hash; if (hh !== '#/ujian' && hh !== '#/analisis' && hh !== '#/capaian' && hh.indexOf('#/latihan/') !== 0) window.scrollTo({ top: 0 }); });
-  document.querySelectorAll('.bawah [data-ic]').forEach(function (a) { a.innerHTML = IC(a.dataset.ic) + '<span>' + a.textContent + '</span>'; });
+  document.getElementById('homeBtn').innerHTML = IC('rumah');
   document.getElementById('themeBtn').innerHTML = IC('tema');
   document.getElementById('themeBtn').onclick = function () {
     var d = document.documentElement, dark = d.dataset.theme !== 'dark';

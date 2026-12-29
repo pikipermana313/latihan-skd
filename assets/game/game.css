@@ -63,3 +63,6 @@ button:hover,.aksi a:hover{filter:brightness(1.05)}button:focus-visible,a:focus-
 .tb td,.tb th{border:1px solid #93a1ac;padding:2px 10px;text-align:center;background:#fffdf3}.tb th{font-size:15px;background:var(--abu)}
 @media(max-width:560px){body{font-size:16px}h1{font-size:22px}header{gap:9px;padding:5px 8px}#balik{padding:0 10px}#isi{grid-template-columns:64px minmax(0,1fr);gap:12px}#wajah{width:64px;height:64px}#teks h2{font-size:25px}.tanda{font-size:13px;padding:5px 7px;max-width:112px}.aksi button,.aksi a,.aksi .utama{flex-basis:100%}.aksi .pendek{flex-basis:40%}.aksi:has(.rapat){gap:7px}.aksi .rapat{font-size:15px}.aksi .gbr{flex:1 1 40%;justify-content:center}.aksi .gbr canvas{width:58px;height:58px}.bintang{height:18px}.ringkas{grid-template-columns:repeat(2,minmax(0,1fr))}.ringkas div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:14px;align-items:start}}
 @media(max-height:480px){#panel{min-height:0;max-height:55vh}#maju{padding-bottom:4px}}
+/* rangkuman tiap segmen */
+.rangkum li{margin:0 0 6px}.rangkum p{margin:6px 0 2px!important}.aksi button:disabled{opacity:.45;cursor:default}
+@media (min-width:760px){.rangkum ul,.rangkum ol{columns:2;column-gap:28px}.rangkum li{break-inside:avoid}}

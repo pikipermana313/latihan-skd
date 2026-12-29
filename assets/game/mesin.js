@@ -454,7 +454,7 @@ const LANGKAH = GM.LANGKAH = {
     lepas(); panel({ html: `<p>${s.teks || 'Ada yang datang…'}</p>`, judul: s.judul || 'Ada tamu' }); const o = tokoh(s.siapa, ...s.dari); o.mood(s.mood || 'biasa'); if (s.prop) { prop(s.prop); o.bawa = true; }
     await Promise.all([jalan(o, ...s.ke), jalan(anda, ...s.anda)]); await Promise.all([hadap(o, ...s.anda), hadap(anda, ...s.ke)]); sorot((s.ke[0] + s.anda[0]) / 2, 1.4, (s.ke[1] + s.anda[1]) / 2, 7);
   },
-  async pergi(s) { const o = cariTokoh(s.siapa); o.mood(s.mood || 'senang'); lepas(); if (s.teks) panel({ siapa: s.siapa, mood: s.mood || 'senang', html: `<p>${s.teks}</p>` }); await jalan(o, ...s.ke); if (o.bawa) prop(); buang(o); },
+  async pergi(s) { const o = cariTokoh(s.siapa); o.mood(s.mood || 'senang'); lepas(); const kata = t => panel({ siapa: s.siapa, mood: s.mood || 'senang', html: `<p>${s.teks}</p>`, tombol: t }); if (s.teks) kata(); await jalan(o, ...s.ke); if (o.bawa) prop(); buang(o); if (s.teks) await kata(['Lanjut']); },
   /* opsi: [teks, benar, alasan, efek]; efek 'ambil' = barang pindah ke tangan Anda */
   async pilih(s) {
     const tamu = cariTokoh(s.siapa);
@@ -545,11 +545,38 @@ const LANGKAH = GM.LANGKAH = {
     await benar(s.jelas); lepas();
   }
 };
+
+/* ---------- Rangkuman tiap segmen ---------- */
+/* disusun dari data langkahnya sendiri; langkah yang tidak ada di sini (dialog, pilih, bawa, sendiri, ...) sudah berhenti dengan penjelasan dan tombol */
+const awalKalimat = h => {   // kalimat pertama saja; yang terlalu pendek ditambah kalimat kedua
+  const d = document.createElement('div'); d.innerHTML = h.replace(/<(?=\/?(p|li|br|ul|ol|tr|td)\b)/g, ' <'); const t = d.textContent.replace(/\s+/g, ' ').trim(), k = t.split(/(?<=[.!?]["”]?) (?=["“A-Z])/); let r = k.shift(); while (k.length && r.length < 45) r += ' ' + k.shift(); return r;
+};
+const butirKe = (l, jenis = 'ul') => `<${jenis}>${l.map(x => `<li>${x}</li>`).join('')}</${jenis}>`;
+const RANGKUM = {
+  kenali: s => butirKe(s.istilah.map(q => `<b>${q[1]}</b>: ${awalKalimat(q[2])}`)),
+  belajar: s => butirKe(Object.values(s.benda).map(q => `<b>${q[1]}</b>: ${awalKalimat(q[2])}`)),
+  pilah: s => Object.keys(s.tempat).map(id => [s.tempat[id], s.butir.filter(q => q[3] === id)]).filter(q => q[1].length).map(q => `<p><b>${q[0]}</b></p>${butirKe(q[1].map(x => x[2]))}`).join(''),
+  urut: s => butirKe(s.butir, 'ol'),
+  cocok: s => butirKe(s.pasang.map(q => `<b>${q[1]}</b>: ${q[0]}`)),
+  cari: s => butirKe(s.baris.filter(q => q[1]).map(q => `<b>${q[0]}</b><br>${q[2]}`)),
+  contoh: s => butirKe(s.tahap.map(q => q[1]), 'ol'),
+  bersama: s => butirKe(s.tahap.map(q => q.j), 'ol'),
+  lihat: s => butirKe(s.b.map((q, i) => `<b>Poin ${i * 2 + 1}</b>: ${q[0]}.<br>Akibatnya: ${q[1]}`).reverse()),
+  tangga: s => butirKe(s.b.map((q, i) => `<b>Poin ${5 - i}</b>: ${q[0]}`))
+}, JUDUL = { kenali: 'istilah', belajar: 'yang dipelajari', pilah: 'hasil memilah', urut: 'urutannya', cocok: 'pasangannya', cari: 'yang bermasalah', contoh: 'langkah caranya', bersama: 'langkah penyelesaian', lihat: 'tiga tindakan', tangga: 'tangga poin' };
+/* true = pemain ingin mengulang segmen itu */
+async function rangkum(s) {
+  if (!RANGKUM[s.t]) return false; if (!['contoh', 'bersama'].includes(s.t)) lepas();
+  const ulang = ['kenali', 'belajar', 'contoh', 'lihat'].includes(s.t), p = panel({ lebar: 1, judul: `Rangkuman: ${JUDUL[s.t]}`, html: `<div class="rangkum">${RANGKUM[s.t](s)}</div>`, tombol: [{ teks: 'Lanjut', utama: 1 }, ...(ulang ? [{ teks: 'Ulangi bagian ini' }] : [])] });
+  /* tombol dikunci sebentar supaya ketukan beruntun tidak melewati rangkuman */
+  const t = [...$('aksi').children]; t.forEach(e => e.disabled = true); setTimeout(() => t.forEach(e => e.disabled = false), 900);
+  return await p === 1;
+}
 async function jalankan(m) {
   salah = 0; skor = null; GM.gantiNilai(3); pasang(m.adegan);
-  for (let i = 0; i < m.langkah.length; i++) { $('maju').innerHTML = m.langkah.map((_, j) => `<i class="${j < i ? 'ok' : ''}"></i>`).join(''); if (GM.tutupPeraga && !['contoh', 'bersama', 'sendiri'].includes(m.langkah[i].t)) GM.tutupPeraga(); await LANGKAH[m.langkah[i].t](m.langkah[i]); }
+  for (let i = 0; i < m.langkah.length; i++) { $('maju').innerHTML = m.langkah.map((_, j) => `<i class="${j < i ? 'ok' : ''}"></i>`).join(''); if (GM.tutupPeraga && !['contoh', 'bersama', 'sendiri'].includes(m.langkah[i].t)) GM.tutupPeraga(); do await LANGKAH[m.langkah[i].t](m.langkah[i]); while (await rangkum(m.langkah[i])); }
   $('maju').innerHTML = m.langkah.map(() => '<i class="ok"></i>').join(''); if (GM.tutupPeraga) GM.tutupPeraga(); prop(); lepas(); anda.mood('senang'); anda.loncat = 1; if (pemandu) { pemandu.mood('senang'); pemandu.loncat = 1; }
   return nilai();
 }
-Object.assign(GM, { b, tulis, grup, halang, tokoh, ketuk, panel, pasang, padatkan, geser, henti, bersih, jalankan, jalan, jalur, jarakGedung, zum, hadap, sorot, lepas, ikon, bintang, copot, W, sc, cariTokoh, buang, acak, tween, benar, keliru, catatSalah, pmd: () => pmd, pemandu: () => pemandu, info: () => info, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
+Object.assign(GM, { b, tulis, grup, halang, tokoh, ketuk, panel, pasang, padatkan, geser, henti, bersih, jalankan, RANGKUM, jalan, jalur, jarakGedung, zum, hadap, sorot, lepas, ikon, bintang, copot, W, sc, cariTokoh, buang, acak, tween, benar, keliru, catatSalah, pmd: () => pmd, pemandu: () => pemandu, info: () => info, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
 }

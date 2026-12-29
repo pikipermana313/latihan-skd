@@ -699,7 +699,7 @@ a.card:active{transform:translateY(-1px) scale(.99)}
 
 /* ======================================================================
    Tampilan v4: gaya keluarga TUMBUH dan Celengan Cemara. Krem hangat, hijau,
-   huruf bulat, kartu empuk bertepi tebal, menu bawah di HP, satu gaya ikon.
+   huruf bulat, kartu empuk bertepi tebal, satu gaya ikon.
    ====================================================================== */
 :root{
   --bg:#fbf8f1; --card:#fff; --text:#2c362f; --muted:#626d65; --line:#ece5d8; --tepi:#e9dcc2; --dalam:#f6f2e9;
@@ -756,21 +756,12 @@ a.card:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tepi)}
 .icon-btn{border:0;width:42px;height:42px;border-radius:50%;box-shadow:0 3px 0 var(--tepi);font-size:17px}
 .icon-btn .ic{vertical-align:0}
 
-/* Menu bawah (HP) */
-.bawah{display:none}
+/* HP: menu atas disembunyikan, tombol rumah di bilah atas membawa pulang ke Beranda */
 @media (max-width:720px){
   .topbar{padding:10px 16px}
-  .app{padding:10px 16px 112px}
-  .bawah{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -2px 0 var(--line),0 -14px 26px -16px rgba(110,85,30,.35)}
-  .bawah a{display:grid;justify-items:center;gap:2px;padding:5px 0 3px;border-radius:16px;font-size:.72rem;font-weight:800;color:var(--muted)}
-  .bawah .ic{width:25px;height:25px}
-  .bawah a.active{color:var(--primary)}
-  .bawah a.active .ic{stroke-width:2.2}.bawah a.active .ic .d{opacity:.45}
-  body.exam-mode .bawah{display:none}
+  .app{padding:10px 16px 48px}
   body.exam-mode .app{padding-bottom:40px}
-  body:not(.exam-mode) .toast{bottom:100px}
 }
-@media print{.bawah{display:none!important}}
 
 /* Judul halaman: kartu tenang, bukan spanduk warna */
 .page-hero,.hero-lat,.hero-materi,.page-hero.b-TWK,.page-hero.b-TIU,.page-hero.b-TKP{--w:var(--ac,var(--primary));background:color-mix(in srgb,var(--w) 11%,var(--card));color:var(--text);box-shadow:0 5px 0 color-mix(in srgb,var(--w) 24%,var(--tepi));border-radius:24px;padding:16px 18px;margin-bottom:18px;flex-wrap:wrap}
@@ -817,7 +808,7 @@ a.card:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tepi)}
 .tiga b{font-family:var(--hf);font-weight:600;font-size:1.5rem}.tiga span{font-size:.78rem;font-weight:700;color:var(--muted)}
 .tiga .ic,.mini .ic{width:24px;height:24px;margin-bottom:3px;color:var(--primary)}
 .tiga>div:first-child .ic{color:var(--twk)}.tiga>div:last-child .ic{color:var(--warn)}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}.tiles>.t-panduan{grid-column:1/-1}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}.tiles>.t-panduan{grid-column:1/-1}
 .t-belajar{--tc:var(--twk)}.t-materi{--tc:var(--warn)}.t-latihan{--tc:var(--primary)}.t-paket{--tc:var(--tiu)}.t-capaian{--tc:#8a5a9e}.t-panduan{--tc:#5c6b62}.t-game{--tc:#c2542d}
 [data-theme=dark] .t-belajar{--tc:var(--twk)}[data-theme=dark] .t-materi{--tc:var(--warn)}[data-theme=dark] .t-latihan{--tc:var(--primary)}[data-theme=dark] .t-paket{--tc:var(--tiu)}[data-theme=dark] .t-capaian{--tc:#d3a6e6}[data-theme=dark] .t-panduan{--tc:#b8c6bd}[data-theme=dark] .t-game{--tc:#f2a07e}
 .tile,[data-theme=dark] .tile{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:0;align-content:start;padding:16px;background:var(--card)}
@@ -911,3 +902,30 @@ a.tile:hover .tile-ikon{transform:none}
 :root:not([data-theme=dark]) :is(.timer:not(.low),.lat-count){color:var(--primary-2)}
 @media (min-width:901px){.samping .fokus{padding:22px;gap:16px}.samping .fokus-ikon{font-size:2.8rem}.samping .fokus-t b{font-size:1.35rem}}
 @media (max-width:560px){.lat-top .btn{font-size:0;width:42px;padding:0;flex:none}.lat-top .btn .ic{width:20px;height:20px}}
+
+/* Fokus hari ini: tiga prioritas di Beranda, urutan lengkap di #/fokus */
+.card .fokus-hari,.fokus-hari{display:block}
+.fh-kepala{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+.fh-atur{flex:none;font-weight:800;padding:8px 14px;border-radius:999px;background:#fff;color:#215c3d}
+.fh-tiga,.fh-isi ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.fh-tiga li,.fh-isi li{display:flex;align-items:center;gap:2px;background:var(--card);color:var(--text);border-radius:14px;padding:4px}
+.fh-tiga li{padding-left:10px}
+.fh-no{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font:600 .85rem var(--hf);color:var(--on);background:var(--ac,var(--primary))}
+.fh-tiga li a,.fh-isi li a{flex:1;min-width:0;display:grid;align-content:center;min-height:44px;padding:3px 8px;line-height:1.25;color:inherit;text-decoration:none}
+.fh-tiga li b,.fh-isi li b{font-weight:800;font-size:.95rem;overflow-wrap:anywhere}.fh-tiga li small,.fh-isi li small{font-size:.78rem;color:var(--muted)}
+.fh-tiga li .fh-latih{flex:none;padding:0 14px;border-radius:11px;background:var(--dalam);font-weight:800;font-size:.88rem}
+.fh-isi{max-width:640px;margin:0 auto}
+.fh-isi ol{margin:0 0 16px}.fh-isi li{box-shadow:0 3px 0 var(--tepi);user-select:none;-webkit-user-select:none}
+.fh-isi li:nth-child(-n+3){background:var(--warn-soft)}.fh-isi li:nth-child(3){margin-bottom:12px}
+.fh-isi li.dibawa{position:relative;z-index:2;box-shadow:0 0 0 3px var(--primary)}
+.fh-isi li button{flex:none;width:40px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer;font-size:1.15rem}
+.fh-isi li button:hover:not(:disabled){background:var(--dalam);color:var(--text)}.fh-isi li button:disabled{opacity:.25;cursor:default}
+.fh-isi li .fh-seret{cursor:grab;touch-action:none}.dibawa .fh-seret{cursor:grabbing}
+.fokus-hari a:focus-visible{outline:3px solid #ffd873;outline-offset:2px}
+
+/* Materi: bacaan dan cara mengerjakan dalam satu halaman */
+.mt-pilih{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mt-cara{margin-top:18px}.mt-cara>h2{margin-top:0}
+.mt-umum{margin-top:12px}.mt-umum>summary{cursor:pointer;font-weight:800;padding:8px 0}
+.mt-info{display:block;max-width:560px;margin:0 auto 18px;border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--tepi)}.mt-info img{display:block;width:100%;height:auto}
+.mt-pilih{max-width:860px;margin-left:auto;margin-right:auto}

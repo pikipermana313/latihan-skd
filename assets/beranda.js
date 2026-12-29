@@ -1,4 +1,4 @@
-/* Beranda, bagian Status, dan halaman Jenis Soal (penjelasan, cara cepat, tips). */
+/* Beranda (termasuk kotak Fokus hari ini) dan bagian Status. */
 (function () {
   'use strict';
   var IC = window.SKDGambar.ic;
@@ -18,7 +18,7 @@
   }
   function fokusHtml(ls) {
     var w = ls.weak;
-    return '<div class="fokus"><span class="fokus-ikon">' + IC(w ? 'target' : 'roket') + '</span><div class="fokus-t"><small>' + (w ? 'Fokus hari ini' : 'Mulai dari mana?') + '</small><b>' + (w ? h(w.n) : 'Jawab 10 soal pertama') + '</b><span>' + (w ? 'Ketepatan baru ' + w.acc + '%' : 'Pilih satu jenis soal di Latihan') + '</span></div><a class="btn putih" href="#/latihan' + (w ? '/' + w.id : '') + '">' + (w ? 'Latih' : 'Mulai') + '</a></div>';
+    return '<div class="fokus"><span class="fokus-ikon">' + IC(w ? 'target' : 'roket') + '</span><div class="fokus-t"><small>' + (w ? 'Paling perlu dilatih' : 'Mulai dari mana?') + '</small><b>' + (w ? h(w.n) : 'Jawab 10 soal pertama') + '</b><span>' + (w ? 'Ketepatan baru ' + w.acc + '%' : 'Pilih satu jenis soal di Latihan') + '</span></div><a class="btn putih" href="#/latihan' + (w ? '/' + w.id : '') + '">' + (w ? 'Latih' : 'Mulai') + '</a></div>';
   }
   A.statusHtml = function () {
     var t = ringkasTO(), n = t.n, ls = A.latStats(), MAX = { TWK: 150, TIU: 175, TKP: 225 };
@@ -53,62 +53,94 @@
     var pct = cap.n ? Math.round(cap.k / cap.n * 100) : 0;
     var sapa = { pagi: 'Selamat pagi', siang: 'Selamat siang', sore: 'Selamat sore', malam: 'Selamat malam' }[window.SKDGambar.fase(jam)];
     $a.innerHTML = '<div class="sapa"><div><small>' + sapa + ' · ' + kini.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + '</small><h1>Halo, calon ASN</h1></div>' + A.countdownHtml() + '</div>' + resume +
-      '<div class="utama"><a class="card jalan" href="#/capaian"><div class="kepala"><h2>Jalan menuju kantor</h2><span class="muted small">detail ›</span></div>' + window.SKDGambar.pemandangan({ p: cap.n ? cap.k / cap.n : 0, sec: A.capaianSec(), jam: jam }) +
+      '<div class="utama"><a class="card jalan" href="#/kemajuan"><div class="kepala"><h2>Jalan menuju kantor</h2><span class="muted small">kemajuan ›</span></div>' + window.SKDGambar.pemandangan({ p: cap.n ? cap.k / cap.n : 0, sec: A.capaianSec(), jam: jam }) +
       '<div class="kaki"><span><b>' + pct + '%</b> · ' + cap.k + ' dari ' + cap.n + ' jenis dikuasai</span></div></a>' +
-      '<div class="samping">' + fokusHtml(ls) + '<a class="card tiga" href="#/kemajuan"><div>' + IC('api') + '<b>' + ls.streak + '</b><span>hari beruntun</span></div><div>' + IC('pensil') + '<b>' + ls.today + '</b><span>soal hari ini</span></div><div>' + IC('piala') + '<b>' + (t.n ? t.best : '–') + '</b><span>try out terbaik</span></div></a></div></div>' +
+      '<div class="samping">' + fokusHtmlBeranda() + '<a class="card tiga" href="#/kemajuan"><div>' + IC('api') + '<b>' + ls.streak + '</b><span>hari beruntun</span></div><div>' + IC('pensil') + '<b>' + ls.today + '</b><span>soal hari ini</span></div><div>' + IC('piala') + '<b>' + (t.n ? t.best : '–') + '</b><span>try out terbaik</span></div></a></div></div>' +
       '<div class="tiles">' +
-      tile('#/belajar', 'buku', 'Materi', 'Bacaan ringkas tiap bab', 't-belajar', 'TWK, TIU, TKP · ' + SKD.jenis.filter(A.adaBab).length + ' bab') +
-      tile('#/materi', 'lampu', 'Jenis Soal', 'Cara cepat, trik, dan jebakan', 't-materi', SKD.jenis.length + ' jenis') +
+      tile('#/belajar', 'buku', 'Materi', 'Bacaan, cara cepat, dan trik', 't-belajar', 'TWK, TIU, TKP · ' + SKD.jenis.filter(A.adaBab).length + ' bab') +
       tile('#/latihan', 'pensil', 'Latihan Soal', 'Langsung tahu benar atau salah', 't-latihan', ls.done + ' dikerjakan') +
       tile('#/paket', 'target', 'Try Out', 'Simulasi CAT 100 menit', 't-paket', A.availablePaket().length + ' paket') +
       tile('game.html', 'game', 'Mini Game', 'Satu kota 3D untuk TWK, TIU, TKP', 't-game', bintangGame()) +
-      tile('#/kemajuan', 'grafik', 'Kemajuan', 'Status, analisis, ketercapaian', 't-capaian', t.n ? t.n + ' try out' : 'belum ada try out') +
       tile('#/panduan', 'kompas', 'Panduan', 'Aturan dan ambang batas', 't-panduan', 'TWK · TIU · TKP') + '</div>' + A.footer();
     A.bindCountdown();
     var d = document.getElementById('dropActive');
     if (d) d.onclick = function () { A.confirmBox('Buang sesi?', 'Jawaban pada sesi ini akan hilang.', 'Buang', function () { A.dropActive(); A.route(); }, true); };
   }
 
-  /* ================= JENIS SOAL ================= */
-  var MST = { b: 'TWK' };
-  function kisiBadge(m) { return m.kisi ? '<span class="badge ok">Sesuai patokan</span>' : '<span class="badge warn">Di luar patokan</span>'; }
-  function daftar(judul, ikon, arr, cls) { return arr && arr.length ? '<div class="blok ' + (cls || '') + '"><h4>' + ikon + ' ' + judul + '</h4><ul>' + arr.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' : ''; }
-
-  function pageMateri(tid, jid) {
-    A.setNav('materi');
-    var $a = A.root(), m = A.materiById[tid];
-    if (!m || !A.topikJenis(tid).length) {
-      var list = SKD.materi.filter(function (x) { return x.b === MST.b; });
-      var card = function (x) {
-        var js = A.topikJenis(x.id);
-        return '<a class="card topik-card b-' + x.b + '" href="#/materi/' + x.id + '"><div class="tc-head"><span class="tc-ikon">' + A.ikon(x.id) + '</span><div><h3>' + h(x.n) + '</h3><div>' + kisiBadge(x) + '</div></div></div><p class="muted small">' + x.apa + '</p><div class="tc-foot"><span class="small muted">' + js.length + ' jenis soal</span><b class="small">Pelajari →</b></div>' + bar2(A.topikStat(x.id)) + '</a>';
-      };
-      $a.innerHTML = '<div class="page-hero hero-materi"><div><span class="hero-ikon">' + IC('lampu') + '</span><h1>Jenis Soal</h1><p>Kenali tiap jenis soal, pelajari cara cepatnya, lalu latih di kotak Latihan Soal.</p></div></div>' +
-        '<div class="seg">' + SEC.map(function (b) { return '<button class="seg-b b-' + b + (MST.b === b ? ' on' : '') + '" data-sec="' + b + '">' + A.ikonB[b] + ' ' + b + '</button>'; }).join('') + '</div>' +
-        '<p class="muted small" style="margin:10px 0 14px">' + SEC_NAME[MST.b] + '</p>' + A.gridTopik(MST.b, list, card) + A.footer();
-      $a.querySelectorAll('[data-sec]').forEach(function (b) { b.onclick = function () { MST.b = b.dataset.sec; pageMateri(); }; });
-      A.ensureSec(MST.b, function (baru) { if (baru && location.hash === '#/materi') { A.root().classList.add('tenang'); pageMateri(); } });
-      return;
+  /* ================= FOKUS HARI INI ================= */
+  /* skd-fokus = [[id topik, ...] urutan prioritas pilihan sendiri, waktu ubah]; kosong = urutan otomatis (yang paling lemah dulu) */
+  function topikAda() { return SKD.materi.filter(function (m) { return A.babTopik(m.id).length; }); }
+  function urutOtomatis() {
+    var t = topikAda().map(function (m, i) { var s = A.topikStat(m.id); return { id: m.id, i: i, v: s.done >= 3 ? s.acc : 101 }; });
+    return t.sort(function (a, b) { return a.v - b.v || a.i - b.i; }).map(function (x) { return x.id; });
+  }
+  function urutan() {
+    var v = A.load('skd-fokus', null), auto = urutOtomatis(); if (!v || !v[0]) return auto;
+    var pakai = v[0].filter(function (id) { return auto.indexOf(id) >= 0; });
+    return pakai.concat(auto.filter(function (id) { return pakai.indexOf(id) < 0; }));   // topik baru masuk di akhir
+  }
+  function simpanUrutan(l) { A.save('skd-fokus', [l, Date.now()]); }
+  function ketTopik(id) { var x = A.materiById[id], s = A.topikStat(id); return x.b + (s.done ? ' · ' + s.acc + '% tepat' : ' · belum dilatih'); }
+  /* kotak di Beranda: tiga prioritas teratas; mengurutkannya di halaman #/fokus */
+  function fokusHtmlBeranda() {
+    return '<section class="fokus fokus-hari" aria-label="Fokus hari ini"><a class="fh-kepala" href="#/fokus"><span class="fokus-ikon">' + IC('target') + '</span><span class="fokus-t"><b>Fokus hari ini</b><span>3 prioritas teratas</span></span><span class="fh-atur">Atur ›</span></a><ol class="fh-tiga">' +
+      urutan().slice(0, 3).map(function (id, i) { var x = A.materiById[id]; return '<li class="b-' + x.b + '"><span class="fh-no">' + (i + 1) + '</span><a href="#/belajar/' + id + '"><b>' + h(x.n) + '</b><small>' + ketTopik(id) + '</small></a><a class="fh-latih" href="#/latihan/' + id + '" aria-label="Latih soal ' + h(x.n) + '">Latih</a></li>'; }).join('') + '</ol></section>';
+  }
+  function fokusIsi() {
+    var l = urutan(), sendiri = !!(A.load('skd-fokus', null) || [])[0];
+    return '<ol id="fhList">' + l.map(function (id, i) {
+        var x = A.materiById[id];
+        return '<li data-id="' + id + '" class="b-' + x.b + '"><button type="button" class="fh-seret" data-seret aria-label="Seret ' + h(x.n) + '" tabindex="-1">' + IC('seret') + '</button><span class="fh-no">' + (i + 1) + '</span><a href="#/belajar/' + id + '"><b>' + h(x.n) + '</b><small>' + ketTopik(id) + '</small></a>' +
+          '<button type="button" data-geser="-1" aria-label="Naikkan ' + h(x.n) + '"' + (i ? '' : ' disabled') + '>' + IC('naik') + '</button><button type="button" data-geser="1" aria-label="Turunkan ' + h(x.n) + '"' + (i < l.length - 1 ? '' : ' disabled') + '>' + IC('turun') + '</button></li>';
+      }).join('') + '</ol><button type="button" class="btn" id="fhAuto"' + (sendiri ? '' : ' disabled') + '>Urutkan dari yang paling lemah</button>';
+  }
+  function pageFokus() {
+    A.setNav('home');
+    A.root().innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/">← Beranda</a></div><div class="page-hero"><div><span class="hero-ikon">' + IC('target') + '</span><h1>Fokus hari ini</h1><p>Seret garis tiga atau tekan panah. Tiga teratas tampil di Beranda.</p></div></div><div class="fh-isi" id="fokusHari"></div>' + A.footer();
+    document.body.dataset.page = 'fokus';   // supaya tombol rumah di HP tetap tampil
+    pasangFokus();
+  }
+  function pasangFokus() {
+    var kotak = document.getElementById('fokusHari'); if (!kotak) return;
+    function gambar() { kotak.innerHTML = fokusIsi(); ikat(); }
+    function ikat() {
+      var daftar = document.getElementById('fhList');
+      document.getElementById('fhAuto').onclick = function () { simpanUrutan(null); gambar(); A.toast('Urutan kembali otomatis'); };
+      daftar.querySelectorAll('[data-geser]').forEach(function (b) {
+        b.onclick = function () {
+          var l = urutan(), id = b.parentNode.dataset.id, i = l.indexOf(id), k = i + (+b.dataset.geser); if (k < 0 || k >= l.length) return;
+          l.splice(i, 1); l.splice(k, 0, id); simpanUrutan(l); var g = b.dataset.geser; gambar();
+          var li = kotak.querySelector('li[data-id="' + id + '"]'), t = li.querySelector('[data-geser="' + g + '"]'); if (t.disabled) t = li.querySelector('[data-geser]:not([disabled])'); t.focus();
+        };
+      });
+      daftar.querySelectorAll('[data-seret]').forEach(function (b) {
+        b.onpointerdown = function (e) {
+          if (e.button) return; e.preventDefault(); var li = b.parentNode, geser = false, gulir = 0, y = e.clientY, pid = e.pointerId; li.classList.add('dibawa');
+          function letak() {
+            var lain = [].slice.call(daftar.children).filter(function (x) { return x !== li; }), tuju = null;
+            for (var i = 0; i < lain.length; i++) { var r = lain[i].getBoundingClientRect(); if (y < r.top + r.height / 2) { tuju = lain[i]; break; } }
+            if (li.nextElementSibling !== tuju) { daftar.insertBefore(li, tuju); geser = true; [].forEach.call(daftar.children, function (x, i) { x.querySelector('.fh-no').textContent = i + 1; }); }
+          }
+          /* mendekati tepi layar: halaman ikut bergulir */
+          function langkah() { var d = y < 110 ? -9 : y > window.innerHeight - 70 ? 9 : 0; if (d) { window.scrollBy(0, d); letak(); } gulir = requestAnimationFrame(langkah); }
+          gulir = requestAnimationFrame(langkah);
+          /* didengar dari window: tangkapan pointer di tombol lepas begitu barisnya dipindah */
+          function gerak(ev) { if (ev.pointerId === pid) { y = ev.clientY; letak(); } }
+          function selesai(ev) {
+            if (ev.pointerId !== pid) return;
+            window.removeEventListener('pointermove', gerak); window.removeEventListener('pointerup', selesai); window.removeEventListener('pointercancel', selesai); cancelAnimationFrame(gulir); li.classList.remove('dibawa');
+            if (geser) { simpanUrutan([].map.call(daftar.children, function (x) { return x.dataset.id; })); gambar(); }
+          }
+          window.addEventListener('pointermove', gerak); window.addEventListener('pointerup', selesai); window.addEventListener('pointercancel', selesai);
+        };
+      });
     }
-    MST.b = m.b;
-    var js = A.topikJenis(m.id);
-    var jenisHtml = js.map(function (j) {
-      var st = A.jenisStat(j.id), open = jid === j.id ? ' open' : '';
-      return '<details class="card jenis-det b-' + m.b + '" id="jn-' + j.id + '"' + open + '><summary><span class="jd-n">' + h(j.n) + ' ' + kisiBadge({ kisi: m.kisi && !j.lama }) + '</span><span class="badge">' + (st.n ? Math.round(st.done / st.n * 100) + '% dikerjakan · ' : '') + st.n + ' soal</span></summary>' +
-        '<div class="jd-body"><p>' + h(j.ciri) + '</p>' + daftar('Cara mengerjakan', IC('tangga'), j.cara, 'cara') + daftar('Trik dan rumus cepat', IC('petir'), j.trik, 'trik') +
-        (j.contoh ? '<div class="blok contoh"><h4>' + IC('catatan') + ' Contoh singkat</h4><p>' + j.contoh + '</p></div>' : '') +
-        '<div class="btn-row">' + (st.n ? '<a class="btn primary" href="#/latihan/' + j.id + '">' + IC('pensil') + ' Latihan jenis ini</a>' : '<span class="badge warn">soal latihan segera hadir</span>') + (A.adaBab(j) ? '<a class="btn" href="#/belajar/' + j.id + '">' + IC('buku') + ' Baca materi</a>' : '') + '</div></div></details>';
-    }).join('');
-    $a.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/materi">← Semua topik</a><a class="btn sm" href="#/latihan/' + m.id + '">' + IC('pensil') + ' Latihan topik ini</a></div>' +
-      '<div class="page-hero b-' + m.b + '"><div><span class="hero-ikon">' + A.ikon(m.id) + '</span><span class="badge">' + m.b + '</span> ' + kisiBadge(m) + '<h1>' + h(m.n) + '</h1><p>' + m.apa + '</p></div></div>' +
-      '<div class="section-title"><h2>Ringkasan topik</h2></div><div class="grid g3 stagger">' + daftar('Cara umum', IC('tangga'), m.cara, 'cara card') + daftar('Trik cepat', IC('petir'), m.trik, 'trik card') + daftar('Jebakan', IC('awas'), m.jebakan, 'jebakan card') + '</div>' +
-      (m.b === 'TKP' || m.b === 'TWK' ? '<p class="small muted">Trik di atas adalah pola untuk menimbang opsi, bukan kunci resmi BKN.</p>' : '') +
-      '<div class="section-title"><h2>Jenis-jenis soal (' + js.length + ')</h2><span class="muted small">ketuk untuk membuka</span></div><div class="stack">' + jenisHtml + '</div>' + A.footer();
-    if (jid) { var el = document.getElementById('jn-' + jid); if (el && el.scrollIntoView) setTimeout(function () { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 80); }
-    else window.scrollTo({ top: 0 });
-    var hs = location.hash;
-    A.ensureSec(m.b, function (baru) { if (baru && location.hash === hs) { A.root().classList.add('tenang'); var y = window.scrollY; pageMateri(tid, jid); window.scrollTo(0, y); } });
+    gambar();
   }
 
-  A.P.home = pageHome; A.P.materi = pageMateri;
+  /* Cara mengerjakan, trik, dan jebakan: dipakai halaman Materi (belajar.js). Alamat lama #/materi/... diteruskan ke sana. */
+  A.blokDaftar = function (judul, ikon, arr, cls) { return arr && arr.length ? '<div class="blok ' + (cls || '') + '"><h4>' + IC(ikon) + ' ' + judul + '</h4><ul>' + arr.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' : ''; };
+  function alihMateri(tid, jid) { location.replace('#/belajar' + (jid ? '/' + jid + '/cara' : tid ? '/' + tid : '')); }
+
+  A.P.home = pageHome; A.P.materi = alihMateri; A.P.fokus = pageFokus;
 })();
