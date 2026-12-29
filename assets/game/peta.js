@@ -8,6 +8,22 @@ const trot = '#d9dde0', LAUT = '#3fb2df';
 const PULAU = { asn: [-20.5, -18, 'TWK', W.r, 6.5, 9.2, 4], logika: [22.5, -3, 'TIU', W.b, .3, 7.5, 3], bijak: [-3.9, 20, 'TKP', W.g, 0, 9.2, 4] };
 /* jembatan dari pulau tengah: [pusat x, pusat z, arah, panjang] */
 const JEMBATAN = [[7.5, -3, KANAN, 5.8], [0, 7.5, 0, 5.8], [-6.5, -6.5, Math.PI / 4, 6.4]];
+/* papan nama yang menempel di muka gedung: [subtema, x, alas y, muka z, lebar, tinggi] dalam koordinat gedung */
+const PAPAN = {
+  pelayanan: ['Integritas', 0, 1.85, 1.72, 4.6, 1.5], museum: ['Nasionalisme', 0, 2.5, 2.4, 4.8, 1.4], konstitusi: ['Pilar Negara', 0, 1.7, 2.24, 4.8, 1.4], siaga: ['Bela Negara', .6, 1.3, 1.95, 3.5, 1.35], redaksi: ['Bahasa Indonesia', 0, 1.3, 1.62, 3.4, 1.4],
+  detektif: ['Logika dan Verbal', 0, 1.8, 1.64, 4.6, 1.5], bank: ['Berhitung', 0, 2, 2.22, 4.8, 1.4], galeri: ['Figural', .05, 1.8, 1.64, 4.7, 1.4], pasar: ['Soal Cerita', 0, 2.3, 2.3, 4.8, 1.4], stasiun: ['Deret Angka', 0, 1.35, 1.42, 4.8, 1.35],
+  layanan: ['Pelayanan Publik', 0, 1.6, 2.22, 4.6, 1.4], kolaborasi: ['Jejaring Kerja', 0, 1.6, 1.46, 5, 1.5], digital: ['TIK', 0, 1.35, 1.7, 4.4, 1.5], budaya: ['Sosial Budaya', 0, 1.45, 2.44, 4.4, 1.35], dinas: ['Profesionalisme', 0, 1.45, 1.72, 4.6, 1.4], kebangsaan: ['Anti-radikalisme', -.8, 1.35, 1.22, 4, 1.35]
+};
+function papanNama(id, warna) {
+  const q = GM.benda()[id], g = q.g, [topik, x, y, z, a, t] = PAPAN[id]; q.topik = topik;
+  b(g, W.k, x, y, z - .08, a, t, .16); b(g, warna, x, y + .07, z, a - .14, t - .14, .08);
+  if (id === 'pasar') for (const i of [-1, 1]) b(g, '#6d4327', x + i * (a / 2 - .15), 0, z - .1, .22, y + .2, .22);
+  const atas = t * .56, bawah = t * .3;
+  for (const m of [tulis(g, q.label, warna, '#ffffff', x, y + t - .09 - atas / 2, z + .05, a - .2, atas), tulis(g, topik, W.y, W.k, x, y + .09 + bawah / 2, z + .05, a - .2, bawah)]) {
+    /* warna tetap terang dan huruf tetap halus saat dilihat dari jauh */
+    const map = m.material.map; map.minFilter = THREE.LinearMipmapLinearFilter; map.magFilter = THREE.LinearFilter; map.generateMipmaps = true; map.anisotropy = 8; m.material = new THREE.MeshBasicMaterial({ map });
+  }
+}
 GM.pusatKawasan = id => PULAU[id].slice(0, 2);
 
 const diPulau = (x, z, r) => Math.abs(x) < 5 - r && Math.abs(z) < 5 - r || Object.values(PULAU).some(p => Math.abs(x - p[0]) < 12.5 - r && Math.abs(z - p[1]) < 10 - r);
@@ -37,7 +53,7 @@ GM.adegan.peta = () => {
   /* riak ombak */
   for (let i = 0; i < 90; i++) { const x = (i * 37.7) % 130 - 65, z = (i * 23.3) % 116 - 58; if (!diPulau(x, z, -4)) b(R, '#6cc8ea', x, -1.2, z, 1.6 + i % 3 * .6, .04, .16); }
   for (const [id, [x, z, nama, warna, px, pz, lebar]] of Object.entries(PULAU)) hidup.push(GM.geser(x, z, () => {
-    pantai(0, 0, 25, 20); const hasil = GM.kawasan[id](), g = grup(id, px, pz, [px, pz + 1], 3, nama);
+    pantai(0, 0, 25, 20); const awal = new Set(Object.keys(GM.benda())), hasil = GM.kawasan[id](); Object.keys(GM.benda()).forEach(i => { if (!awal.has(i)) papanNama(i, warna); }); const g = grup(id, px, pz, [px, pz + 1], 3, nama);
     for (const i of [-1, 1]) b(g, W.k, i * (lebar / 2 - .2), 0, 0, .2, 1.4, .2); b(g, warna, 0, .9, 0, lebar, 1.5, .3); tulis(g, nama, warna, '#ffffff', 0, 1.65, .16, lebar - .3, 1.3); halang(px, pz, lebar, .4);
     if (id === 'asn') { b(GM.R(), trot, 11.6, 0, 5.4, 1.3, .05, 7.8); b(GM.R(), trot, 11.4, .01, 9, 1.9, .05, 1.8); }
     return hasil;

@@ -34,8 +34,9 @@ GM.gantiNilai = n => { $('kanan').replaceChildren(bintang(n, '#4a5b6c')); };
 let diPeta = false;
 function peta() { if (diPeta) GM.henti(); else { pasang('peta'); diPeta = true; } const n = total(); $('kanan').innerHTML = `<b>${pangkat(n)}</b><br>${n} bintang`; return n; }
 const tab = K => SEMUA.map(x => ({ teks: x.bidang, href: '#' + x.alamat, kelas: 'pendek tiga' + (x === K ? ' pilih' : '') }));
-const labelGedung = SEMUA.flatMap(K => K.tempat.map(([t, nama, topik, pendek]) => [t, (pendek || topik.replace(/.*\((.*)\)/, '$1')) + '\n' + nama]));
-/* K kosong = seluruh map. Label pulau tampil saat peta jauh, label gedung saat peta dekat (diatur mesin.js). */
+/* gedung tidak berlabel melayang; namanya ada di papan pada gedung (peta.js) */
+const labelGedung = SEMUA.flatMap(K => K.tempat.map(([t]) => [t, '', 'gedung']));
+/* K kosong = seluruh map. Label pulau tampil hanya saat peta jauh (diatur mesin.js). */
 async function kota(K) {
   const n = peta(), naik = PANGKAT.find(p => p[0] > n), hash = K ? K.alamat : '';
   if (K) { kepala(K.nama, 'Peta', '#'); const [x, z] = GM.pusatKawasan(K.alamat); GM.sorot(x - .3, .6, z + .3, 25, 21); } else { kepala('Kota SKD', 'Beranda', 'index.html#/'); GM.lepas(); }

@@ -261,7 +261,7 @@ function bingkai(n) {
   const w = stage.clientWidth, t = stage.clientHeight;
   const letak = [];
   for (const el of tanda) {
-    if (info.geser) { const jauh = fok.l > info.dekat, sesuai = el.classList.contains('pulau') === jauh; q0(el, sesuai); if (!sesuai) continue; }
+    if (info.geser) { const sesuai = fok.l > info.dekat && el.classList.contains('pulau'); q0(el, sesuai); if (!sesuai) continue; }
     const q = benda[el.dataset.id]; V.set(q.g.position.x, q.tinggi + (diam ? 0 : Math.sin(wk * 3) * .06), q.g.position.z).project(cam);
     if (info.geser) { const ada = Math.abs(V.x) < 1.04 && Math.abs(V.y) < 1.04; q0(el, ada); if (!ada) continue; }
     const m = el.offsetWidth / 2 + 4, x = Math.max(m, Math.min(w - m, (V.x + 1) / 2 * w)), y = Math.max(el.offsetHeight + 4, Math.min(t - 14, (1 - V.y) / 2 * t));
@@ -328,7 +328,7 @@ stage.addEventListener('pointerup', e => {
 });
 
 /* ---------- Tokoh dikendalikan pemain (hanya di map besar) ---------- */
-/* tuas = arah di layar, panjang 0..1; berasal dari lingkaran kiri bawah, seretan pada tokoh, atau papan tik */
+/* tuas = arah di layar, panjang 0..1; berasal dari lingkaran kanan bawah, seretan pada tokoh, atau papan tik */
 const tuas = { x: 0, y: 0 }, tombolArah = new Set(), ARAH = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0] };
 let melangkah = false, dekatId = null;
 function setTuas(x, y) { const n = Math.max(1, Math.hypot(x, y)); tuas.x = x / n; tuas.y = y / n; $('tombolTuas').style.transform = `translate(${tuas.x * 34}px,${tuas.y * 34}px)`; }
@@ -346,7 +346,7 @@ function kendali(dt) {
     if (ke.l > info.dekat) { ke.l = 18; ke.t = 16; } ke.x = p.x; ke.y = .8; ke.z = p.z; anda.jalan = 1; melangkah = true;
   } else if (melangkah) { anda.jalan = 0; melangkah = false; }
   let id = null, j = 2.4; for (const el of tanda) if (!el.classList.contains('pulau')) { const q = benda[el.dataset.id].berdiri, r = Math.hypot(q[0] - p.x, q[1] - p.z); if (r < j) { j = r; id = el.dataset.id; } }
-  if (id !== dekatId) { dekatId = id; $('masuk').hidden = !id; if (id) $('masuk').textContent = 'Masuk ' + benda[id].label; }
+  if (id !== dekatId) { dekatId = id; $('masuk').hidden = !id; if (id) { const s = document.createElement('small'); s.textContent = benda[id].topik; $('masuk').replaceChildren('Masuk ' + benda[id].label, s); } }
 }
 $('masuk').onclick = () => { if (dekatId && pilih) pilih(dekatId); };
 {
