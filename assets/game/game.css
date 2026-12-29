@@ -18,6 +18,7 @@ h1{font-size:28px;flex:1;line-height:.95}
 .tanda small{display:block;font-weight:400;font-size:.85em}
 .tanda::after{content:"";position:absolute;left:50%;bottom:-11px;width:12px;height:8px;margin-left:-6px;background:var(--ink)}
 .tanda.sudah{background:#bfe8c8}.tanda.kunci{background:#d3dce2;color:#3c4b58}
+#zoom{position:absolute;right:10px;bottom:12px;z-index:3;display:flex;flex-direction:column;gap:6px}#zoom[hidden]{display:none}#zoom button{width:46px;height:46px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:700 26px/1 "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;border-radius:0;padding:0}
 #panel{background:#fff;border-top:5px solid var(--ink);padding:14px 16px calc(16px + max(var(--bawah,0px),env(safe-area-inset-bottom,0px)));min-height:calc(212px + var(--bawah,0px));max-height:60vh;max-height:calc(var(--tinggi,100dvh)*.6 + var(--bawah,0px));overflow-y:auto}
 #isi{max-width:820px;margin:auto;display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px 16px}
 #isi.lebar{grid-template-columns:minmax(0,1fr)}

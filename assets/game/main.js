@@ -1,6 +1,6 @@
 /* Alur game: map besar Kota SKD, daftar misi, dan kemajuan pemain (localStorage 'skd-game').
- * Satu map berisi tiga kawasan: Kota ASN (TWK), Kota Logika (TIU), dan Kota Bijak (TKP).
- * Alamat: game.html (seluruh map), game.html#asn, #logika, #bijak (kawasan), game.html#pelayanan (daftar misi), game.html#<id bab> (langsung ke misi).
+ * Satu map berisi tiga pulau: Kota ASN (TWK), Kota Logika (TIU), dan Kota Bijak (TKP).
+ * Alamat: game.html (seluruh map), game.html#asn, #logika, #bijak (pulau), game.html#pelayanan (daftar misi), game.html#<id bab> (langsung ke misi).
  */
 {
 const { $, panel, ketuk, pasang, jalankan, jalan, bintang, ikon, copot } = GM;
@@ -30,21 +30,22 @@ const tempatMisi = id => Object.keys(GM.misi).find(t => GM.misi[t].some(m => m.i
 function kepala(judul, teks, tujuan) { $('judul').textContent = judul; document.title = judul + ' — Mini Game SKD'; $('balik').textContent = teks; $('balik').href = tujuan; $('maju').innerHTML = ''; }
 GM.gantiNilai = n => { $('kanan').replaceChildren(bintang(n, '#4a5b6c')); };
 
-/* map besar dipasang sekali; pindah kawasan cukup menggeser kamera */
+/* map besar dipasang sekali; pindah pulau cukup menggeser kamera */
 let diPeta = false;
 function peta() { if (diPeta) GM.henti(); else { pasang('peta'); diPeta = true; } const n = total(); $('kanan').innerHTML = `<b>${pangkat(n)}</b><br>${n} bintang`; return n; }
 const tab = K => SEMUA.map(x => ({ teks: x.bidang, href: '#' + x.alamat, kelas: 'pendek tiga' + (x === K ? ' pilih' : '') }));
-async function seluruh() {
-  kepala('Kota SKD', 'Beranda', 'index.html#/'); const n = peta(), naik = PANGKAT.find(p => p[0] > n); GM.lepas();
-  panel({ mood: 'senang', judul: n ? 'Pilih kawasan' : 'Selamat datang di Kota SKD', tombol: tab(), html: `<p>Satu kota, tiga kawasan: TWK, TIU, dan TKP. Ketuk kawasan untuk melihat gedungnya.${naik ? ` Pangkat berikutnya: <b>${naik[1]}</b>, ${naik[0] - n} bintang lagi.` : ''}</p>` });
-  location.hash = await ketuk(SEMUA.map(K => [K.alamat, `${K.bidang}\n${jml(K)}/${penuh(K)} bintang`]));
-}
+const labelGedung = SEMUA.flatMap(K => K.tempat.map(([t, nama, topik, pendek]) => [t, (pendek || topik.replace(/.*\((.*)\)/, '$1')) + '\n' + nama]));
+/* K kosong = seluruh map. Label pulau tampil saat peta jauh, label gedung saat peta dekat (diatur mesin.js). */
 async function kota(K) {
-  kepala(K.nama, 'Peta', '#'); peta(); const [x, z] = GM.pusatKawasan(K.alamat); GM.sorot(x - .3, .6, z + .3, 25, 21);
-  panel({ mood: 'senang', judul: `Kawasan ${K.bidang}`, tombol: tab(K), html: `<p>Tiap gedung berisi satu subtema ${K.bidang}. Ketuk gedung untuk membuka misinya. Bintang di kawasan ini: <b>${jml(K)} dari ${penuh(K)}</b>.</p>` });
-  const id = await ketuk(K.tempat.map(([t, nama, topik, pendek]) => [t, (pendek || topik.replace(/.*\((.*)\)/, '$1')) + '\n' + nama])), T = K.tempat.find(t => t[0] === id), q = GM.benda()[id], p = q.g.position;
+  const n = peta(), naik = PANGKAT.find(p => p[0] > n), hash = K ? K.alamat : '';
+  if (K) { kepala(K.nama, 'Peta', '#'); const [x, z] = GM.pusatKawasan(K.alamat); GM.sorot(x - .3, .6, z + .3, 25, 21); } else { kepala('Kota SKD', 'Beranda', 'index.html#/'); GM.lepas(); }
+  panel(K ? { mood: 'senang', judul: `Pulau ${K.bidang}`, tombol: tab(K), html: `<p>Ketuk gedung untuk membuka misinya. Bintang di pulau ini: <b>${jml(K)} dari ${penuh(K)}</b>.</p>` }
+    : { mood: 'senang', judul: n ? 'Pilih pulau' : 'Selamat datang di Kota SKD', tombol: tab(), html: `<p>Ketuk pulau TWK, TIU, atau TKP. Geser untuk memindahkan peta, cubit atau tekan + dan − untuk zoom.${naik ? ` Pangkat berikutnya: <b>${naik[1]}</b>, ${naik[0] - n} bintang lagi.` : ''}</p>` });
+  const id = await ketuk([...SEMUA.map(P => [P.alamat, `${P.bidang}\n${jml(P)}/${penuh(P)} bintang`, 'pulau']), ...labelGedung]);
+  if (SEMUA.some(P => P.alamat === id)) { if (id === hash) rute(); else location.hash = id; return; }
+  const T = kotaDari(id).tempat.find(t => t[0] === id), q = GM.benda()[id], p = q.g.position;
   GM.sorot(p.x, 1.6, p.z, 12); panel({ judul: T[1], html: `<p>Subtema: <b>${T[2]}</b></p><p>Berjalan ke sana…</p>` }); await jalan(GM.anda(), ...q.berdiri); await GM.hadap(GM.anda(), p.x, p.z);
-  if (location.hash.slice(1) === K.alamat) location.hash = id;   // pemain bisa sudah menekan kembali
+  if (location.hash.slice(1) === hash) location.hash = id;   // pemain bisa sudah menekan kembali
 }
 async function daftar(t) {
   const K = kotaDari(t), T = K.tempat.find(x => x[0] === t), l = GM.misi[t]; kepala(T[1], K.bidang, '#' + K.alamat); peta();
@@ -61,7 +62,9 @@ async function misi(id) {
   document.querySelectorAll('.ringkas div').forEach((d, i) => d.prepend(ikon(m.ringkas[i][0]))); document.querySelector('#teks h2').append(' ', bintang(n));
   const i = await p; if (i === 0) location.hash = lanjut ? lanjut.id : K.alamat; else rute();
 }
-function rute() { copot(); const h = location.hash.slice(1); if (tempatMisi(h)) misi(h); else if (GM.misi[h]) daftar(h); else { const K = SEMUA.find(K => K.alamat === h); if (K) kota(K); else seluruh(); } }
+function rute() { copot(); const h = location.hash.slice(1); if (tempatMisi(h)) misi(h); else if (GM.misi[h]) daftar(h); else kota(SEMUA.find(K => K.alamat === h)); }
+/* tombol pulau yang sedang dibuka mengembalikan pandangan ke pulau itu */
+addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); rute(); } });
 addEventListener('hashchange', rute);
 /* Tinggi layar yang benar-benar terlihat. Aplikasi terpasang di sebagian HP Android melaporkan tinggi layar penuh,
  * padahal bilah status dan navigasi memakan tempat; bagian bawah panel diberi ruang supaya tombol tidak tertutup. */

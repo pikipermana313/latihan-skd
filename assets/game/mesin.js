@@ -211,7 +211,7 @@ const gerak = new Set();
 function tween(ms, f) { return new Promise(ok => { if (diam) ms = 1; let t = 0; const j = dt => { t += dt * 1000; const k = Math.min(t / ms, 1); f(k); if (k === 1) { gerak.delete(j); ok(); } }; gerak.add(j); }); }
 const jeda = ms => tween(ms, () => {});
 function hadap(o, x, z) { const a = Math.atan2(x - o.g.position.x, z - o.g.position.z), s = o.g.rotation.y; let d = (a - s) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return tween(150, k => o.g.rotation.y = s + d * k); }
-const kena = (x, z) => halangan.some(h => x > h[0] && x < h[1] && z > h[2] && z < h[3]);
+const kena = (x, z) => info.darat && !info.darat(x, z) || halangan.some(h => x > h[0] && x < h[1] && z > h[2] && z < h[3]);
 function lurus(a, c) { const n = Math.ceil(Math.hypot(c[0] - a[0], c[1] - a[1]) / .15); for (let i = 1; i < n; i++) if (kena(a[0] + (c[0] - a[0]) * i / n, a[1] + (c[1] - a[1]) * i / n)) return false; return true; }
 /* jalur menghindari perabot: BFS di petak setengah satuan, lalu diluruskan */
 function jalur(a, c) {
@@ -241,6 +241,7 @@ async function jalan(o, x, z) {
 const fok = { x: 0, y: 1, z: 0, l: 15, t: 13 }, ke = { ...fok }; let awalFok = { ...fok }, putar = 0, yaw = 0;
 const sorot = (x, y, z, l, t) => Object.assign(ke, { x, y, z, l, t: t || l * .8 }), lepas = () => Object.assign(ke, awalFok);
 new ResizeObserver(() => { const w = stage.clientWidth, t = stage.clientHeight; if (!w || !t) return; ren.setSize(w, t); cam.aspect = w / t; }).observe(stage);
+const q0 = (el, tampak) => { el.style.visibility = tampak ? '' : 'hidden'; };
 let lama = performance.now(), wk = 0;
 function bingkai(n) {
   requestAnimationFrame(bingkai);
@@ -254,12 +255,14 @@ function bingkai(n) {
   }
   const k = diam ? 1 : 1 - Math.exp(-dt * 4.5); for (const i in fok) fok[i] += (ke[i] - fok[i]) * k; yaw += (putar - yaw) * k;
   const tg = Math.tan(cam.fov * Math.PI / 360), d = Math.max(fok.t / 2 / tg, fok.l / 2 / (tg * cam.aspect)), a = .74 + yaw, e = .6;
-  cam.position.set(fok.x + Math.sin(a) * Math.cos(e) * d, fok.y + Math.sin(e) * d, fok.z + Math.cos(a) * Math.cos(e) * d); cam.far = d + 80; cam.updateProjectionMatrix(); cam.lookAt(fok.x, fok.y, fok.z);
+  cam.position.set(fok.x + Math.sin(a) * Math.cos(e) * d, fok.y + Math.sin(e) * d, fok.z + Math.cos(a) * Math.cos(e) * d); cam.far = info.geser ? d * 4 + 80 : d + 80; cam.updateProjectionMatrix(); cam.lookAt(fok.x, fok.y, fok.z);
   ren.render(sc, cam);
   const w = stage.clientWidth, t = stage.clientHeight;
   const letak = [];
   for (const el of tanda) {
+    if (info.geser) { const jauh = fok.l > info.dekat, sesuai = el.classList.contains('pulau') === jauh; q0(el, sesuai); if (!sesuai) continue; }
     const q = benda[el.dataset.id]; V.set(q.g.position.x, q.tinggi + (diam ? 0 : Math.sin(wk * 3) * .06), q.g.position.z).project(cam);
+    if (info.geser) { const ada = Math.abs(V.x) < 1.04 && Math.abs(V.y) < 1.04; q0(el, ada); if (!ada) continue; }
     const m = el.offsetWidth / 2 + 4, x = Math.max(m, Math.min(w - m, (V.x + 1) / 2 * w)), y = Math.max(el.offsetHeight + 4, Math.min(t - 14, (1 - V.y) / 2 * t));
     letak.push({ el, x, y, a: el.offsetWidth, t: el.offsetHeight });
   }
@@ -276,17 +279,45 @@ let tanda = [], pilih = null;
 function ketuk(daftar) {
   copot();
   return new Promise(ok => {
-    pilih = (id, p) => { const ada = i => daftar.some(d => d[0] === i); if (!ada(id) && p && info.wilayah) id = info.wilayah(p); if (ada(id)) { copot(); ok(id); } };
+    /* di map besar yang sedang jauh, ketukan di mana saja pada pulau berarti memilih pulaunya */
+    pilih = (id, p) => { if (p && info.wilayah && fok.l > info.dekat) id = info.wilayah(p); if (daftar.some(d => d[0] === id)) { copot(); ok(id); } };
     tanda = daftar.map(([id, label, kelas]) => { const e = document.createElement('button'); e.className = 'tanda ' + (kelas || ''); e.dataset.id = id; const [atas, bawah] = (label || benda[id].label).split('\n'); e.textContent = atas; if (bawah) { const s = document.createElement('small'); s.textContent = bawah; e.append(s); } e.onclick = () => pilih && pilih(id); stage.appendChild(e); return e; });
   });
 }
 function copot() { tanda.forEach(e => e.remove()); tanda = []; pilih = null; }
-let tekan = null; const sinar = new THREE.Raycaster();
-stage.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; tekan = { x: e.clientX, y: e.clientY, p: putar, g: 0 }; stage.setPointerCapture(e.pointerId); });
-stage.addEventListener('pointermove', e => { if (!tekan) return; const d = e.clientX - tekan.x; if (Math.hypot(d, e.clientY - tekan.y) > 8) tekan.g = 1; if (tekan.g) putar = Math.max(-.55, Math.min(.55, tekan.p - d * .004)); });
-stage.addEventListener('pointercancel', () => tekan = null);
+/* Di ruangan: geser memutar pandangan. Di map besar: geser memindahkan peta, cubit atau roda tetikus untuk zoom. */
+let tekan = null, jarak = 0; const jari = new Map(), sinar = new THREE.Raycaster(), jepit = (x, a, c) => Math.max(a, Math.min(c, x));
+function pindah(dx, dy) {
+  const tg = Math.tan(cam.fov * Math.PI / 360), a = .74 + yaw, s = 2 * tg * Math.max(fok.t / 2 / tg, fok.l / 2 / (tg * cam.aspect)) / stage.clientHeight, v = dy / Math.sin(.6);
+  fok.x = ke.x = jepit(fok.x - (dx * Math.cos(a) + v * Math.sin(a)) * s, -info.batas[0], info.batas[0]); fok.z = ke.z = jepit(fok.z - (v * Math.cos(a) - dx * Math.sin(a)) * s, -info.batas[1], info.batas[1]);
+}
+/* f < 1 mendekat, f > 1 menjauh; x,y = titik layar yang dipertahankan, dihitung dari tengah */
+function zum(f, x = 0, y = 0, langsung) {
+  if (!info.geser) return; const l = jepit(ke.l * f, 9, awalFok.l); if (l >= awalFok.l) { lepas(); return; }
+  f = l / ke.l; if (langsung) { pindah(-x, -y); fok.l *= f; fok.t *= f; pindah(x, y); } ke.l = l; ke.t *= f;
+}
+const tengah = (x, y) => { const r = stage.getBoundingClientRect(); return [x - r.left - r.width / 2, y - r.top - r.height / 2]; };
+for (const [i, f] of [['dekat', .62], ['jauh', 1.6]]) $(i).onclick = () => zum(f);
+stage.addEventListener('wheel', e => { if (!info.geser) return; e.preventDefault(); zum(Math.exp(jepit(e.deltaY * (e.deltaMode ? 30 : 1), -240, 240) * .0015), ...tengah(e.clientX, e.clientY), 1); }, { passive: false });
+stage.addEventListener('pointerdown', e => {
+  const tombol = e.target.closest('button'); if (tombol && !(info.geser && tombol.classList.contains('tanda'))) return;
+  jari.set(e.pointerId, [e.clientX, e.clientY]); if (jari.size === 2) { const [p, q] = [...jari.values()]; jarak = Math.hypot(p[0] - q[0], p[1] - q[1]); if (tekan) tekan.g = 1; for (const i of jari.keys()) stage.setPointerCapture(i); return; }
+  tekan = { x: e.clientX, y: e.clientY, p: putar, g: 0, tombol }; if (!tombol) stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', e => {
+  const l = jari.get(e.pointerId); if (!l || !tekan) return; const dx = e.clientX - l[0], dy = e.clientY - l[1];
+  if (!tekan.g && Math.hypot(e.clientX - tekan.x, e.clientY - tekan.y) <= 8) return;
+  if (!tekan.g) { tekan.g = 1; stage.setPointerCapture(e.pointerId); }
+  jari.set(e.pointerId, [e.clientX, e.clientY]);
+  if (!info.geser) { putar = jepit(tekan.p - (e.clientX - tekan.x) * .004, -.55, .55); return; }
+  if (jari.size === 1) { pindah(dx, dy); return; }
+  if (jari.size === 2) { const [p, q] = [...jari.values()], j = Math.hypot(p[0] - q[0], p[1] - q[1]); pindah(dx / 2, dy / 2); if (j > 0 && jarak > 0) zum(jarak / j, ...tengah((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), 1); jarak = j; }
+});
+/* jari yang dilepas di luar panggung (sebelum bergerak) tetap harus dilupakan */
+const angkat = e => { jari.delete(e.pointerId); if (!jari.size) tekan = null; };
+addEventListener('pointercancel', angkat); addEventListener('pointerup', angkat);
 stage.addEventListener('pointerup', e => {
-  const q = tekan; tekan = null; if (!q || q.g || !pilih) return; const r = stage.getBoundingClientRect();
+  const q = tekan; if (!q || q.g || q.tombol || jari.size > 1 || !jari.has(e.pointerId) || !pilih) return; const r = stage.getBoundingClientRect();
   sinar.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, cam);
   const k = sinar.intersectObject(R, true)[0]; let o = k && k.object; while (o && !o.userData.id) o = o.parent; if (k) pilih(o && o.userData.id, k.point);
 });
@@ -329,7 +360,7 @@ function pasang(nama) {
   [...R.children].forEach(m => { if (m.isMesh) statis.add(m); }); R.add(statis); padatkan(statis);
   sc.background = new THREE.Color(info.langit || '#8ed4ea'); langit.intensity = info.terang || .64; mata.color.set(info.sinar || '#fff3da');
   const s = info.bayang || 11, jauh = s > 20 ? 3 : 1; mata.position.set(9 * jauh, 15 * jauh, 7 * jauh); Object.assign(mata.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 1, far: 50 * (jauh > 1 ? 2.2 : 1) }); mata.shadow.camera.updateProjectionMatrix();
-  awalFok = Object.assign({ x: -.2, y: 1.1, z: 0, l: 15.5, t: 13.4 }, info.fok); Object.assign(fok, awalFok); lepas();
+  $('zoom').hidden = !info.geser; awalFok = Object.assign({ x: -.2, y: 1.1, z: 0, l: 15.5, t: 13.4 }, info.fok); Object.assign(fok, awalFok); lepas();
   anda = tokoh('anda', info.mulai[0], info.mulai[1], info.mulai[2]);
   if (info.pemandu) { pemandu = tokoh(pmd, ...info.pemandu); halang(info.pemandu[0], info.pemandu[1], .5, .5); }
 }
@@ -455,5 +486,5 @@ async function jalankan(m) {
   $('maju').innerHTML = m.langkah.map(() => '<i class="ok"></i>').join(''); if (GM.tutupPeraga) GM.tutupPeraga(); prop(); lepas(); anda.mood('senang'); anda.loncat = 1; if (pemandu) { pemandu.mood('senang'); pemandu.loncat = 1; }
   return nilai();
 }
-Object.assign(GM, { b, tulis, grup, halang, tokoh, ketuk, panel, pasang, padatkan, geser, henti, bersih, jalankan, jalan, hadap, sorot, lepas, ikon, bintang, copot, W, sc, cariTokoh, buang, acak, tween, benar, keliru, catatSalah, pmd: () => pmd, pemandu: () => pemandu, info: () => info, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
+Object.assign(GM, { b, tulis, grup, halang, tokoh, ketuk, panel, pasang, padatkan, geser, henti, bersih, jalankan, jalan, jalur, zum, hadap, sorot, lepas, ikon, bintang, copot, W, sc, cariTokoh, buang, acak, tween, benar, keliru, catatSalah, pmd: () => pmd, pemandu: () => pemandu, info: () => info, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
 }
