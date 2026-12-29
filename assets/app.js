@@ -366,7 +366,7 @@
       case 'kemajuan': return P.kemajuan(parts[1]);
       case 'banding': return P.banding(parts[1], parts[2]);
       case 'panduan': return pagePanduan();
-      case 'fokus': return P.fokus();
+      case 'fokus': return P.fokus(parts[1]);
       case 'belajar': return P.belajar(parts[1], parts[2]);
       case 'materi': return P.materi(parts[1], parts[2]);
       case 'latihan': return P.latihan(parts[1], parts[2]);

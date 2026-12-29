@@ -45,6 +45,7 @@
   function cek() { return A.load('skd-cek', {}); }
   function isCek(c, id) { return !!(c[id] && c[id][0]); }
   function setCek(ids, on) { var c = cek(), t = Date.now(); ids.forEach(function (id) { c[id] = [on ? 1 : 0, t]; }); A.save('skd-cek', c); }
+  A.jenisCek = function (id) { return isCek(cek(), id); }; A.setCekJenis = setCek;   // dipakai ceklis Fokus hari ini
   // Hanya jenis yang masuk kisi-kisi 674 (topik kisi dan jenis bukan 'lama')
   function masukKisi(j) { var m = A.materiById[j.topik]; return !!(m && m.kisi && !j.lama); }
   function kJenis(tid) { return A.topikJenis(tid).filter(masukKisi); }

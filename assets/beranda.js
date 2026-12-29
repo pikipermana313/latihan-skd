@@ -47,22 +47,22 @@
     A.setNav('home');
     var active = A.active(), $a = A.root(), t = ringkasTO(), ls = A.latStats(), cap = A.capaianRingkas(), kini = new Date(), jam = kini.getHours();
     var resume = active ? '<div class="card resume"><div style="flex:1"><b>' + (active.paused ? IC('jeda') + ' Try Out dijeda:' : IC('jam') + ' Sesi belum selesai:') + '</b> ' + h(active.title) + '<div class="muted small">' + Object.keys(active.ans).length + '/' + active.refs.length + ' dijawab' + (active.paused ? ' · sisa waktu ' + A.fmtTime(active.sisa) : active.deadline ? ' · sisa waktu ' + A.fmtTime(active.deadline - Date.now()) : '') + '</div></div><a class="btn primary" href="#/ujian">Lanjutkan</a><button class="btn ghost" id="dropActive">Buang</button></div>' : '';
-    function tile(href, ikon, judul, isi, cls, metrik) {
-      return '<a class="card tile ' + cls + '" href="' + href + '"><span class="tile-ikon">' + IC(ikon) + '</span><h3>' + judul + '</h3><p class="muted small">' + isi + '</p><span class="tile-metrik">' + metrik + '</span></a>';
+    function tile(href, lukis, judul, isi, cls, metrik) {
+      return '<a class="card tile ' + cls + '" href="' + href + '"><span class="tile-lukis">' + window.SKDPemandangan.lukis[lukis] + '</span><span class="tile-t"><h3>' + judul + '</h3><p class="muted small">' + isi + '</p><span class="tile-metrik">' + metrik + '</span></span></a>';
     }
     var pct = cap.n ? Math.round(cap.k / cap.n * 100) : 0;
-    var sapa = { pagi: 'Selamat pagi', siang: 'Selamat siang', sore: 'Selamat sore', malam: 'Selamat malam' }[window.SKDGambar.fase(jam)];
+    var sapa = { pagi: 'Selamat pagi', siang: 'Selamat siang', sore: 'Selamat sore', malam: 'Selamat malam' }[window.SKDPemandangan.fase(jam)];
     $a.innerHTML = '<div class="sapa"><div><small>' + sapa + ' · ' + kini.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + '</small><h1>Halo, calon ASN</h1></div>' + A.countdownHtml() + '</div>' + resume +
-      '<div class="utama"><a class="card jalan" href="#/kemajuan"><div class="kepala"><h2>Jalan menuju kantor</h2><span class="muted small">kemajuan ›</span></div>' + window.SKDGambar.pemandangan({ p: cap.n ? cap.k / cap.n : 0, sec: A.capaianSec(), jam: jam }) +
+      '<div class="utama"><a class="card jalan" href="#/kemajuan"><div class="kepala"><h2>Jalan menuju kantor</h2><span class="muted small">kemajuan ›</span></div>' + window.SKDPemandangan.svg({ p: cap.n ? cap.k / cap.n : 0, sec: A.capaianSec(), jam: jam }) +
       '<div class="kaki"><span><b>' + pct + '%</b> · ' + cap.k + ' dari ' + cap.n + ' jenis dikuasai</span></div></a>' +
-      '<div class="samping">' + fokusHtmlBeranda() + '<a class="card tiga" href="#/kemajuan"><div>' + IC('api') + '<b>' + ls.streak + '</b><span>hari beruntun</span></div><div>' + IC('pensil') + '<b>' + ls.today + '</b><span>soal hari ini</span></div><div>' + IC('piala') + '<b>' + (t.n ? t.best : '–') + '</b><span>try out terbaik</span></div></a></div></div>' +
+      '<div class="samping">' + fokusHtmlBeranda() + '<a class="card tiga" href="#/kemajuan"><div class="k-kal">' + IC('api') + '<b>' + ls.streak + '</b><span>hari beruntun</span></div><div class="k-lbr">' + IC('pensil') + '<b>' + ls.today + '</b><span>soal hari ini</span></div><div class="k-pia">' + IC('piala') + '<b>' + (t.n ? t.best : '–') + '</b><span>try out terbaik</span></div></a></div></div>' +
       '<div class="tiles">' +
-      tile('#/belajar', 'buku', 'Materi', 'Bacaan, cara cepat, dan trik', 't-belajar', 'TWK, TIU, TKP · ' + SKD.jenis.filter(A.adaBab).length + ' bab') +
-      tile('#/latihan', 'pensil', 'Latihan Soal', 'Langsung tahu benar atau salah', 't-latihan', ls.done + ' dikerjakan') +
-      tile('#/paket', 'target', 'Try Out', 'Simulasi CAT 100 menit', 't-paket', A.availablePaket().length + ' paket') +
+      tile('#/belajar', 'materi', 'Materi', 'Bacaan, cara cepat, dan trik', 't-belajar', 'TWK, TIU, TKP · ' + SKD.jenis.filter(A.adaBab).length + '&nbsp;bab') +
+      tile('#/latihan', 'latihan', 'Latihan Soal', 'Langsung tahu benar atau salah', 't-latihan', ls.done + ' dikerjakan') +
+      tile('#/paket', 'paket', 'Try Out', 'Simulasi CAT 100 menit', 't-paket', A.availablePaket().length + ' paket') +
       tile('game.html', 'game', 'Mini Game', 'Satu kota 3D untuk TWK, TIU, TKP', 't-game', bintangGame()) +
-      tile('#/panduan', 'kompas', 'Panduan', 'Aturan dan ambang batas', 't-panduan', 'TWK · TIU · TKP') + '</div>' + A.footer();
-    A.bindCountdown();
+      tile('#/panduan', 'panduan', 'Panduan', 'Aturan dan ambang batas', 't-panduan', 'TWK · TIU · TKP') + '</div>' + A.footer();
+    A.bindCountdown(); window.SKDPemandangan.hidupkan($a.querySelector('.pmd'));
     var d = document.getElementById('dropActive');
     if (d) d.onclick = function () { A.confirmBox('Buang sesi?', 'Jawaban pada sesi ini akan hilang.', 'Buang', function () { A.dropActive(); A.route(); }, true); };
   }
@@ -81,58 +81,127 @@
   }
   function simpanUrutan(l) { A.save('skd-fokus', [l, Date.now()]); }
   function ketTopik(id) { var x = A.materiById[id], s = A.topikStat(id); return x.b + (s.done ? ' · ' + s.acc + '% tepat' : ' · belum dilatih'); }
-  /* kotak di Beranda: tiga prioritas teratas; mengurutkannya di halaman #/fokus */
+  /* Ceklis memakai data yang sama dengan Ketercapaian (skd-cek per jenis), jadi ikut tersinkron dan ikut memajukan "Jalan menuju kantor". */
+  function hitungCek(tid) { var js = A.babTopik(tid); return { n: js.length, k: js.filter(function (j) { return A.jenisCek(j.id); }).length }; }
+  function tuntas(tid) { var c = hitungCek(tid); return c.k === c.n; }
+  /* kotak di Beranda: tiga teratas yang belum diceklis; mengurutkan dan menceklis di halaman #/fokus */
   function fokusHtmlBeranda() {
-    return '<section class="fokus fokus-hari" aria-label="Fokus hari ini"><a class="fh-kepala" href="#/fokus"><span class="fokus-ikon">' + IC('target') + '</span><span class="fokus-t"><b>Fokus hari ini</b><span>3 prioritas teratas</span></span><span class="fh-atur">Atur ›</span></a><ol class="fh-tiga">' +
-      urutan().slice(0, 3).map(function (id, i) { var x = A.materiById[id]; return '<li class="b-' + x.b + '"><span class="fh-no">' + (i + 1) + '</span><a href="#/belajar/' + id + '"><b>' + h(x.n) + '</b><small>' + ketTopik(id) + '</small></a><a class="fh-latih" href="#/latihan/' + id + '" aria-label="Latih soal ' + h(x.n) + '">Latih</a></li>'; }).join('') + '</ol></section>';
+    var tiga = urutan().filter(function (id) { return !tuntas(id); }).slice(0, 3);
+    return '<section class="fokus fokus-hari" aria-label="Fokus hari ini"><span class="fh-jepit" aria-hidden="true"></span><div class="fh-kertas"><a class="fh-kepala" href="#/fokus"><span class="fokus-t"><b>Fokus hari ini</b><span>' + (tiga.length ? 'Prioritas teratas' : 'Semua subtema sudah diceklis') + '</span></span><span class="fh-atur">Atur ›</span></a><ol class="fh-tiga">' +
+      tiga.map(function (id, i) { var x = A.materiById[id], c = hitungCek(id); return '<li class="b-' + x.b + '"><span class="fh-no">' + (i + 1) + '</span><a href="#/fokus/' + id + '"><b>' + h(x.n) + '</b><small>' + ketTopik(id) + ' · ' + c.k + '/' + c.n + ' jenis</small></a><a class="fh-latih" href="#/latihan/' + id + '" aria-label="Latih soal ' + h(x.n) + '">Latih</a></li>'; }).join('') + '</ol></div></section>';
+  }
+  var terbuka = {};   // subtema yang sedang dibuka di halaman Fokus
+  function jenisHtml(id) {
+    return A.babTopik(id).map(function (j) {
+      var s = A.jenisStat(j.id);
+      return '<li><label><input type="checkbox" class="cek" data-j="' + j.id + '"' + (A.jenisCek(j.id) ? ' checked' : '') + '><span><b>' + h(j.n) + '</b><small>' + (s.done ? s.done + ' soal · ' + s.acc + '% tepat' : 'belum dilatih') + '</small></span></label>' +
+        '<a href="#/belajar/' + j.id + '" aria-label="Materi ' + h(j.n) + '">Materi</a><a href="#/latihan/' + j.id + '" aria-label="Latih ' + h(j.n) + '">Latih</a></li>';
+    }).join('');
   }
   function fokusIsi() {
     var l = urutan(), sendiri = !!(A.load('skd-fokus', null) || [])[0];
-    return '<ol id="fhList">' + l.map(function (id, i) {
-        var x = A.materiById[id];
-        return '<li data-id="' + id + '" class="b-' + x.b + '"><button type="button" class="fh-seret" data-seret aria-label="Seret ' + h(x.n) + '" tabindex="-1">' + IC('seret') + '</button><span class="fh-no">' + (i + 1) + '</span><a href="#/belajar/' + id + '"><b>' + h(x.n) + '</b><small>' + ketTopik(id) + '</small></a>' +
-          '<button type="button" data-geser="-1" aria-label="Naikkan ' + h(x.n) + '"' + (i ? '' : ' disabled') + '>' + IC('naik') + '</button><button type="button" data-geser="1" aria-label="Turunkan ' + h(x.n) + '"' + (i < l.length - 1 ? '' : ' disabled') + '>' + IC('turun') + '</button></li>';
-      }).join('') + '</ol><button type="button" class="btn" id="fhAuto"' + (sendiri ? '' : ' disabled') + '>Urutkan dari yang paling lemah</button>';
+    return '<ol id="fhList">' + l.map(function (id) {
+        var x = A.materiById[id], b = !!terbuka[id], n = h(x.n);
+        return '<li data-id="' + id + '" class="fh-topik b-' + x.b + (b ? ' buka' : '') + '"><div class="fh-baris"><button type="button" class="fh-seret" aria-label="Pindahkan ' + n + ', seret atau tekan panah atas dan bawah">' + IC('seret') + '</button><span class="fh-no"></span>' +
+          '<label class="fh-cek"><input type="checkbox" class="cek" data-t aria-label="Ceklis semua jenis ' + n + '"></label>' +
+          '<button type="button" class="fh-buka" aria-expanded="' + b + '" aria-controls="fj-' + id + '"><span><b>' + n + '</b><small>' + ketTopik(id) + '</small></span><span class="fh-hit"></span>' + IC('turun') + '</button></div>' +
+          '<ul class="fh-jenis" id="fj-' + id + '"' + (b ? '' : ' hidden') + '>' + jenisHtml(id) + '</ul></li>';
+      }).join('') + '</ol><div class="btn-row"><button type="button" class="btn" id="fhAuto"' + (sendiri ? '' : ' disabled') + '>Urutkan dari yang paling lemah</button><button type="button" class="btn" id="fhKosong">Kosongkan ceklis</button></div>';
   }
-  function pageFokus() {
+  function pageFokus(tid) {
     A.setNav('home');
-    A.root().innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/">← Beranda</a></div><div class="page-hero"><div><span class="hero-ikon">' + IC('target') + '</span><h1>Fokus hari ini</h1><p>Seret garis tiga atau tekan panah. Tiga teratas tampil di Beranda.</p></div></div><div class="fh-isi" id="fokusHari"></div>' + A.footer();
+    if (tid && A.materiById[tid]) { terbuka = {}; terbuka[tid] = true; }
+    A.root().innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/">← Beranda</a></div><div class="page-hero"><div><span class="hero-ikon">' + IC('target') + '</span><h1>Fokus hari ini</h1><p>Seret untuk mengurutkan, ketuk untuk melihat jenisnya, ceklis yang sudah dikuasai.</p></div></div><div class="fh-isi" id="fokusHari"></div>' + A.footer();
     document.body.dataset.page = 'fokus';   // supaya tombol rumah di HP tetap tampil
     pasangFokus();
+    var li = tid && document.querySelector('.fh-topik[data-id="' + tid + '"]');
+    if (li) setTimeout(function () { li.scrollIntoView({ block: 'center' }); }, 60);
   }
   function pasangFokus() {
-    var kotak = document.getElementById('fokusHari'); if (!kotak) return;
+    var kotak = document.getElementById('fokusHari'), daftar, baruSeret = 0; if (!kotak) return;
+    var tenang = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function baris() { return [].slice.call(daftar.children); }
     function gambar() { kotak.innerHTML = fokusIsi(); ikat(); }
-    function ikat() {
-      var daftar = document.getElementById('fhList');
-      document.getElementById('fhAuto').onclick = function () { simpanUrutan(null); gambar(); A.toast('Urutan kembali otomatis'); };
-      daftar.querySelectorAll('[data-geser]').forEach(function (b) {
-        b.onclick = function () {
-          var l = urutan(), id = b.parentNode.dataset.id, i = l.indexOf(id), k = i + (+b.dataset.geser); if (k < 0 || k >= l.length) return;
-          l.splice(i, 1); l.splice(k, 0, id); simpanUrutan(l); var g = b.dataset.geser; gambar();
-          var li = kotak.querySelector('li[data-id="' + id + '"]'), t = li.querySelector('[data-geser="' + g + '"]'); if (t.disabled) t = li.querySelector('[data-geser]:not([disabled])'); t.focus();
-        };
+    function nomori() {   // nomor, tanda tiga teratas, dan keadaan ceklis tiap subtema
+      var atas = 0;
+      baris().forEach(function (li, i) {
+        var c = hitungCek(li.dataset.id), penuh = c.k === c.n, cb = li.querySelector('[data-t]');
+        li.querySelector('.fh-no').textContent = i + 1; li.querySelector('.fh-hit').textContent = c.k + '/' + c.n;
+        cb.checked = penuh; cb.indeterminate = c.k > 0 && !penuh;
+        li.classList.toggle('selesai', penuh); li.classList.toggle('teratas', !penuh && atas < 3); if (!penuh) atas++;
       });
-      daftar.querySelectorAll('[data-seret]').forEach(function (b) {
-        b.onpointerdown = function (e) {
-          if (e.button) return; e.preventDefault(); var li = b.parentNode, geser = false, gulir = 0, y = e.clientY, pid = e.pointerId; li.classList.add('dibawa');
-          function letak() {
-            var lain = [].slice.call(daftar.children).filter(function (x) { return x !== li; }), tuju = null;
-            for (var i = 0; i < lain.length; i++) { var r = lain[i].getBoundingClientRect(); if (y < r.top + r.height / 2) { tuju = lain[i]; break; } }
-            if (li.nextElementSibling !== tuju) { daftar.insertBefore(li, tuju); geser = true; [].forEach.call(daftar.children, function (x, i) { x.querySelector('.fh-no').textContent = i + 1; }); }
-          }
-          /* mendekati tepi layar: halaman ikut bergulir */
-          function langkah() { var d = y < 110 ? -9 : y > window.innerHeight - 70 ? 9 : 0; if (d) { window.scrollBy(0, d); letak(); } gulir = requestAnimationFrame(langkah); }
-          gulir = requestAnimationFrame(langkah);
-          /* didengar dari window: tangkapan pointer di tombol lepas begitu barisnya dipindah */
-          function gerak(ev) { if (ev.pointerId === pid) { y = ev.clientY; letak(); } }
-          function selesai(ev) {
-            if (ev.pointerId !== pid) return;
-            window.removeEventListener('pointermove', gerak); window.removeEventListener('pointerup', selesai); window.removeEventListener('pointercancel', selesai); cancelAnimationFrame(gulir); li.classList.remove('dibawa');
-            if (geser) { simpanUrutan([].map.call(daftar.children, function (x) { return x.dataset.id; })); gambar(); }
-          }
-          window.addEventListener('pointermove', gerak); window.addEventListener('pointerup', selesai); window.addEventListener('pointercancel', selesai);
+    }
+    function simpan() { simpanUrutan(baris().map(function (x) { return x.dataset.id; })); document.getElementById('fhAuto').disabled = false; }
+    /* pindahkan baris; baris lain meluncur ke tempat barunya */
+    function pindah(li, tuju) {
+      var lama = baris().map(function (x) { return [x, x.offsetTop]; }); daftar.insertBefore(li, tuju); nomori();
+      if (!tenang) lama.forEach(function (p) { var beda = p[1] - p[0].offsetTop; if (beda && p[0] !== li && p[0].animate) p[0].animate([{ transform: 'translateY(' + beda + 'px)' }, { transform: 'none' }], { duration: 170, easing: 'ease-out' }); });
+    }
+    function mulaiSeret(li, pid, y0) {
+      var y = y0, gulir = 0, geser = false;
+      daftar.classList.add('menyeret'); li.classList.add('dibawa');
+      var pegang = Math.min(28, li.offsetHeight / 2);
+      function letak() {
+        var atas = daftar.getBoundingClientRect().top, py = y - atas, tuju = null, lain = baris().filter(function (x) { return x !== li; });
+        for (var i = 0; i < lain.length; i++) if (py < lain[i].offsetTop + lain[i].offsetHeight / 2) { tuju = lain[i]; break; }
+        if (li.nextElementSibling !== tuju) { pindah(li, tuju); geser = true; }
+        li.style.transform = 'translateY(' + (py - pegang - li.offsetTop) + 'px) scale(1.02)';
+      }
+      /* mendekati tepi layar: halaman ikut bergulir */
+      function langkah() { var d = y < 110 ? -9 : y > window.innerHeight - 70 ? 9 : 0; if (d) { window.scrollBy(0, d); letak(); } gulir = requestAnimationFrame(langkah); }
+      function gerak(ev) { if (ev.pointerId === pid) { y = ev.clientY; letak(); } }
+      function tahan(ev) { ev.preventDefault(); }   // layar tidak ikut tergulir saat baris dibawa
+      function selesai(ev) {
+        if (ev.pointerId !== pid) return;
+        window.removeEventListener('pointermove', gerak); window.removeEventListener('pointerup', selesai); window.removeEventListener('pointercancel', selesai); window.removeEventListener('touchmove', tahan);
+        cancelAnimationFrame(gulir); li.style.transform = ''; li.classList.remove('dibawa'); daftar.classList.remove('menyeret'); baruSeret = Date.now();
+        if (geser && li.isConnected) simpan();
+      }
+      /* didengar dari window: tangkapan pointer lepas begitu barisnya dipindah */
+      window.addEventListener('pointermove', gerak); window.addEventListener('pointerup', selesai); window.addEventListener('pointercancel', selesai); window.addEventListener('touchmove', tahan, { passive: false });
+      letak(); gulir = requestAnimationFrame(langkah);
+    }
+    function ikat() {
+      daftar = document.getElementById('fhList'); nomori();
+      document.getElementById('fhAuto').onclick = function () { simpanUrutan(null); gambar(); A.toast('Urutan kembali otomatis'); };
+      document.getElementById('fhKosong').onclick = function () {
+        A.confirmBox('Kosongkan semua ceklis?', 'Ceklis ini sama dengan Ketercapaian di halaman Kemajuan, jadi posisi di Jalan menuju kantor kembali ke awal.', 'Kosongkan', function () {
+          var ids = []; urutan().forEach(function (t) { A.babTopik(t).forEach(function (j) { if (A.jenisCek(j.id)) ids.push(j.id); }); });
+          if (ids.length) A.setCekJenis(ids, false); gambar(); A.toast('Ceklis dikosongkan');
+        }, true);
+      };
+      baris().forEach(function (li) {
+        var id = li.dataset.id, isi = li.querySelector('.fh-jenis'), brs = li.querySelector('.fh-baris'), sr = li.querySelector('.fh-seret'), bk = li.querySelector('.fh-buka');
+        bk.onclick = function () {
+          if (Date.now() - baruSeret < 350) return;
+          var b = isi.hidden; isi.hidden = !b; li.classList.toggle('buka', b); bk.setAttribute('aria-expanded', b); if (b) terbuka[id] = true; else delete terbuka[id];
         };
+        li.querySelector('[data-t]').onchange = function (e) {
+          var on = e.target.checked; A.setCekJenis(A.babTopik(id).map(function (j) { return j.id; }), on);
+          isi.querySelectorAll('[data-j]').forEach(function (c) { c.checked = on; }); nomori(); if (on) A.toast(A.materiById[id].n + ' selesai');
+        };
+        isi.onchange = function (e) {
+          if (!e.target.dataset.j) return; A.setCekJenis([e.target.dataset.j], e.target.checked); nomori();
+          if (e.target.checked && tuntas(id)) A.toast(A.materiById[id].n + ' selesai');
+        };
+        sr.onkeydown = function (e) {
+          var k = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0; if (!k) return; e.preventDefault();
+          var l = baris(), i = l.indexOf(li) + k; if (i < 0 || i >= l.length) return;
+          pindah(li, k < 0 ? l[i] : l[i].nextElementSibling); simpan(); sr.focus();
+        };
+        /* garis tiga: langsung terbawa. Bagian lain: tahan sebentar, supaya layar tetap bisa digulir */
+        brs.onpointerdown = function (e) {
+          if (e.button || !e.isPrimary || e.target.closest('.fh-cek')) return;
+          if (e.target.closest('.fh-seret')) { e.preventDefault(); sr.focus({ preventScroll: true }); mulaiSeret(li, e.pointerId, e.clientY); return; }
+          var x0 = e.clientX, y0 = e.clientY, pid = e.pointerId, jeda = setTimeout(function () { lepas(); if (navigator.vibrate) navigator.vibrate(12); mulaiSeret(li, pid, y0); }, 280);
+          function lepas() { clearTimeout(jeda); window.removeEventListener('pointermove', cekGerak); window.removeEventListener('pointerup', lepas); window.removeEventListener('pointercancel', lepas); }
+          function cekGerak(ev) {
+            if (Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) < 9) return; lepas();
+            if (ev.pointerType === 'mouse') mulaiSeret(li, pid, ev.clientY);   // tetikus: geser langsung menyeret
+          }
+          window.addEventListener('pointermove', cekGerak); window.addEventListener('pointerup', lepas); window.addEventListener('pointercancel', lepas);
+        };
+        brs.oncontextmenu = function (e) { if (daftar.classList.contains('menyeret')) e.preventDefault(); };
       });
     }
     gambar();
