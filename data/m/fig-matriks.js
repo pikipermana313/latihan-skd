@@ -35,4 +35,25 @@ M['fm-gerak'] = {
   hafal: ['Atas 0°, kanan 90°, bawah 180°, kiri 270°.', 'Searah jarum jam plus, berlawanan minus.', 'Lebih dari 360° → kurangi 360°.', 'Hasil dari baris dan kolom harus sama.'],
   contoh: { q: 'Gambar apa yang mengisi kotak terakhir?' + F({ grid: [pn(45), pn(135), pn(225), pn(90), pn(180), pn(270), pn(135), pn(225), null] }), a: 'Panah menunjuk ke kiri atas. Langkah ke kanan +90°: 225° + 90° = 315°. Langkah ke bawah +45°: 270° + 45° = 315°. Keduanya sama.' + F({ seq: [pn(315)] }) }
 };
+
+/* k = kotak hitam, kl = kotak hitam dan putih; tempat 1-9 dibaca seperti papan telepon */
+function tm(n, s, f) { return { s: s, x: [22, 50, 78][(n - 1) % 3], y: [22, 50, 78][Math.floor((n - 1) / 3)], z: 12, f: f }; }
+function k() { return [].map.call(arguments, function (n) { return tm(n, 'square', 1); }); }
+function kl(hitam, putih) { return hitam.map(function (n) { return tm(n, 'square', 1); }).concat(putih.map(function (n) { return tm(n, 'square', 0); })); }
+
+M['fm-gabung'] = {
+  inti: 'Pada matriks ini gambar ketiga adalah hasil dari dua gambar sebelumnya. Kuncinya satu pertanyaan: apa yang terjadi pada objek yang sama di tempat yang sama?',
+  isi: [
+    ['Tiga nasib objek yang sama', T('Aturan|Objek yang sama|Ciri', 'Gabung, sama hilang|dihilangkan|objek di gambar 3 bisa lebih sedikit', 'Tumpuk|tetap satu|gambar 3 paling ramai', 'Irisan|hanya itu yang tersisa|gambar 3 paling sepi')],
+    ['Gabung, yang sama hilang', F({ grid: [k(1, 4, 5), k(4, 9), k(1, 5, 9), k(2, 3, 7), k(3, 7, 8), k(2, 8), k(1, 6, 8), k(6, 7), null] }, 'Baris 1: kotak kiri tengah ada di gambar 1 dan 2, jadi hilang. Baris 3: kotak kanan tengah hilang, sisanya kiri atas, bawah tengah, dan kiri bawah.')],
+    ['Tumpuk dan irisan', F({ seq: [k(1, 5, 9), k(3, 5, 7), k(1, 3, 5, 7, 9), k(5)] }, 'Dari gambar 1 dan 2: hasil tumpuk adalah gambar 3, sedangkan hasil irisan adalah gambar 4.')],
+    ['Cermin lalu balik warna', F({ seq: [kl([1, 4], [2, 9]), kl([3, 6], [2, 7]), kl([2, 7], [3, 6])] }, 'Gambar 1 ke 2 dicerminkan kiri-kanan. Gambar 2 ke 3 warnanya dibalik.') + '<p>Banyak objeknya tetap dari gambar 1 sampai 3. Itu tanda bahwa aturannya bukan gabungan, melainkan perubahan letak dan warna.</p>'],
+    ['Mengenali arah cermin', T('Cermin|Yang berubah|Yang tetap', 'kiri-kanan|kolom kiri menjadi kanan|baris atas dan bawah', 'atas-bawah|baris atas menjadi bawah|kolom kiri dan kanan') + '<p>Bila keduanya berubah, gambarnya diputar setengah lingkaran, bukan dicerminkan sekali.</p>'],
+    ['Aturan bisa berjalan ke bawah', '<p>Bila baris 1 tidak masuk akal, baca per kolom: gambar atas dan tengah menghasilkan gambar bawah. Periksa pada kolom 1 dan kolom 2 sebelum menghitung kolom 3.</p>'],
+    ['Cara cepat memakai opsi', U('Pilih satu tempat, misalnya kiri atas. Tentukan apakah tempat itu harus terisi, lalu coret opsi yang tidak cocok.', 'Ulangi untuk tempat lain sampai tersisa satu opsi. Tidak perlu menggambar seluruh hasilnya.')],
+    ['Jebakan umum', U('Memilih hasil tumpuk, padahal objek yang sama harus hilang.', 'Baru mencerminkan, lupa membalik warna.', 'Bentuk sama tetapi warnanya berbeda dianggap objek yang sama.', 'Hanya memeriksa satu baris.')]
+  ],
+  hafal: ['Tanyakan nasib objek yang sama.', 'Paling ramai = tumpuk, paling sepi = irisan.', 'Banyak objek tetap → cermin atau balik warna.', 'Baris gagal → coba kolom.'],
+  contoh: { q: 'Gambar apa yang mengisi kotak terakhir?' + F({ grid: [k(1, 2, 6), k(2, 8), k(1, 6, 8), k(3, 5), k(5, 7, 9), k(3, 7, 9), k(2, 4, 9), k(4, 5, 9), null] }), a: 'Kotak di atas tengah dan di tengah. Aturannya digabung, lalu yang sama hilang. Pada baris 3, kotak kiri tengah dan kanan bawah ada di kedua gambar, jadi hilang.' + F({ seq: [k(2, 5)] }) }
+};
 })();

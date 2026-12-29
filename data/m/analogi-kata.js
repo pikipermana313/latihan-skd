@@ -11,6 +11,7 @@ M['ak-makna'] = {
     ['Arah tidak boleh terbalik', '<p><i>Hangat : panas</i> berjalan dari lemah ke kuat. Opsi <i>beku : dingin</i> salah karena arahnya dari kuat ke lemah. Opsi yang benar hubungannya tetapi terbalik arahnya adalah pengecoh yang paling sering.</p>'],
     ['Antonim yang mutlak dan yang bertingkat', U('Mutlak: tidak ada tengahnya, seperti <i>hidup : mati</i>.', 'Bertingkat: ada tengahnya, seperti <i>tinggi : rendah</i>.', 'Bila dua opsi sama-sama antonim, pilih yang jenisnya sama dengan contoh.')],
     ['Analogi tiga kata', '<p>Untuk pola A : B : C, buat kalimat yang memuat ketiganya. Contoh: <i>gerimis : hujan : badai</i> adalah tiga tingkat yang makin kuat, sama seperti <i>hangat : panas : mendidih</i>.</p>'],
+    ['Analogi berbentuk kalimat', '<p>Kadang yang dibandingkan adalah kalimat. Abaikan temanya dan cari hubungan antarbagiannya.</p>' + T('Penanda|Hubungan', 'karena, sebab|sebab lalu akibat', 'agar, supaya|tujuan lalu tindakan', 'meskipun, walaupun|kenyataan berlawanan dengan dugaan', 'jika, apabila|syarat', 'setelah, sebelum|urutan waktu')],
     ['Bila dua opsi tampak benar', '<ol><li>Persempit kalimat penghubungnya.</li><li>Periksa kelas kata: benda dengan benda, sifat dengan sifat.</li><li>Periksa arah dan nilai rasanya, positif atau negatif.</li></ol>'],
     ['Jebakan umum', U('Memilih kata yang <b>setema</b>, bukan yang <b>sehubungan</b>.', 'Kalimat penghubung terlalu umum, misalnya "A berkaitan dengan B".')]
   ],
@@ -26,6 +27,7 @@ M['ak-fungsi'] = {
     ['Ahli dan bidangnya', T('Ahli|Bidang', 'arkeolog|peninggalan masa lalu', 'entomolog|serangga', 'ornitolog|burung', 'geolog|bumi dan batuan', 'meteorolog|cuaca', 'kardiolog|jantung', 'etimolog|asal-usul kata', 'numismatikawan|mata uang')],
     ['Menentukan peran', '<p>Bandingkan <i>hakim : vonis</i> dan <i>hakim : pengadilan</i>. Pasangan pertama berhubungan pelaku dan hasil, sedangkan pasangan kedua pelaku dan tempat. Bila contoh soalnya <i>hakim : vonis</i>, jawaban <i>dokter : rumah sakit</i> salah, dan <i>dokter : diagnosis</i> benar.</p>'],
     ['Persempit kalimatnya', '<p>Untuk <i>pena : menulis</i>, kalimat "A dipakai untuk B" masih cocok dengan banyak opsi. Bila ada dua opsi tersisa, tambahkan rincian: alat genggam, dipakai manusia, fungsi utamanya.</p>'],
+    ['Kalimat dengan dua benda', '<p><i>Tukang las mengenakan topeng las dan sarung tangan.</i> Hubungannya pelaku dan dua <b>pelindung</b> yang dikenakannya. Kalimat <i>Koki memegang wajan dan spatula</i> salah karena keduanya alat kerja. Periksa kedua benda, jangan hanya yang pertama.</p>'],
     ['Pola menyilang', '<p>Kadang hubungan A : B kurang jelas, tetapi A dan C sejenis serta B dan D sejenis. Contoh: <i>guru : dokter = sekolah : rumah sakit</i>. Periksa pola menyilang ini bila pola lurus gagal.</p>'],
     ['Jebakan umum', U('Fungsi sampingan dianggap fungsi utama.', 'Arah terbalik: <i>memotong : gunting</i>.', 'Pelaku dan alat tertukar: <i>penyapu : sapu</i> berbeda dengan <i>sapu : lantai</i>.')]
   ],
@@ -41,6 +43,7 @@ M['ak-bagian'] = {
     ['Tempat dan penyimpanan', T('Benda atau hewan|Tempat', 'pesawat|hanggar', 'mobil|garasi', 'kapal|dermaga', 'buku|perpustakaan', 'arsip|depo arsip', 'peluru|magasin', 'lebah|sarang', 'ikan hias|akuarium')],
     ['Anak hewan', T('Induk|Anak', 'kucing|cemeng', 'kuda|belo', 'kerbau|gudel', 'sapi|pedet', 'katak|berudu')],
     ['Ibu kota yang sering keliru', T('Negara|Ibu kota|Bukan', 'Australia|Canberra|Sydney', 'Turki|Ankara|Istanbul', 'Brasil|Brasilia|Rio de Janeiro', 'Kanada|Ottawa|Toronto', 'Selandia Baru|Wellington|Auckland', 'Vietnam|Hanoi|Ho Chi Minh', 'Myanmar|Naypyidaw|Yangon', 'Swiss|Bern|Zurich')],
+    ['Kalimat "terdiri dari"', '<p><i>Gitar terdiri dari badan dan senar</i> memuat dua bagian yang benar-benar menyusun benda. <i>Kaktus terdiri dari duri dan pot</i> salah karena pot hanya wadah. Coret opsi yang salah satu bendanya cuma wadah, pelengkap, atau tempat menyimpan.</p>'],
     ['Seberapa penting bagiannya', '<p>Bila banyak opsi berupa bagian dan keseluruhan, periksa jumlah dan letaknya. <i>Atap : rumah</i> menunjukkan bagian paling atas, jadi <i>topi : kepala</i> kurang tepat karena topi bukan bagian kepala. <i>Tajuk : pohon</i> lebih cocok.</p>'],
     ['Jebakan umum', U('Bagian yang bisa dilepas dan tempat meletakkannya: <i>buku : rak</i> bukan bagian dan keseluruhan.', 'Arah terbalik: <i>mobil : roda</i>.', 'Kota terbesar dianggap ibu kota.')],
     ['Langkah mengerjakan', '<ol><li>Uji "A adalah bagian dari B", lalu "A adalah jenis B", lalu "A berada di B".</li><li>Pilih kalimat yang benar.</li><li>Masukkan semua opsi ke kalimat itu.</li><li>Bila tersisa dua, persempit dengan letak, jumlah, atau fungsi.</li></ol>']

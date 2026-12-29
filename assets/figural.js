@@ -5,6 +5,7 @@
  *   atau { odd:1, opts:[sel x5] }                          ketidaksamaan (tanpa gambar soal)
  * sel  : satu bentuk atau array bentuk.
  * bentuk: { s:'circle|square|triangle|diamond|pentagon|hexagon|heptagon|star|arrow|line|cross|dot|semi',
+ *           atau { s:'net', p:[[x, y, lebar, tinggi], ...] } jaring-jaring, titik 0,0 di tengah kotak
  *           x:50, y:50, z:30 (ukuran), r:0 (rotasi derajat), f:0 kosong|1 penuh|2 setengah }
  */
 (function () {
@@ -44,6 +45,7 @@
       case 'line': body = '<line x1="0" y1="' + (-z) + '" x2="0" y2="' + z + '"/>'; break;
       case 'cross': body = '<path d="M0,' + (-z) + 'V' + z + 'M' + (-z) + ',0H' + z + '"/>'; break;
       case 'arrow': body = '<path d="M0,' + z + 'V' + (-z) + 'M' + (-z * .55) + ',' + (-z * .45) + 'L0,' + (-z) + 'L' + (z * .55) + ',' + (-z * .45) + '"/>'; break;
+      case 'net': body = '<path d="' + sh.p.map(function (k) { return 'M' + k[0] + ',' + k[1] + 'h' + k[2] + 'v' + k[3] + 'h' + (-k[2]) + 'z'; }).join('') + '"/>'; break;
       default: body = '';
     }
     var g = '<g transform="translate(' + x + ',' + y + ') rotate(' + r + ')" style="color:var(--text)" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">';

@@ -15,7 +15,7 @@
      tidak ditampilkan di Materi, Latihan, game, dan hitungan kemajuan. Berkas dan riwayatnya tetap ada. */
   SKD.jenisSimpan = ['num-pangkat', 'num-statistik', 'num-bilangan', 'kuan-bangun', 'cer-jadwal', 'cer-himpunan', 'der-huruf', 'vb-bacaan'];
   SKD.jenisBerkas = {};            // id jenis -> true bila ada berkas data/j/<id>.js
-  ['num-taksir', 'num-setara', 'cer-optimasi', 'ind-argumen', 'kc-data', 'num-campuran', 'num-pangkat', 'num-persen', 'num-statistik', 'num-bilangan', 'kuan-nilai', 'kuan-variabel', 'kuan-bangun', 'der-suken', 'der-lompat', 'der-tabel', 'der-vert', 'der-fibo', 'der-kali', 'der-aritm', 'cer-jadwal', 'cer-jarak', 'cer-umur', 'cer-campuran', 'cer-himpunan', 'cer-kerja', 'cer-untung', 'sil-kuantor', 'sil-kondisi', 'sil-atau', 'ana-urut', 'ana-kelompok', 'ana-cocok', 'ana-peringkat', 'ind-generalisasi', 'ind-sebab', 'ind-prediksi', 'fs-rotasi', 'fs-jumlah', 'fs-isi', 'fa-transform', 'fa-bentuk', 'fa-beda', 'fm-latin', 'fm-gerak', 'nas-identitas', 'nas-cinta', 'nas-sejarah', 'nas-global', 'nas-persatuan', 'int-gratifikasi', 'int-konflik', 'int-data', 'int-tanggung', 'int-lapor', 'bn-nilai', 'bn-peran', 'bn-ancaman', 'bn-sejarah', 'pil-pancasila', 'pil-uud', 'pil-lembaga', 'pil-nkri', 'pil-bhinneka', 'bhs-efektif', 'bhs-ejaan', 'bhs-kata', 'bhs-paragraf', 'bhs-makna', 'pel-keluhan', 'pel-inklusi', 'pel-etika', 'pel-sistem', 'jej-lintas', 'jej-konflik', 'jej-mitra', 'jej-relasi', 'sos-adat', 'sos-ibadah', 'sos-ejek', 'sos-mediasi', 'tik-aman', 'tik-hoaks', 'tik-ai', 'tik-adopsi', 'prof-tenggat', 'prof-salah', 'prof-kritik', 'prof-etika', 'rad-ajakan', 'rad-benci', 'rad-dekat', 'rad-simbol'].forEach(function (i) { SKD.jenisBerkas[i] = true; });   // jenis yang sudah punya berkas soal
+  ['fm-gabung', 'ak-makna', 'ak-fungsi', 'ak-bagian', 'num-taksir', 'num-setara', 'cer-optimasi', 'ind-argumen', 'kc-data', 'num-campuran', 'num-pangkat', 'num-persen', 'num-statistik', 'num-bilangan', 'kuan-nilai', 'kuan-variabel', 'kuan-bangun', 'der-suken', 'der-lompat', 'der-tabel', 'der-vert', 'der-fibo', 'der-kali', 'der-aritm', 'cer-jadwal', 'cer-jarak', 'cer-umur', 'cer-campuran', 'cer-himpunan', 'cer-kerja', 'cer-untung', 'sil-kuantor', 'sil-kondisi', 'sil-atau', 'ana-urut', 'ana-kelompok', 'ana-cocok', 'ana-peringkat', 'ind-generalisasi', 'ind-sebab', 'ind-prediksi', 'fs-rotasi', 'fs-jumlah', 'fs-isi', 'fa-transform', 'fa-bentuk', 'fa-beda', 'fm-latin', 'fm-gerak', 'nas-identitas', 'nas-cinta', 'nas-sejarah', 'nas-global', 'nas-persatuan', 'int-gratifikasi', 'int-konflik', 'int-data', 'int-tanggung', 'int-lapor', 'bn-nilai', 'bn-peran', 'bn-ancaman', 'bn-sejarah', 'pil-pancasila', 'pil-uud', 'pil-lembaga', 'pil-nkri', 'pil-bhinneka', 'bhs-efektif', 'bhs-ejaan', 'bhs-kata', 'bhs-paragraf', 'bhs-makna', 'pel-keluhan', 'pel-inklusi', 'pel-etika', 'pel-sistem', 'jej-lintas', 'jej-konflik', 'jej-mitra', 'jej-relasi', 'sos-adat', 'sos-ibadah', 'sos-ejek', 'sos-mediasi', 'tik-aman', 'tik-hoaks', 'tik-ai', 'tik-adopsi', 'prof-tenggat', 'prof-salah', 'prof-kritik', 'prof-etika', 'rad-ajakan', 'rad-benci', 'rad-dekat', 'rad-simbol'].forEach(function (i) { SKD.jenisBerkas[i] = true; });   // jenis yang sudah punya berkas soal
   function J(id, topik, n, ciri, cara, trik, kw, opsi, contoh) {
     SKD.jenis.push({ id: id, topik: topik, n: n, ciri: ciri, cara: cara.split('|'), trik: trik ? trik.split('|') : [], kw: kw || '', d: /d/.test(opsi || ''), lama: /l/.test(opsi || ''), contoh: contoh || '' });
   }
@@ -327,10 +327,10 @@
     'Tentukan modal sebagai 100%.|Hitung diskon bertingkat satu per satu, bukan dijumlah.|Bandingkan hasil akhir tiap tawaran.',
     'Diskon 20% lalu 10% = pengali 0,8 × 0,9 = 0,72.|Untung% = untung dibagi modal.',
     'harga|diskon|untung|rugi|bunga|modal|laba|tabungan|dijual|potongan', 'd', 'Harga 100 → +20% → 120 → −25% → 90 (turun 10%).');
-  J('cer-optimasi', 'cerita', 'Optimasi biaya',
-    'Ada beberapa paket, kendaraan, toko, atau rute; pilih yang biayanya paling kecil dan syaratnya terpenuhi.',
+  J('cer-optimasi', 'cerita', 'Optimasi biaya dan hitung rute',
+    'Ada beberapa paket, kendaraan, toko, atau rute; pilih yang biayanya paling kecil dan syaratnya terpenuhi. Ada juga soal menghitung banyak rute berbeda.',
     'Tandai syarat: harus pas, paling sedikit, atau maksimal anggaran.|Hitung biaya total tiap pilihan, termasuk ongkos dan biaya tambahan.|Pilih total terkecil yang masih memenuhi syarat.',
-    'Harga per satuan termurah belum tentu total termurah.|Hasil bagi yang bersisa dibulatkan ke atas.|Cek gabungan paket besar dan paket kecil.',
+    'Harga per satuan termurah belum tentu total termurah.|Hasil bagi yang bersisa dibulatkan ke atas.|Cek gabungan paket besar dan paket kecil.|Banyak rute: tulis angka di tiap titik, lalu jumlahkan yang masuk.',
     '', '', '100 kotak: 2 paket isi 50 seharga Rp800.000 = Rp1.600.000.');
   J('fs-rotasi', 'fig-serial', 'Serial: rotasi dan pergeseran',
     'Gambar berputar atau berpindah posisi tiap langkah dengan besar tetap.',
@@ -356,9 +356,9 @@
     'Hitung perubahan jumlah sisi.|Perhatikan isian yang dibalik atau dipertahankan.|Terapkan ke gambar ketiga.',
     'Isian dibalik: kosong menjadi penuh.|Jumlah sisi bertambah satu.', 'bentuk|sisi|isian dibalik');
   J('fa-beda', 'fig-analogi', 'Ketidaksamaan (cari yang berbeda)',
-    'Empat gambar mengikuti satu aturan, satu lainnya berbeda .',
+    'Empat gambar mengikuti satu aturan, satu lainnya berbeda. Termasuk mencari gambar yang tidak dapat dilipat menjadi kubus atau balok.',
     'Bandingkan unsur gambar satu per satu.|Cari aturan yang dimiliki empat gambar.|Pilih gambar yang melanggar aturan.',
-    'Hitung jumlah sisi, isian, dan arah.|Aturannya sering tersembunyi pada satu unsur kecil.', '', '');
+    'Hitung jumlah sisi, isian, dan arah.|Aturannya sering tersembunyi pada satu unsur kecil.|Jaring-jaring: cari dua petak yang bertumpuk saat dilipat.', '', '');
 
   J('fm-latin', 'fig-matriks', 'Matriks: bentuk dan isian bergilir',
     'Matriks 3×3 dengan setiap bentuk atau isian muncul sekali pada tiap baris dan kolom.',
@@ -368,6 +368,11 @@
     'Unsur berputar atau bergeser mengikuti baris dan kolom.',
     'Hitung perubahan antar sel dalam satu baris.|Hitung perubahan antar sel dalam satu kolom.|Terapkan keduanya pada sel kosong.',
     'Arah baris dan kolom bisa berbeda besar putaran.|Lihat panah: sering mewakili rotasi.', 'putar|rotasi|berputar|panah|arah');
+
+  J('fm-gabung', 'fig-matriks', 'Matriks: gabung, hilang, dan cermin',
+    'Gambar ketiga diperoleh dari gambar pertama dan kedua: digabung, yang sama dihilangkan, atau dicerminkan lalu warnanya dibalik.',
+    'Bandingkan gambar 1, 2, dan 3 pada baris pertama.|Tanyakan nasib objek yang sama: hilang, tetap, atau hanya itu yang tersisa.|Uji aturannya pada baris kedua, lalu terapkan pada baris ketiga.',
+    'Objek berkurang: yang sama dihilangkan.|Banyak objek tetap dan warnanya berubah: cermin dan balik warna.|Baris tidak cocok: coba per kolom.', '', '');
 
   J('ak-makna', 'analogi-kata', 'Analogi: sinonim, antonim, dan tingkat',
     'Pasangan kata dengan hubungan makna: sama, berlawanan, atau tingkat.',
