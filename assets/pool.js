@@ -7,6 +7,7 @@
   var TKP_T = { 'Pelayanan publik': 'pelayanan', 'Jejaring kerja': 'jejaring', 'Sosial budaya': 'sosbud', 'Teknologi informasi': 'tik', 'Profesionalisme': 'profesionalisme', 'Anti-radikalisme': 'antiradikal' };
   var TIU_T = { 'Silogisme': 'silogisme', 'Logika': 'silogisme', 'Penalaran induktif': 'induktif', 'Penalaran analitis': 'analitis', 'Soal cerita': 'cerita', 'Analogi': 'analogi-kata', 'Penalaran verbal': 'verbal', 'Kecukupan data': 'kecukupan' };
   var BATAS = { setara: 30, sulit: 70 };
+  var SETARA_TIU = 50;                              // TIU: 50 setara + 70 sulit = 120 soal per jenis
   var KAJI_E ={ 'deret': 1, 'deret-huruf': 1, 'fig-serial': 1, 'fig-analogi': 1, 'fig-matriks': 1, 'berhitung': 1, 'perbandingan': 1 };
 
   function topikOf(q, setId) {
@@ -61,13 +62,16 @@
         pool[j.id].push({ ref: sid + ':' + i, pr: isJ ? 0 : (sid.indexOf('lat-') === 0 ? 1 : 2), lv: isJ ? (q.lv || 'setara') : (sid.indexOf('lat-') === 0 ? 'setara' : (packLv[sid] || 'setara')) });
       });
     });
-    /* Batas per jenis: 30 setara + 70 sulit. Soal khusus jenis (data/j) didahulukan,
+    /* Batas per jenis: TWK dan TKP 30 setara + 70 sulit, TIU 50 setara + 70 sulit. Soal khusus jenis (data/j) didahulukan,
        lalu soal latihan lama, terakhir soal paket yang dipetakan lewat kata kunci. */
+    var bag = {}, setaraMaks = {};
+    SKD.materi.forEach(function (m) { bag[m.id] = m.b; });
+    SKD.jenis.forEach(function (j) { setaraMaks[j.id] = bag[j.topik] === 'TIU' ? SETARA_TIU : BATAS.setara; });
     Object.keys(pool).forEach(function (id) {
       var c = { setara: 0, sulit: 0 };
       pool[id] = pool[id].map(function (x, n) { x.n = n; return x; })
         .sort(function (a, b) { return a.pr - b.pr || a.n - b.n; })
-        .filter(function (x) { return ++c[x.lv] <= (x.lv === 'sulit' ? BATAS.sulit : BATAS.setara); })
+        .filter(function (x) { return ++c[x.lv] <= (x.lv === 'sulit' ? BATAS.sulit : setaraMaks[id]); })
         .sort(function (a, b) { return a.n - b.n; })
         .map(function (x) { return { ref: x.ref, lv: x.lv }; });
     });
