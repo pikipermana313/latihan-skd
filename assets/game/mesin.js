@@ -262,7 +262,7 @@ function bingkai(n) {
   const letak = [];
   for (const el of tanda) {
     if (info.geser) { const sesuai = fok.l > info.dekat && el.classList.contains('pulau'); q0(el, sesuai); if (!sesuai) continue; }
-    const q = benda[el.dataset.id]; V.set(q.g.position.x, q.tinggi + (diam ? 0 : Math.sin(wk * 3) * .06), q.g.position.z).project(cam);
+    const q = benda[el.dataset.id], c = q.label3d || q.g.position; V.set(c.x, q.tinggi + (diam ? 0 : Math.sin(wk * 3) * .06), c.z).project(cam);
     if (info.geser) { const ada = Math.abs(V.x) < 1.04 && Math.abs(V.y) < 1.04; q0(el, ada); if (!ada) continue; }
     const m = el.offsetWidth / 2 + 4, x = Math.max(m, Math.min(w - m, (V.x + 1) / 2 * w)), y = Math.max(el.offsetHeight + 4, Math.min(t - 14, (1 - V.y) / 2 * t));
     letak.push({ el, x, y, a: el.offsetWidth, t: el.offsetHeight });
@@ -332,6 +332,11 @@ stage.addEventListener('pointerup', e => {
 const tuas = { x: 0, y: 0 }, tombolArah = new Set(), ARAH = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0] };
 let melangkah = false, dekatId = null;
 function setTuas(x, y) { const n = Math.max(1, Math.hypot(x, y)); tuas.x = x / n; tuas.y = y / n; $('tombolTuas').style.transform = `translate(${tuas.x * 34}px,${tuas.y * 34}px)`; }
+/* jarak tokoh ke gedung, dihitung dari sisi mana pun yang terdekat (atau dari titik di depan pintu) */
+function jarakGedung(id) {
+  const q = benda[id], p = anda.g.position, x = q.g.position.x, z = q.g.position.z, h = q.batas || (q.batas = halangan.find(h => x > h[0] && x < h[1] && z > h[2] && z < h[3]) || [x, x, z, z]);
+  return Math.min(Math.hypot(Math.max(h[0] - p.x, 0, p.x - h[1]), Math.max(h[2] - p.z, 0, p.z - h[3])), Math.hypot(q.berdiri[0] - p.x, q.berdiri[1] - p.z));
+}
 function kendali(dt) {
   const boleh = !!(info.geser && pilih && anda); $('tuas').hidden = !boleh;
   if (!boleh) { if (melangkah) { melangkah = false; setTuas(0, 0); } if (dekatId) { dekatId = null; $('masuk').hidden = true; } return; }
@@ -345,8 +350,8 @@ function kendali(dt) {
     let d = (Math.atan2(dx, dz) - anda.g.rotation.y) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; anda.g.rotation.y += d * Math.min(1, dt * 12);
     if (ke.l > info.dekat) { ke.l = 18; ke.t = 16; } ke.x = p.x; ke.y = .8; ke.z = p.z; anda.jalan = 1; melangkah = true;
   } else if (melangkah) { anda.jalan = 0; melangkah = false; }
-  let id = null, j = 2.4; for (const el of tanda) if (!el.classList.contains('pulau')) { const q = benda[el.dataset.id].berdiri, r = Math.hypot(q[0] - p.x, q[1] - p.z); if (r < j) { j = r; id = el.dataset.id; } }
-  if (id !== dekatId) { dekatId = id; $('masuk').hidden = !id; if (id) { const s = document.createElement('small'); s.textContent = benda[id].topik; $('masuk').replaceChildren('Masuk ' + benda[id].label, s); } }
+  let id = null, j = 1.4; for (const el of tanda) if (!el.classList.contains('pulau')) { const r = jarakGedung(el.dataset.id); if (r < j) { j = r; id = el.dataset.id; } }
+  if (id !== dekatId) { dekatId = id; $('masuk').hidden = !id; if (id) $('masuk').setAttribute('aria-label', 'Masuk ke ' + benda[id].label); }
 }
 $('masuk').onclick = () => { if (dekatId && pilih) pilih(dekatId); };
 {
@@ -469,6 +474,24 @@ const LANGKAH = GM.LANGKAH = {
       panel({ html: '<p>Berjalan ke sana…</p>', judul: s.tempat[id][0] }); await keBenda(id, 7); if (s.tempat[id][1]) { await lempar(id); await benar(s.tempat[id][2]); lepas(); return; } catatSalah(); await keliru(s.tempat[id][2], 'Cari tempat lain');
     }
   },
+  /* satu berkas berjalan dari lembaga ke lembaga; tahap: [ikon, cerita, id tujuan, judul, penjelasan, prop (boleh kosong)] */
+  async antar(s) {
+    const jejak = new THREE.Group(), n = s.tahap.length; sc.add(jejak); if (sementara) sc.remove(sementara); sementara = jejak; let kini = null; const lewat = [];
+    for (let i = 0; i < n; i++) {
+      const [gambar, cerita, id, judul, html, pr] = s.tahap[i]; if (!i || pr) prop(pr || s.prop); anda.bawa = true;
+      for (;;) {
+        lepas(); panel({ gambar, judul: `${s.judul} (${i + 1} dari ${n})`, html: `<p>${cerita}</p><p><b>${s.tanya || 'Ke lembaga mana berkas ini dibawa?'}</b></p>` }); const k = await ketuk(s.tempat.map(t => [t, benda[t].label]));
+        if (k === id) break; catatSalah(); await keliru(`<b>${benda[k].label}</b>: ${GM.lembaga[k].singkat} Cari lembaga yang tugasnya cocok dengan tahap ini.`);
+      }
+      panel({ html: '<p>Mengantar berkas…</p>', judul: benda[id].label }); const tuju = benda[id].berdiri;
+      /* titik kuning di tanah menunjukkan jalur yang sudah ditempuh */
+      if (kini && kini !== id) { let dari = benda[kini].berdiri; for (const q of jalur(dari, tuju)) { const m = Math.floor(Math.hypot(q[0] - dari[0], q[1] - dari[1]) / .8); for (let j = 1; j <= m; j++) b(jejak, W.y, dari[0] + (q[0] - dari[0]) * j / m, .06, dari[1] + (q[1] - dari[1]) * j / m, .26, .05, .26); dari = q; } }
+      await keBenda(id, 11); const ke2 = s.tahap.slice(0, i).filter(t => t[2] === id).length, u = new THREE.Group(); b(u, W.k, 0, 0, 0, .86, .1, .86); tulis(u, '' + (i + 1), W.y, W.k, 0, .11, 0, .74, .74).rotation.x = -Math.PI / 2; u.position.set(tuju[0] - 1.3 - ke2, .06, tuju[1]); jejak.add(u);
+      kini = id; lewat.push(`<b>${benda[id].label}</b>: ${judul[0].toLowerCase() + judul.slice(1)}`); anda.mood('senang'); await panel({ gambar, judul, kelas: 'baik', html: `<p>${html}</p>`, tombol: ['Lanjut'] }); anda.mood('biasa');
+    }
+    prop(); lepas(); await panel({ mood: 'senang', judul: 'Alurnya lengkap', kelas: 'baik', lebar: 1, html: `<ol>${lewat.map(x => `<li>${x}</li>`).join('')}</ol>${s.jelas ? `<p>${s.jelas}</p>` : ''}`, tombol: ['Lanjut'] });
+    sc.remove(jejak); sementara = null;
+  },
   /* memilah barang ke dua tempat; butir: [prop, ikon, teks, id tempat, alasan] */
   async pilah(s) {
     lepas(); await jalan(anda, ...(s.berdiri || info.mulai)); let n = 0;
@@ -528,5 +551,5 @@ async function jalankan(m) {
   $('maju').innerHTML = m.langkah.map(() => '<i class="ok"></i>').join(''); if (GM.tutupPeraga) GM.tutupPeraga(); prop(); lepas(); anda.mood('senang'); anda.loncat = 1; if (pemandu) { pemandu.mood('senang'); pemandu.loncat = 1; }
   return nilai();
 }
-Object.assign(GM, { b, tulis, grup, halang, tokoh, ketuk, panel, pasang, padatkan, geser, henti, bersih, jalankan, jalan, jalur, zum, hadap, sorot, lepas, ikon, bintang, copot, W, sc, cariTokoh, buang, acak, tween, benar, keliru, catatSalah, pmd: () => pmd, pemandu: () => pemandu, info: () => info, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
+Object.assign(GM, { b, tulis, grup, halang, tokoh, ketuk, panel, pasang, padatkan, geser, henti, bersih, jalankan, jalan, jalur, jarakGedung, zum, hadap, sorot, lepas, ikon, bintang, copot, W, sc, cariTokoh, buang, acak, tween, benar, keliru, catatSalah, pmd: () => pmd, pemandu: () => pemandu, info: () => info, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
 }

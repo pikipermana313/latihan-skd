@@ -38,7 +38,10 @@
     var s = {}, bab = SKD.jenis.filter(A.adaBab);
     try { s = (JSON.parse(localStorage.getItem('skd-game')) || {}).bintang || {}; } catch (e) {}
     var n = bab.reduce(function (a, j) { return a + (s[j.id] || 0); }, 0);
-    return bab.length + ' misi · ' + n + ' bintang';
+    /* enam misi alur antarlembaga tidak punya bab sendiri */
+    var alur = ['alur-uu', 'alur-apbn', 'alur-hakim', 'alur-pemilu', 'alur-berhenti', 'alur-perppu'];
+    n += alur.reduce(function (a, id) { return a + (s[id] || 0); }, 0);
+    return bab.length + alur.length + ' misi · ' + n + ' bintang';
   }
   function pageHome() {
     A.setNav('home');

@@ -32,19 +32,33 @@ GM.misi.konstitusi = [
   { t: 'belajar', benda: {
     sejarah: ['jam', 'Tiga tanggal penting', '<p><b>1 Juni</b> Soekarno mengusulkan Pancasila. <b>22 Juni</b> Piagam Jakarta. <b>18 Agustus</b> disahkan.</p><p>Demi persatuan, sila pertama diubah menjadi <b>Ketuhanan Yang Maha Esa</b>.</p>'],
     naskah: ['buku', 'Kedudukan Pancasila', '<p><b>Dasar negara</b> dan <b>sumber segala sumber hukum negara</b>.</p><p>Nilai dasarnya <b>tetap</b>. Yang berkembang adalah penjabaran dan penerapannya.</p>'],
-    sila1: ['bintang', 'Lambang lima sila', '<p><b>1</b> bintang, <b>2</b> rantai, <b>3</b> beringin, <b>4</b> kepala banteng, <b>5</b> padi dan kapas.</p>'] } },
+  } },
+  { t: 'dialog', siapa, sorot: [-1, 1.4, 0, 12], teks: 'Sekarang datangi <b>lima lambang sila</b>. Tiap sila punya kata kunci perilaku yang sering muncul di soal.', tombol: 'Lanjut' },
+  { t: 'belajar', benda: {
+    sila1: ['bintang', 'Sila 1: agama', '<p><b>Kata kunci:</b> ibadah, toleransi agama, tidak memaksakan <b>agama</b>.</p><p><b>Contoh:</b> memberi rekan waktu untuk beribadah.</p>'],
+    sila2: ['rantai', 'Sila 2: martabat manusia', '<p><b>Kata kunci:</b> menolong korban, tenggang rasa, tidak semena-mena, tidak membeda-bedakan.</p><p><b>Contoh:</b> melayani semua warga dengan sopan.</p>'],
+    sila3: ['beringin', 'Sila 3: bangsa', '<p><b>Kata kunci:</b> cinta tanah air, rela berkorban untuk negara, bersatu, lintas suku.</p><p><b>Contoh:</b> bersedia ditempatkan di daerah mana pun.</p>'],
+    sila4: ['banteng', 'Sila 4: keputusan bersama', '<p><b>Kata kunci:</b> musyawarah, menerima hasil, hak pilih, tidak memaksakan <b>kehendak</b>.</p><p><b>Contoh:</b> menjalankan hasil rapat meski usul sendiri kalah.</p>'],
+    sila5: ['padi', 'Sila 5: pembagian dan hak', '<p><b>Kata kunci:</b> merata, gotong royong, hak dan kewajiban seimbang, hemat, kerja keras.</p><p><b>Contoh:</b> melayani sesuai antrean.</p>'] } },
   { t: 'pilah', berdiri: [-.6, .5], judul: 'Cocokkan dengan sila', tanya: 'Kejadian ini mencerminkan sila ke berapa?', tempat: { sila1: '1 Ketuhanan', sila2: '2 Kemanusiaan', sila3: '3 Persatuan', sila4: '4 Kerakyatan', sila5: '5 Keadilan' }, butir: [
     ['buku', 'bintang', 'Memberi tetangga ketenangan saat beribadah', 'sila1', 'Toleransi <b>beragama</b>: sila pertama.'],
     ['parsel', 'rantai', 'Menolong korban kecelakaan karena rasa kemanusiaan', 'sila2', 'Menolong karena <b>kemanusiaan</b>: sila kedua.'],
     ['bendera', 'beringin', 'Bergaul akrab dengan teman dari berbagai suku', 'sila3', 'Rukun <b>antarsuku</b>: sila ketiga.'],
     ['kertas', 'banteng', 'Menerima hasil musyawarah meski semula berbeda pendapat', 'sila4', '<b>Musyawarah</b> dan menerima hasilnya: sila keempat.'],
     ['parsel', 'padi', 'Membagi bantuan secara merata', 'sila5', '<b>Pemerataan</b>: sila kelima.']] },
+  { t: 'pilah', berdiri: [-.6, .5], judul: 'Awas tertukar', tanya: 'Cari tujuan perbuatannya. Sila ke berapa?', tempat: { sila1: '1 Ketuhanan', sila2: '2 Kemanusiaan', sila3: '3 Persatuan', sila4: '4 Kerakyatan', sila5: '5 Keadilan' }, butir: [
+    ['kertas', 'suara', 'Tidak memaksakan usul sendiri dalam rapat', 'sila4', 'Yang tidak dipaksakan adalah <b>kehendak</b>: sila keempat. Kalau <b>agama</b>, sila pertama.'],
+    ['buku', 'tolak', 'Tidak mengajak paksa teman mengikuti agamanya', 'sila1', 'Yang tidak dipaksakan adalah <b>agama</b>: sila pertama.'],
+    ['map', 'perisai', 'Berani membela rekan yang diperlakukan sewenang-wenang', 'sila2', 'Membela <b>martabat manusia</b>: sila kedua, walaupun terasa seperti soal keadilan.'],
+    ['uang', 'toko', 'Melatih warga miskin berdagang supaya mandiri', 'sila5', 'Tujuannya <b>kesejahteraan yang merata</b>: sila kelima.'],
+    ['bendera', 'tentara', 'Menunda urusan pribadi demi tugas negara di perbatasan', 'sila3', '<b>Bangsa di atas kepentingan pribadi</b>: sila ketiga.'],
+    ['parsel', 'keluarga', 'Kerja bakti memperbaiki jalan kampung', 'sila5', '<b>Gotong royong</b> untuk kesejahteraan bersama: sila kelima.']] },
   { t: 'urut', judul: 'Sejarah perumusan', teks: 'Peristiwa mana yang paling awal?', butir: ['BPUPKI dibentuk', 'Pidato Soekarno', 'Piagam Jakarta', 'Pengesahan PPKI'], salah: 'Ingat bulannya: <b>April, 1 Juni, 22 Juni, 18 Agustus</b>.', jelas: '29 April, 1 Juni, 22 Juni, <b>18 Agustus 1945</b>.' },
   { t: 'pilih', siapa, judul: 'Bu Nadia bertanya', teks: 'Pancasila disebut ideologi terbuka. Apa yang boleh berkembang?', opsi: [
     ['Penjabaran dan penerapannya', 1, 'Nilai <b>instrumental dan praksis</b> berkembang mengikuti zaman.'],
     ['Bunyi dan nilai dasar kelima sila', 0, 'Nilai dasar bersifat <b>tetap</b>.'],
     ['Tidak ada yang boleh berkembang', 0, 'Kalau begitu Pancasila menjadi <b>tertutup</b>. Penerapannya boleh menyesuaikan zaman.']] }
-], ringkas: [['#1|Juni', '<b>Hari Lahir Pancasila</b>'], ['#22|Juni', '<b>Piagam Jakarta</b>, Panitia Sembilan'], ['#18|Agu', '<b>Disahkan</b> PPKI'], ['bintang', 'Bintang, rantai, beringin, banteng, <b>padi kapas</b>']] },
+], ringkas: [['#1|Juni', '<b>Hari Lahir Pancasila</b>'], ['#22|Juni', '<b>Piagam Jakarta</b>, Panitia Sembilan'], ['#18|Agu', '<b>Disahkan</b> PPKI'], ['bintang', 'Agama, martabat, bangsa, keputusan, <b>pembagian</b>']] },
 
 { id: 'pil-uud', n: 'UUD 1945 dan pasal-pasalnya', adegan: 'pil-uud', langkah: [
   { t: 'dialog', siapa, teks: 'Ini ruang naskah UUD 1945. Pasalnya banyak, jadi kita hafalkan <b>yang paling sering muncul</b>.', tombol: 'Mulai' },

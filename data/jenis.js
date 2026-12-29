@@ -99,7 +99,7 @@
   J('pil-pancasila', 'konsensus', 'Pancasila',
     'Soal tentang sila, rumusan, penerapan nilai, atau proses lahirnya dasar negara.',
     'Tentukan sila yang paling terkait dengan kasusnya.|Cocokkan kata kunci: ketuhanan, kemanusiaan, persatuan, kerakyatan, keadilan.|Untuk sejarah, urutkan: 1 Juni, Piagam Jakarta 22 Juni, 18 Agustus 1945.',
-    'Penimbunan dan kecurangan ekonomi menyentuh sila kelima.|Musyawarah mencari mufakat menyentuh sila keempat.',
+    'Penimbunan dan kecurangan ekonomi menyentuh sila kelima.|Musyawarah mencari mufakat menyentuh sila keempat.|Memaksakan agama melanggar sila pertama, memaksakan kehendak melanggar sila keempat.',
     'sila|pancasila|ideologi|piagam jakarta|1 juni|dasar negara|rumusan');
   J('pil-uud', 'konsensus', 'UUD 1945 dan pasal-pasalnya',
     'Soal tentang isi pasal, hak dan kewajiban warga, atau perubahan UUD.',
