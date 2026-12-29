@@ -151,10 +151,11 @@
     var s = document.getElementById('acctStat');
     if (s) s.innerHTML = state.busy ? 'Menyinkronkan…' : state.err ? '<span style="color:var(--bad)">' + h(state.err) + '</span>' : 'Terakhir sinkron: ' + fmtAgo(state.last);
   }
-  var inp = 'style="font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);width:100%;box-sizing:border-box"';
+  var inp = 'class="masuk-in"';
+  function kepala(judul, ket) { return '<div class="masuk-kepala"><img src="assets/icons/ikon.svg" alt=""><div><h3>' + judul + '</h3><p>' + ket + '</p></div></div>'; }
   function openAccount() {
     if (auth) {
-      A.modal('<h3>Akun & sinkron</h3><p>Masuk sebagai <b>' + h(auth.email) + '</b>.</p><p class="small muted" id="acctStat"></p>' +
+      A.modal(kepala('Akun & sinkron', 'Progres sama di HP dan laptop') + '<p>Masuk sebagai <b>' + h(auth.email) + '</b>.</p><p class="small muted" id="acctStat"></p>' +
         '<p class="small muted">Progres latihan, riwayat try out, dan sesi yang belum selesai otomatis sama di semua perangkat yang masuk dengan email ini.</p>' +
         '<div class="btn-row" style="justify-content:flex-end"><button class="btn danger" data-out>Keluar</button><button class="btn" data-x>Tutup</button><button class="btn primary" data-sync>Sinkron sekarang</button></div>', function (b) {
           b.querySelector('[data-x]').onclick = A.closeModal;
@@ -167,7 +168,7 @@
     stepEmail('');
   }
   function stepEmail(val, msg) {
-    A.modal('<h3>Masuk untuk sinkron</h3><p class="small muted">Masukkan email. Kami kirim email berisi tautan masuk, tanpa kata sandi. Progres di perangkat ini akan ikut tersimpan ke akunmu.</p>' +
+    A.modal(kepala('Masuk untuk sinkron', 'Progres sama di HP dan laptop') + '<p class="small muted">Masukkan email. Kami kirim email berisi tautan masuk, tanpa kata sandi. Progres di perangkat ini akan ikut tersimpan ke akunmu.</p>' +
       '<form data-f><input type="email" required autocomplete="email" placeholder="nama@email.com" ' + inp + ' value="' + h(val) + '">' +
       '<p class="small" style="color:var(--bad);min-height:1.2em" data-m>' + h(msg || '') + '</p>' +
       '<div class="btn-row" style="justify-content:flex-end"><button type="button" class="btn" data-x>Batal</button><button class="btn primary" data-go>Kirim kode</button></div></form>', function (b) {
@@ -183,12 +184,12 @@
       });
   }
   function stepCode(email) {
-    A.modal('<h3>Cek email</h3><p class="small muted">Email masuk dikirim ke <b>' + h(email) + '</b> (cek juga folder Spam). Buka email itu <b>di perangkat ini</b> lalu klik tautan masuknya. Jika email berisi kode angka, ketik di bawah.</p>' +
+    A.modal(kepala('Cek email', 'Tinggal satu langkah lagi') + '<p class="small muted">Email masuk dikirim ke <b>' + h(email) + '</b> (cek juga folder Spam). Buka email itu <b>di perangkat ini</b> lalu klik tautan masuknya. Jika email berisi kode angka, ketik di bawah.</p>' +
       '<form data-f><input inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Kode dari email" ' + inp + '>' +
       '<p class="small" style="color:var(--bad);min-height:1.2em" data-m></p>' +
       '<div class="btn-row" style="justify-content:flex-end"><button type="button" class="btn" data-back>Ganti email</button><button class="btn primary" data-go>Masuk</button></div></form>', function (b) {
         var f = b.querySelector('[data-f]'), i = f.querySelector('input'), go = b.querySelector('[data-go]');
-        i.setAttribute('style', inp.slice(7, -1) + ';letter-spacing:.3em;font-size:1.2rem;text-align:center');
+        i.classList.add('kode');
         b.querySelector('[data-back]').onclick = function () { stepEmail(email); }; setTimeout(function () { i.focus(); }, 50);
         f.onsubmit = function (e) {
           e.preventDefault(); var c = i.value.replace(/\D/g, ''); if (c.length < 6) { b.querySelector('[data-m]').textContent = 'Kode minimal 6 angka.'; return; }

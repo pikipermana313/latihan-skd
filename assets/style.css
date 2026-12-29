@@ -702,8 +702,9 @@ a.card:active{transform:translateY(-1px) scale(.99)}
    huruf bulat, kartu empuk bertepi tebal, satu gaya ikon.
    ====================================================================== */
 :root{
-  --bg:#fbf8f1; --card:#fff; --text:#2c362f; --muted:#626d65; --line:#ece5d8; --tepi:#e9dcc2; --dalam:#f6f2e9;
-  --primary:#2f7d54; --primary-2:#215c3d; --primary-soft:#e4f3e9; --on:#fff;
+  --baju:#545a3e; --celana:#394034;   /* hijau seragam kehutanan: kemeja Cypress 18-0322 TCX, celana Duffel Bag 19-0415 TCX (P.45/2017) */
+  --bg:#eef0e2; --card:#fff; --text:#2d3226; --muted:#5f6654; --line:#e2e4d3; --tepi:#d3d7bd; --dalam:#f3f4ea;
+  --primary:#545a3e; --primary-2:#394034; --primary-soft:#e6e9d6; --on:#fff;
   --ok:#23784c; --ok-soft:#e2f4e8; --bad:#c23f31; --bad-soft:#fdebe6; --warn:#946200; --warn-soft:#fff1cf;
   --twk:#c84a2d; --tiu:#2777a6; --tkp:#2c8556; --sun:#ffb52e;
   --radius:24px;
@@ -711,14 +712,15 @@ a.card:active{transform:translateY(-1px) scale(.99)}
   --hf:"Fredoka","Nunito","Segoe UI",system-ui,sans-serif;
 }
 [data-theme=dark]{
-  --bg:#141a17; --card:#1e2622; --text:#eef3ee; --muted:#a5b1a8; --line:#303b35; --tepi:#0c100e; --dalam:#27312c;
-  --primary:#7fd3a4; --primary-2:#4d9a70; --primary-soft:#21382c; --on:#10231a;
+  --baju:#3d432d; --celana:#23271a;
+  --bg:#171a12; --card:#22261b; --text:#f0f2e8; --muted:#adb39c; --line:#363c2a; --tepi:#0e100a; --dalam:#2c3123;
+  --primary:#bcc78f; --primary-2:#7f8a58; --primary-soft:#323822; --on:#1b1f12;
   --ok:#7fd3a4; --ok-soft:#1d3a2b; --bad:#ff9a86; --bad-soft:#40231d; --warn:#ffcb66; --warn-soft:#3a2f16;
   --twk:#ff9a7a; --tiu:#79c3ee; --tkp:#7fd3a4;
   --shadow:0 5px 0 var(--tepi),0 18px 22px -14px rgba(0,0,0,.6);
 }
-body{letter-spacing:0;background:radial-gradient(700px 420px at 0 -8%,#ffe9dc 0,transparent 60%),radial-gradient(700px 460px at 100% 105%,#dff3e5 0,transparent 60%),var(--bg);background-attachment:fixed}
-[data-theme=dark] body{background:radial-gradient(700px 420px at 0 -8%,#2a2620 0,transparent 60%),radial-gradient(700px 460px at 100% 105%,#1a2c22 0,transparent 60%),var(--bg);background-attachment:fixed}
+body{letter-spacing:0;background:radial-gradient(700px 420px at 0 -8%,#f8f3dd 0,transparent 60%),radial-gradient(700px 460px at 100% 105%,#dbe0c2 0,transparent 60%),var(--bg);background-attachment:fixed}
+[data-theme=dark] body{background:radial-gradient(700px 420px at 0 -8%,#262818 0,transparent 60%),radial-gradient(700px 460px at 100% 105%,#262c1a 0,transparent 60%),var(--bg);background-attachment:fixed}
 h1,h2,h3,.f,.score-big,.brand,.tile h3,.btn.big{font-family:var(--hf);font-weight:600;letter-spacing:0}
 .ic{width:1.25em;height:1.25em;flex:none;display:inline-block;vertical-align:-.27em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ic .d{fill:currentColor;stroke:none;opacity:.22}
@@ -743,7 +745,7 @@ a.card:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tepi)}
 .btn.warn,.btn.warn:hover{box-shadow:0 4px 0 color-mix(in srgb,var(--warn) 35%,var(--tepi));color:var(--warn)}
 .btn.sm{min-height:38px;padding:6px 12px;border-radius:13px}
 .btn.ghost{background:transparent;box-shadow:none}
-.btn.putih{background:#fff;color:#215c3d;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn.putih{background:#fff;color:#394034;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .card .btn:not(.primary):not(.danger):not(.warn):not(.ghost):not(.putih){background:var(--dalam)}
 :where(a,button,summary,select,input):focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 
@@ -798,8 +800,7 @@ a.card:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tepi)}
 .kaki{margin:12px 2px 0;font-weight:700}.kaki b{font-family:var(--hf);font-weight:600;font-size:1.25rem;color:var(--primary)}
 .pmd .aw1{animation:awan 46s linear infinite alternate}.pmd .aw2{animation:awan 60s linear infinite alternate-reverse}
 @keyframes awan{from{transform:translateX(-30px)}to{transform:translateX(70px)}}
-.fokus,.card .fokus{border:0;border-radius:24px;background:#2f7d54;color:#fff;box-shadow:0 5px 0 #215c3d;padding:16px 18px;flex-wrap:nowrap}
-[data-theme=dark] .fokus{background:#28654a;box-shadow:0 5px 0 #0f2a1d}
+.fokus,.card .fokus{border:0;border-radius:24px;background:var(--baju);color:#fff;box-shadow:0 5px 0 var(--celana);padding:16px 18px;flex-wrap:nowrap}
 .fokus-ikon{font-size:1.9rem;line-height:1;color:#ffd873}
 .fokus-t{flex:1;min-width:0;display:grid;line-height:1.3}
 .fokus-t small{font-weight:800;font-size:.8rem}.fokus-t b{font-family:var(--hf);font-weight:600;font-size:1.12rem}.fokus-t span{font-size:.86rem}
@@ -1031,3 +1032,20 @@ a.tile:hover .tile-ikon{transform:none}
 .fh-topik.dibawa{position:relative;z-index:3;box-shadow:0 0 0 3px var(--primary),0 16px 26px -8px rgba(60,45,15,.45)}.dibawa .fh-seret{cursor:grabbing}
 @media (max-width:420px){.fh-jenis{margin:0 8px}.fh-jenis a{padding:0 8px;font-size:.8rem}.fh-jenis label{gap:9px}.fh-seret{width:34px}.fh-cek{width:40px}}
 @media (prefers-reduced-motion:reduce){.pmd *,.tile-lukis *{animation:none!important}}
+
+/* ---------- Hijau seragam: bilah atas dan layar masuk ---------- */
+.topbar{background:var(--baju);box-shadow:0 4px 0 var(--celana);backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand,.brand b{color:#fff}.brand b{color:#ffd873}
+img.logo{display:block;width:38px;height:38px;background:none;box-shadow:0 0 0 2px #b3bd8a;border-radius:10px}
+.nav a{color:#e9ecd9}.nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.nav a.active{background:#fff;color:#394034;box-shadow:0 3px 0 var(--celana)}
+.topbar .icon-btn{box-shadow:0 3px 0 var(--celana)}
+.topbar :focus-visible{outline-color:#ffd873}
+.masuk{overflow:hidden}
+.masuk-kepala{display:flex;align-items:center;gap:14px;margin:-24px -24px 18px;padding:20px 24px;background:var(--baju);color:#fff;border-radius:26px 26px 0 0;box-shadow:inset 0 -4px 0 #ffb52e}
+.masuk-kepala img{width:60px;height:60px;flex:none;border-radius:15px;box-shadow:0 0 0 2px #b3bd8a}
+.masuk-kepala h3{margin:0;font-size:1.3rem;color:#fff}.masuk-kepala p{margin:2px 0 0;font-size:.88rem;color:#e9ecd9}
+.masuk-in{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:2px solid var(--baju);background:var(--dalam);color:var(--text)}
+[data-theme=dark] .masuk-in{border-color:var(--primary-2)}
+.masuk-in.kode{letter-spacing:.3em;font-size:1.2rem;text-align:center}
+.page-hero:not([class*="b-T"]){background:var(--primary-soft)}
