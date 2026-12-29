@@ -110,6 +110,7 @@ function bentuk(g, o) {
     case 'triangle': jalur(poli(3, -90)); break; case 'diamond': jalur(poli(4, -90)); break; case 'pentagon': jalur(poli(5, -90)); break; case 'hexagon': jalur(poli(6, 0)); break; case 'heptagon': jalur(poli(7, -90)); break;
     case 'star': jalur([...Array(10)].map((_, i) => { const a = (-90 + i * 36) * Math.PI / 180, q = i % 2 ? z * .45 : z; return [Math.cos(a) * q, Math.sin(a) * q]; })); break;
     case 'semi': g.beginPath(); g.arc(0, 0, z, Math.PI, 2 * Math.PI); g.closePath(); break; case 'line': g.beginPath(); g.moveTo(0, -z); g.lineTo(0, z); break; case 'cross': g.beginPath(); g.moveTo(0, -z); g.lineTo(0, z); g.moveTo(-z, 0); g.lineTo(z, 0); break;
+    case 'net': g.beginPath(); o.p.forEach(q => g.rect(...q)); break;
     case 'arrow': g.beginPath(); g.moveTo(0, z); g.lineTo(0, -z); g.moveTo(-z * .55, -z * .45); g.lineTo(0, -z); g.lineTo(z * .55, -z * .45); break;
   } };
   g.save(); g.translate(o.x == null ? 50 : o.x, o.y == null ? 50 : o.y); g.rotate((o.r || 0) * Math.PI / 180); g.lineWidth = 4; g.lineJoin = g.lineCap = 'round'; g.strokeStyle = g.fillStyle = W.k;

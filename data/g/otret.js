@@ -41,6 +41,31 @@ O('num-persen', {
     ['Coret 48 dan 4', '[~48^12~ × 7]/[~4^1~] = 12 × 7 = *84*']] },
   jawab: [['28% × 50 = [28 × ~50^1~]/[~100^2~]', '= 28/2 = *14*'], ['> Naik 20% berarti menjadi 120%.', '120% = 6/5', '[6 × ~200^40~]/[~5^1~] = 6 × 40 = 240', '> Turun 20% berarti tersisa 80%.', '80% = 4/5', '[4 × ~240^48~]/[~5^1~] = 4 × 48 = *192*'], ['15% = 15/100 = 3/20', '> 3/20 bagian adalah 24. Cari 1/20 dulu.', '24/3 = 8', '8 × 20 = *160*']]
 });
+O('num-taksir', {
+  p: '19,8% × 502 + 3.987 ÷ 7,9', soal: 'Taksir 19,8% × 502 + 3.987 ÷ 7,9.',
+  langkah: [
+    ['Bulatkan ke angka terdekat', '> 19,8% jadi 20%, 502 jadi 500, 3.987 jadi 4.000, 7,9 jadi 8.', '20% × 500 + 4.000 ÷ 8'],
+    ['Persen jadi pecahan', '20% = 1/5', '[~500^100~]/[~5^1~] = 100'],
+    ['Kerjakan pembagian', '4.000 ÷ 8 = 500'],
+    ['Jumlahkan', '100 + 500 = *600*', '> Pilih opsi yang paling dekat dengan 600.']],
+  latih: { p: '33,2% × 897 + 41 × 4,9', soal: 'Taksir 33,2% × 897 + 41 × 4,9.', o: ['500', '320', '700', '1.100'], s: '33,2% hampir 1/3. Bulatkan 897 jadi 900, 41 jadi 40, dan 4,9 jadi 5.', langkah: [
+    ['Bulatkan ke angka terdekat', '> 33,2% jadi 1/3, 897 jadi 900, 41 jadi 40, 4,9 jadi 5.'],
+    ['Hitung tiap bagian', '[~900^300~]/[~3^1~] = 300', '40 × 5 = 200'],
+    ['Jumlahkan', '300 + 200 = *500*']] },
+  jawab: [['> 24,9% jadi 1/4, 804 jadi 800.', '[~800^200~]/[~4^1~] = *200*'], ['> 5.982 jadi 6.000, 29,7 jadi 30, 151 jadi 150.', '6.000 ÷ 30 = 200', '200 + 150 = *350*'], ['7 < 7,1 | 3 < 3,1', '> Kedua angka diperkecil, jadi 21 terlalu kecil.', '7,1 × 3,1 = 22,01', '*Lebih dari 21*']]
+});
+O('num-setara', {
+  p: '15 × 36', soal: 'Ubah 15 × 36 ke bentuk yang lebih mudah.',
+  langkah: [
+    ['Satu dikali, satu dibagi', '15 × 2 = 30 | 36 ÷ 2 = 18', '> Dikali 2 lalu dibagi 2, jadi nilainya tidak berubah.'],
+    ['Tulis bentuk barunya', '15 × 36 = 30 × 18'],
+    ['Hitung', '30 × 18 = *540*']],
+  latih: { p: '35 × 48', soal: 'Bentuk mana yang sama dengan 35 × 48?', o: ['70 × 24', '70 × 96', '35 × 24', '17,5 × 24'], s: '35 dikali 2, jadi 48 harus dibagi 2.', langkah: [
+    ['Satu dikali, satu dibagi', '35 × 2 = 70 | 48 ÷ 2 = 24'],
+    ['Tulis bentuk barunya', '35 × 48 = 70 × 24', '*70 × 24*'],
+    ['Cek hasilnya', '70 × 24 = 1.680 | 35 × 48 = 1.680']] },
+  jawab: [['12,5 × 8 = 100 | 64 ÷ 8 = 8', '12,5 × 64 = 100 × 8', '*100 × 8*'], ['0,36 × 100 = 36 | 0,09 × 100 = 9', '0,36 ÷ 0,09 = 36 ÷ 9', '*36 ÷ 9*'], ['99 = 100 − 1', '37 × 99 = 37 × 100 − 37', '*37 × 100 − 37*']]
+});
 O('num-statistik', {
   p: '6 7 8 9|3_orang 5_orang 8_orang 4_orang', soal: 'Nilai 6 didapat 3 orang, nilai 7 didapat 5 orang, nilai 8 didapat 8 orang, dan nilai 9 didapat 4 orang. Berapa rata-ratanya?',
   langkah: [
@@ -282,5 +307,16 @@ O('cer-untung', {
     ['Cari satu bagian', 'bagi 276 23', '276.000/23 = 12.000'],
     ['Kali 20', '12.000 × 20 = *240.000*']] },
   jawab: [['[6 × ~2.000.000^20.000~]/[~100^1~] = 120.000', '9/12 = 3/4', '[3 × ~120.000^30.000~]/[~4^1~] = *90.000*'], ['100% − 10% = 90% = 9/10', '> 9 bagian adalah 90.000. Modal adalah 10 bagian.', '90.000/9 = 10.000', '10.000 × 10 = *100.000*'], ['3 − 2 = 1', '> Gratis 1 dari 3 barang, yaitu 1/3.', 'bagi 100 3', '*33%*']]
+});
+O('cer-optimasi', {
+  p: '23 kotak: paket isi 5 atau satuan', soal: 'Butuh 23 kotak. Paket isi 5 harganya Rp18.000, satuan Rp4.000. Berapa biaya termurah?',
+  langkah: [
+    ['Bandingkan harga satuan', '18.000 ÷ 5 = 3.600', '3.600 < 4.000', '> Paket lebih murah, jadi ambil paket sebanyak mungkin.'],
+    ['Paket dulu, sisanya satuan', '4 × 5 = 20 | 23 − 20 = 3', '4 × 18.000 = 72.000 | 3 × 4.000 = 12.000', '72.000 + 12.000 = 84.000'],
+    ['Bandingkan dengan paket semua', '5 × 18.000 = 90.000', '84.000 < 90.000', '> Yang termurah Rp84.000.', '*84.000*']],
+  latih: { p: '17 kotak: paket isi 5 atau satuan', soal: 'Butuh 17 kotak. Paket isi 5 harganya Rp18.000, satuan Rp4.000. Berapa biaya termurah?', o: ['Rp62.000', 'Rp72.000', 'Rp68.000', 'Rp54.000'], s: 'Ambil 3 paket, lalu tambah 2 satuan. Bandingkan dengan 4 paket.', langkah: [
+    ['Paket dulu, sisanya satuan', '3 × 5 = 15 | 17 − 15 = 2', '3 × 18.000 = 54.000 | 2 × 4.000 = 8.000', '54.000 + 8.000 = 62.000'],
+    ['Bandingkan dengan paket semua', '4 × 18.000 = 72.000', '62.000 < 72.000', '*62.000*']] },
+  jawab: [['tabel Besar & Kecil & Muat & Biaya ; 0 & 4 & 16 & 720.000 ; 1 & 2 & 14 & 660.000 ; 2 & 1 & 16 & 780.000 ; 3 & 0 & 18 & 900.000', '300.000 + 2 × 180.000 = *660.000*'], ['tabel R & 1 & 1 ; 1 & 0 & 1 ; 1 & 1 & 2', '> Titik tutup diisi 0. Titik lain = atas + kiri.', '1 + 1 = *2*'], ['3 × 4 = *12*']]
 });
 }

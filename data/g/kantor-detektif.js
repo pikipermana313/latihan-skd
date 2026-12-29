@@ -199,6 +199,27 @@ GM.logika('detektif', I, 'ind-prediksi', 'Prediksi dan keputusan berdasar data',
   ringkas: [['hari30', 'Cari <b>pola berulang</b>'], ['#±95', 'Perkiraan, <b>bukan angka pasti</b>'], ['timbang', 'Tindakan <b>sebanding</b> dengan data'], ['cari', 'Selalu <b>pantau</b> hasilnya']]
 });
 
+GM.logika('detektif', I, 'ind-argumen', 'Memperkuat dan memperlemah argumen', {
+  buka: 'Di sidang, bukti baru bisa <b>menguatkan</b> atau <b>meruntuhkan</b> dugaan. Kita belajar membedakannya.',
+  kenali: [['catat', 'Alasan', '<b>Data atau fakta</b> yang dipakai pembicara.', 'papan'], ['bicara', 'Simpulan', 'Hal yang <b>ingin dibuktikan</b>. Sering diawali kata “jadi”.'], ['rantai', 'Memperkuat', 'Membuat hubungan alasan dan simpulan <b>makin meyakinkan</b>.'], ['palu', 'Memperlemah', 'Menunjukkan <b>penyebab lain</b> atau contoh yang berlawanan.'], ['larang', 'Tidak berkaitan', 'Topiknya mirip, tetapi <b>tidak menyentuh simpulan</b>.']],
+  kotak: { kuat: ['Memperkuat', 'Kuat', W.g], lemah: ['Memperlemah', 'Lemah', W.r], lepas: ['Tidak berkaitan', 'Lepas', W.b] },
+  contoh: { soal: 'Kecelakaan turun setelah lampu jalan dipasang. Jadi, lampu membuat jalan lebih aman.', tahap: [
+    [[T('Kecelakaan turun setelah|lampu jalan dipasang', 'b'), T('Jadi, lampu membuat|jalan aman', 'y')], 'Pisahkan dulu: biru <b>alasan</b>, kuning <b>simpulan</b>.'],
+    [[T('Jadi, lampu membuat|jalan aman', 'y'), T('Di jalan tanpa lampu baru,|kecelakaan tidak turun', 'g')], '<b>Memperkuat</b>: yang membedakan kedua jalan itu memang lampunya.'],
+    [[T('Jadi, lampu membuat|jalan aman', 'y'), T('Pada bulan yang sama,|polisi mulai berjaga di sana', 'r')], '<b>Memperlemah</b>: ada penyebab lain, yaitu penjagaan polisi.'],
+    [[T('Jadi, lampu membuat|jalan aman', 'y'), T('Lampu itu buatan dalam negeri', 'u')], '<b>Tidak berkaitan</b>: asal lampu tidak ada hubungannya dengan kecelakaan.']] },
+  bersama: { soal: 'Penjualan kantin naik setelah ada menu baru. Jadi, menu baru menarik pembeli.', tahap: [
+    { v: T('Penjualan naik setelah ada menu baru.|Jadi, menu baru menarik pembeli.', 'b'), q: 'Mana simpulannya?', p: 'Cari kata “jadi”.', o: ['Menu baru menarik pembeli', 'Penjualan kantin naik', 'Kantin punya menu baru'], vb: [T('Penjualan naik', 'b'), T('Jadi, menu baru|menarik pembeli', 'y')], j: 'Yang ingin dibuktikan: <b>menu baru menarik pembeli</b>.' },
+    { v: [T('Penjualan naik', 'b'), T('Jadi, menu baru|menarik pembeli', 'y')], q: 'Fakta mana yang memperkuat?', p: 'Cari yang menghubungkan kenaikan dengan menu baru.', o: ['Sebagian besar pembeli memesan menu baru', 'Kantin buka pukul 07.00', 'Harga menu lama tidak berubah'], j: 'Kenaikannya memang <b>berasal dari menu baru</b>.' },
+    { v: [T('Penjualan naik', 'b'), T('Jadi, menu baru|menarik pembeli', 'y')], q: 'Fakta mana yang memperlemah?', p: 'Cari penyebab lain.', o: ['Kantin sebelah tutup pada pekan yang sama', 'Menu baru dimasak setiap pagi', 'Banyak pembeli memuji menu baru'], j: 'Pembeli bisa datang karena <b>kantin sebelah tutup</b>, bukan karena menu.' }] },
+  main: [{ t: 'pilah', berdiri: [-.6, .5], judul: 'Pilah buktinya', tanya: 'Simpulan: pelatihan membuat pegawai bekerja lebih cepat. Bukti ini …', tempat: { kuat: 'Memperkuat', lemah: 'Memperlemah', lepas: 'Tidak berkaitan' }, butir: [
+    ['kertas', 'grafik', 'Pegawai yang tidak ikut pelatihan tetap lambat', 'kuat', 'Pembandingnya jelas: yang berbeda hanya <b>pelatihannya</b>.'], ['kertas', 'layar', 'Komputer kantor diganti pada minggu yang sama', 'lemah', 'Ada <b>penyebab lain</b>.'], ['kertas', 'gedung', 'Pelatihan diadakan di lantai dua', 'lepas', 'Tempatnya <b>tidak berpengaruh</b> pada simpulan.'], ['kertas', 'jam', 'Kantor cabang juga lebih cepat setelah pelatihan serupa', 'kuat', 'Hasilnya <b>berulang</b> di tempat lain.']] }],
+  sendiri: [
+    { v: [T('Siswa yang sarapan nilainya|lebih tinggi', 'b'), T('Jadi, sarapan|menaikkan nilai', 'y')], q: 'Mana yang paling memperlemah simpulan itu?', o: ['Siswa yang sarapan juga belajar lebih lama', 'Sarapan mereka biasanya nasi', 'Nilai diambil dari ujian akhir', 'Siswa yang mulai sarapan nilainya naik'], s: 'Cari penyebab lain dari nilai tinggi.', vb: [T('Belajar lebih lama', 'r'), T('Nilai lebih tinggi', 'b')], j: 'Nilainya bisa naik karena <b>belajar lebih lama</b>.' },
+    { v: [T('Sampah berkurang setelah|warga diberi tempat pilah', 'b'), T('Jadi, tempat pilah|mengurangi sampah', 'y')], q: 'Mana yang paling memperkuat simpulan itu?', o: ['Di RT tanpa tempat pilah, sampah tidak berkurang', 'Tempat pilah berwarna hijau dan kuning', 'Banyak warga sedang mudik pada bulan itu', 'Warga pernah meminta tempat pilah'], s: 'Cari pembanding yang keadaannya sama.', vb: [T('Ada tempat pilah: berkurang', 'g'), T('Tanpa tempat pilah: tetap', 'r')], j: 'Ada <b>pembanding</b>. “Warga mudik” justru memperlemah.' }],
+  ringkas: [['bicara', 'Temukan <b>simpulannya</b> dulu'], ['rantai', 'Kuat: ada <b>pembanding</b> atau <b>berulang</b>'], ['palu', 'Lemah: ada <b>penyebab lain</b>'], ['larang', 'Topik mirip <b>belum tentu</b> berkaitan']]
+});
+
 /* ---------- Analogi kata ---------- */
 GM.logika('detektif', K, 'ak-makna', 'Analogi: sinonim, antonim, dan tingkat', {
   buka: 'Sandi kali ini berupa pasangan kata. Kuncinya satu: <b>buat kalimat penghubung</b>.',
@@ -217,7 +238,8 @@ GM.logika('detektif', K, 'ak-makna', 'Analogi: sinonim, antonim, dan tingkat', {
   sendiri: [
     { v: [R('b:Besar : b:Raksasa'), R('g:Dingin : ?')], q: 'Kata yang tepat?', o: ['Beku', 'Panas', 'Sejuk', 'Hangat'], s: 'Raksasa lebih kuat daripada besar.', vb: [R('b:Besar : b:Raksasa'), R('g:Dingin : r:Beku')], j: 'Hubungannya <b>tingkat</b>. Beku lebih kuat daripada dingin, sedangkan sejuk lebih lemah.' },
     { v: R('b:Pandai : b:Pintar'), q: 'Pasangan yang hubungannya sama?', o: ['Bohong : Dusta', 'Pandai : Bodoh', 'Sakit : Sembuh', 'Guru : Murid'], s: 'Pandai dan pintar bersinonim.', vb: [R('b:Pandai : b:Pintar'), R('g:Bohong : g:Dusta')], j: 'Bohong dan dusta juga <b>sinonim</b>.' },
-    { v: R('b:Kemarau : b:Kekeringan'), q: 'Kemarau dapat menyebabkan kekeringan. Pasangan yang sama?', o: ['Hujan deras : Banjir', ['Banjir : Hujan deras', 'Hubungannya benar, tetapi <b>urutannya terbalik</b>.'], 'Kering : Basah', 'Musim : Cuaca'], s: 'Sebab dulu, baru akibat.', j: '<b>Sebab : akibat</b>, dan urutannya tidak boleh terbalik.' }],
+    { v: R('b:Kemarau : b:Kekeringan'), q: 'Kemarau dapat menyebabkan kekeringan. Pasangan yang sama?', o: ['Hujan deras : Banjir', ['Banjir : Hujan deras', 'Hubungannya benar, tetapi <b>urutannya terbalik</b>.'], 'Kering : Basah', 'Musim : Cuaca'], s: 'Sebab dulu, baru akibat.', j: '<b>Sebab : akibat</b>, dan urutannya tidak boleh terbalik.' },
+    { v: [T('Suka menjadi cinta|bila makin kuat', 'b'), T('… menjadi …|bila makin kuat', 'g')], q: 'Soalnya kini berupa kalimat. Pasangan yang tepat?', o: ['takut ; ngeri', ['ngeri ; takut', 'Hubungannya benar, tetapi <b>urutannya terbalik</b>.'], 'takut ; berani', 'pandai ; pintar'], s: 'Kata kedua harus lebih kuat daripada kata pertama.', vb: [T('Suka menjadi cinta', 'b'), T('Takut menjadi ngeri', 'g')], j: 'Hubungannya <b>tingkat</b>. Caranya sama, hanya bentuk soalnya yang berupa kalimat.' }],
   ringkas: [['bicara', 'Buat <b>kalimat penghubung</b>'], ['#A : B', 'Pakai kalimat <b>sama persis</b>'], ['jalur', 'Tingkat = <b>lebih kuat</b>'], ['putar', 'Jaga <b>urutannya</b>']]
 });
 
@@ -238,7 +260,8 @@ GM.logika('detektif', K, 'ak-fungsi', 'Analogi: fungsi, alat, dan pelaku', {
   sendiri: [
     { v: R('b:Jam : b:Waktu'), q: 'Jam dipakai untuk mengukur waktu. Pasangan yang sama?', o: ['Meteran : Panjang', 'Waktu : Jam', 'Pensil : Kertas', 'Penjahit : Baju'], s: 'Cari alat ukur dan yang diukur.', vb: [R('b:Jam : b:Waktu'), R('g:Meteran : g:Panjang')], j: 'Meteran <b>mengukur</b> panjang.' },
     { v: [R('b:Koki : b:Dapur'), R('g:Pilot : ?')], q: 'Kata yang tepat?', o: ['Kokpit', 'Pesawat tempur', 'Penumpang', 'Terbang'], s: 'Dapur adalah ruang kerja koki.', vb: [R('b:Koki : b:Dapur'), R('g:Pilot : r:Kokpit')], j: 'Ruang kerja pilot adalah <b>kokpit</b>.' },
-    { v: R('b:Gergaji : b:Kayu'), q: 'Gergaji memotong kayu. Pasangan yang hubungannya paling mirip?', o: ['Gunting : Kain', 'Palu : Paku', 'Kayu : Meja', 'Tukang : Gergaji'], s: 'Perjelas kalimatnya: A dipakai untuk memotong B.', vb: [R('b:Gergaji : b:Kayu'), R('g:Gunting : g:Kain')], j: 'Palu <b>memukul</b> paku, sedangkan gunting <b>memotong</b> kain.' }],
+    { v: R('b:Gergaji : b:Kayu'), q: 'Gergaji memotong kayu. Pasangan yang hubungannya paling mirip?', o: ['Gunting : Kain', 'Palu : Paku', 'Kayu : Meja', 'Tukang : Gergaji'], s: 'Perjelas kalimatnya: A dipakai untuk memotong B.', vb: [R('b:Gergaji : b:Kayu'), R('g:Gunting : g:Kain')], j: 'Palu <b>memukul</b> paku, sedangkan gunting <b>memotong</b> kain.' },
+    { v: R('b:Petani : b:Cangkul : b:Sawah'), q: 'Sekarang tiga kata. Pasangan yang hubungannya sama?', o: ['Koki : Wajan : Dapur', ['Koki : Dapur : Wajan', 'Kata-katanya benar, tetapi <b>urutannya tertukar</b>.'], 'Guru : Murid : Sekolah', 'Penulis : Buku : Perpustakaan'], s: 'Pelaku, lalu alatnya, lalu tempat kerjanya.', vb: [R('b:Petani : b:Cangkul : b:Sawah'), R('g:Koki : g:Wajan : g:Dapur', { i: 'p' })], j: '<b>Pelaku : alat : tempat kerja</b>. Murid dan buku bukan alat.' }],
   ringkas: [['palu', 'Alat: <b>dipakai untuk</b>'], ['orang', 'Pelaku: <b>menghasilkan</b>'], ['toko', 'Tempat: <b>bekerja di</b>'], ['cari', 'Dua cocok? <b>Perjelas kalimat</b>']]
 });
 
@@ -259,7 +282,8 @@ GM.logika('detektif', K, 'ak-bagian', 'Analogi: bagian, tempat, dan asal', {
   sendiri: [
     { v: [R('b:Jepang : b:Tokyo'), R('g:Thailand : ?')], q: 'Kata yang tepat?', o: ['Bangkok', 'Manila', 'Hanoi', 'Phuket'], s: 'Tokyo adalah ibu kota Jepang.', vb: [R('b:Jepang : b:Tokyo'), R('g:Thailand : r:Bangkok')], j: 'Ibu kota Thailand adalah <b>Bangkok</b>.' },
     { v: R('b:Susu : b:Sapi'), q: 'Susu berasal dari sapi. Pasangan yang sama?', o: ['Telur : Ayam', 'Ayam : Telur', 'Sapi : Rumput', 'Susu : Gelas'], s: 'Hasil dulu, lalu asalnya.', vb: [R('b:Susu : b:Sapi'), R('g:Telur : g:Ayam')], j: 'Telur <b>berasal dari</b> ayam. “Ayam : Telur” terbalik.' },
-    { v: R('b:Ikan : b:Akuarium'), q: 'Ikan dipelihara di akuarium. Pasangan yang sama?', o: ['Burung : Sangkar', 'Burung : Sayap', 'Sangkar : Burung', 'Ikan : Sungai'], s: 'Tempat memelihara hewan.', vb: [R('b:Ikan : b:Akuarium'), R('g:Burung : g:Sangkar')], j: 'Burung <b>dipelihara di</b> sangkar.' }],
+    { v: R('b:Ikan : b:Akuarium'), q: 'Ikan dipelihara di akuarium. Pasangan yang sama?', o: ['Burung : Sangkar', 'Burung : Sayap', 'Sangkar : Burung', 'Ikan : Sungai'], s: 'Tempat memelihara hewan.', vb: [R('b:Ikan : b:Akuarium'), R('g:Burung : g:Sangkar')], j: 'Burung <b>dipelihara di</b> sangkar.' },
+    { v: [T('Buku terdiri atas halaman', 'b'), T('… terdiri atas …', 'g')], q: 'Pasangan yang melengkapi kalimat kedua?', o: ['kalimat ; kata', ['kata ; kalimat', 'Terbalik. Kalimat yang <b>tersusun dari</b> kata.'], 'penulis ; buku', 'rak ; perpustakaan'], s: 'Keseluruhan dulu, baru bagiannya.', vb: [T('Buku terdiri atas halaman', 'b'), T('Kalimat terdiri atas kata', 'g')], j: '<b>Keseluruhan : bagian</b>. Perhatikan urutannya dalam kalimat.' }],
   ringkas: [['mobil', '<b>Bagian dari</b>'], ['parsel', '<b>Disimpan di</b>'], ['tanaman', '<b>Berasal dari</b>'], ['putar', 'Awas <b>urutan terbalik</b>']]
 });
 }

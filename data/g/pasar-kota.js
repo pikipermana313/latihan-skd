@@ -139,4 +139,26 @@ GM.logika('pasar', H, 'cer-untung', 'Untung, rugi, diskon, dan bunga', {
     { v: O('b:Bayar b:Bayar g:Gratis'), q: 'Promo “beli 2 gratis 1”. Setara dengan diskon sekitar …', o: ['33%', '50%', '30%', '25%'], s: 'Dapat 3 barang, membayar 2.', vb: R('g:1 ÷ 3 = y:33%'), j: '1 dari 3 barang gratis: <b>sekitar 33%</b>.' }],
   ringkas: [['koin', 'Modal = <b>100%</b>'], ['#÷ modal', 'Persen untung dibagi <b>modal</b>'], ['#0,8 × 0,9', 'Diskon bertingkat <b>dikalikan</b>'], ['hari30', 'Bunga: perhatikan <b>berapa bulan</b>']]
 });
+
+{
+const kota = (...b) => TB(b), x = 'u:_';
+GM.logika('pasar', H, 'cer-optimasi', 'Optimasi biaya dan hitung rute', {
+  buka: 'Pembeli cerdas membandingkan dulu. Hari ini kita cari <b>belanja termurah</b> dan <b>menghitung banyak rute</b>.',
+  kenali: [['timbang', 'Optimasi', 'Mencari pilihan <b>paling hemat</b> yang tetap memenuhi syarat.'], ['#Rp/isi', 'Harga satuan', 'Harga paket <b>dibagi isinya</b>. Pakai untuk membandingkan.'], ['kado', 'Gabungan', 'Yang termurah sering <b>campuran</b> paket dan satuan, bukan satu jenis saja.'], ['peta', 'Rute', 'Satu cara <b>dari awal sampai tujuan</b>.'], ['#1+2=3', 'Angka titik', 'Banyak rute ke sebuah titik = <b>jumlah rute dari titik sebelumnya</b>.']],
+  contoh: { soal: 'Butuh 10 buku. Paket isi 4 harganya Rp10.000, satuan Rp3.000. Berapa biaya termurah?', tahap: [
+    [TB(['Pilihan|Isi|Harga', 'Paket|4|10.000', 'Satuan|1|3.000'], { h: 1, k: 1 }), 'Harga satuan dalam paket: 10.000 ÷ 4 = <b>2.500</b>. Lebih murah daripada 3.000.'],
+    [TB(['Cara|Isi|Biaya', '10_satuan|10|30.000', '3_paket|12|30.000'], { h: 1, k: 1 }), 'Semua satuan: 30.000. Tiga paket juga 30.000, malah <b>lebih 2 buku</b>.'],
+    [TB(['Cara|Isi|Biaya', '10_satuan|10|30.000', '3_paket|12|30.000', '2_paket_+_2|10|?'], { h: 1, k: 1 }), 'Coba <b>campuran</b>: 2 paket (8 buku) ditambah 2 satuan.'],
+    [TB(['Cara|Isi|Biaya', '10_satuan|10|30.000', '3_paket|12|30.000', '2_paket_+_2|10|y:26.000'], { h: 1, k: 1 }), '20.000 + 6.000 = <b>Rp26.000</b>. Ini yang termurah.']] },
+  bersama: { soal: 'Dari rumah (R) ke pasar di pojok kanan bawah. Jalan hanya boleh ke kanan atau ke bawah. Ada berapa rute?', tahap: [
+    { v: kota('g:R|1|1', `1|?|${x}`, `1|${x}|${x}`), q: 'Titik di tepi hanya punya 1 rute. Berapa rute ke titik tengah?', p: 'Bisa datang dari atas (1 rute) atau dari kiri (1 rute).', o: ['2', '1', '3', '4'], vb: kota('g:R|1|1', `1|y:2|${x}`, `1|${x}|${x}`), j: 'Dari atas 1, dari kiri 1. Jumlahnya <b>2</b>.' },
+    { v: kota('g:R|1|1', '1|y:2|?', `1|${x}|${x}`), q: 'Berapa rute ke titik di kanan tengah?', p: 'Jumlahkan angka di atas dan di kirinya.', o: ['3', '2', '4', '1'], vb: kota('g:R|1|1', '1|y:2|y:3', `1|${x}|${x}`), j: 'Atas 1, kiri 2: 1 + 2 = <b>3</b>.' },
+    { v: kota('g:R|1|1', '1|2|y:3', '1|y:3|?'), q: 'Jadi, berapa rute ke pasar?', p: 'Atas 3 dan kiri 3.', o: ['6', '9', '3', '5'], vb: kota('g:R|1|1', '1|2|3', '1|3|y:6'), j: '3 + 3 = <b>6 rute</b>.' }] },
+  sendiri: [
+    { v: TB(['Mobil|Muat|Sewa', 'Besar|6|300.000', 'Kecil|4|180.000'], { h: 1, k: 1 }), q: 'Rombongan 14 orang menyewa mobil. Berapa biaya termurah?', o: [['Rp660.000'], ['Rp720.000', 'Itu 4 mobil kecil, masih ada <b>2 kursi kosong</b>.'], 'Rp780.000', 'Rp900.000'], s: 'Cari campuran yang kursinya pas 14.', vb: TB(['Besar|Kecil|Muat|Biaya', '0|4|16|720.000', '1|2|14|y:660.000', '2|1|16|780.000'], { h: 1 }), j: '1 besar + 2 kecil = 300.000 + 360.000 = <b>Rp660.000</b>.' },
+    { v: kota('g:R|1|1', '1|k:X|?', '1|?|?'), q: 'Titik tengah ditutup. Berapa rute dari R ke pojok kanan bawah, hanya ke kanan atau ke bawah?', o: ['2', '6', '4', '3'], s: 'Titik yang ditutup bernilai 0.', vb: kota('g:R|1|1', '1|k:X|1', '1|1|y:2'), j: 'Kanan tengah 1 + 0 = 1. Bawah tengah 0 + 1 = 1. Jadi 1 + 1 = <b>2 rute</b>.' },
+    { v: R('b:Desa → 3_jalan → g:Kota → 4_jalan → r:Pantai'), q: 'Dari Desa ke Kota ada 3 jalan. Dari Kota ke Pantai ada 4 jalan. Berapa rute dari Desa ke Pantai lewat Kota?', o: [['12'], ['7', 'Jalannya dipakai <b>berurutan</b>, jadi dikalikan.'], '24', '9'], s: 'Tiap jalan pertama bisa disambung 4 jalan kedua.', vb: R('3 × 4 = y:12'), j: '3 × 4 = <b>12 rute</b>.' }],
+  ringkas: [['timbang', 'Bandingkan <b>harga satuan</b>'], ['kado', 'Coba <b>campuran</b> yang pas'], ['peta', 'Angka titik = <b>atas + kiri</b>'], ['#3 × 4', 'Jalan berurutan <b>dikalikan</b>']]
+});
+}
 }

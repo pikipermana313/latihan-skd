@@ -114,10 +114,13 @@ GM.logika('galeri', A, 'fa-bentuk', 'Analogi gambar: bentuk dan isian', {
 
 {
 const n = (s, k) => [f(s, { z: 42 }), ...titik(k, 15, 5, s === 'triangle' ? 58 : 50)], kanan = { 0: [78, 50], 90: [50, 78], 180: [22, 50], 270: [50, 22] }, p = (r, balik) => [f('arrow', { r }), { s: 'circle', z: 9, f: 1, x: kanan[balik ? (r + 180) % 360 : r][0], y: kanan[balik ? (r + 180) % 360 : r][1] }], d = (x, y) => [f(x, { z: 40 }), f(y, { z: 15 })];
+/* jaring-jaring: daftar petak [kolom, baris], sisi u, ditaruh di tengah sel */
+const jar = (...p) => { const u = 21, a = Math.max(...p.map(q => q[0])) + 1, t = Math.max(...p.map(q => q[1])) + 1; return [{ s: 'net', p: p.map(([x, y]) => [(x - a / 2) * u, (y - t / 2) * u, u, u]) }]; }, deret4 = [[0, 1], [1, 1], [2, 1], [3, 1]];
+const l5 = [jar([0, 0], ...deret4, [0, 2]), jar([1, 0], ...deret4, [2, 2]), jar([0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [3, 2]), jar([0, 0], ...deret4, [2, 0]), jar([0, 0], ...deret4, [3, 2])];
 const l1 = [n('triangle', 3), n('square', 4), n('pentagon', 5), n('hexagon', 5), n('diamond', 4)], l2 = [p(0), p(90), p(180), p(90, 1), p(270)], l3 = ['square', 'hexagon', 'diamond', 'pentagon', 'hexagon'].map((s, i) => f(s, { r: i === 4 ? 90 : 0 })), l4 = [d('circle', 'circle'), d('square', 'square'), d('triangle', 'triangle'), d('pentagon', 'circle'), d('hexagon', 'hexagon')], G = i => ['Gambar ' + i, ...[1, 2, 3, 4, 5].filter(x => x !== i).map(x => 'Gambar ' + x)];
 GM.logika('galeri', A, 'fa-beda', 'Ketidaksamaan (cari yang berbeda)', {
   buka: 'Satu dari lima lukisan ini <b>palsu</b>. Empat lainnya mengikuti aturan yang sama.',
-  kenali: [['gambar', 'Ketidaksamaan', 'Mencari <b>satu gambar yang berbeda</b> dari empat lainnya.'], ['catat', 'Aturan bersama', 'Sifat yang <b>dimiliki empat gambar</b>. Cari ini dulu.'], ['cari', 'Unsur kecil', 'Pembedanya sering <b>titik, arah, atau jumlah</b>, bukan bentuk besarnya.']],
+  kenali: [['gambar', 'Ketidaksamaan', 'Mencari <b>satu gambar yang berbeda</b> dari empat lainnya.'], ['catat', 'Aturan bersama', 'Sifat yang <b>dimiliki empat gambar</b>. Cari ini dulu.'], ['cari', 'Unsur kecil', 'Pembedanya sering <b>titik, arah, atau jumlah</b>, bukan bentuk besarnya.'], ['kado', 'Jaring-jaring', 'Kubus yang <b>dibuka rata</b>. Enam petaknya harus menutup enam sisi yang berbeda.']],
   contoh: { soal: 'Gambar mana yang berbeda?', tahap: [
     [GS(l1, '1 2 3 4 5'), 'Bentuk luarnya memang berbeda-beda. Itu <b>belum tentu</b> aturannya.'],
     [[GS(l1, '1 2 3 4 5'), TB(['Gambar|1|2|3|4|5', 'Sisi|3|4|5|6|4', 'Titik|3|4|5|5|4'], { h: 1, k: 1 })], '<b>Hitung</b> sisi dan titiknya, lalu tulis.'],
@@ -127,7 +130,8 @@ GM.logika('galeri', A, 'fa-beda', 'Ketidaksamaan (cari yang berbeda)', {
     { v: GS(l2, '1 2 3 4 5'), q: 'Gambar mana yang titiknya di kiri panah?', p: 'Bandingkan gambar 2 dan 4. Panahnya sama-sama ke kanan.', o: G(4), vb: GS(l2, '1 2 3 r:4 5'), j: 'Gambar <b>4</b>. Panah ke kanan, tetapi titiknya di atas, yaitu di kirinya.' }] },
   sendiri: [
     { v: GS(l3, '1 2 3 4 5'), q: 'Gambar mana yang berbeda?', o: G(4), s: 'Hitung sisinya. Genap atau ganjil?', vb: GS(l3, '4 6 4 r:5 6'), j: 'Empat gambar bersisi <b>genap</b>. Gambar 4 bersisi 5.' },
-    { v: GS(l4, '1 2 3 4 5'), q: 'Gambar mana yang berbeda?', o: G(4), s: 'Bandingkan bentuk luar dan dalam.', vb: GS(l4, '1 2 3 r:4 5'), j: 'Empat gambar punya bentuk luar dan dalam <b>sama</b>. Gambar 4 tidak.' }],
+    { v: GS(l4, '1 2 3 4 5'), q: 'Gambar mana yang berbeda?', o: G(4), s: 'Bandingkan bentuk luar dan dalam.', vb: GS(l4, '1 2 3 r:4 5'), j: 'Empat gambar punya bentuk luar dan dalam <b>sama</b>. Gambar 4 tidak.' },
+    { v: GS(l5, '1 2 3 4 5'), q: 'Empat gambar dapat dilipat menjadi kubus. Gambar mana yang tidak?', o: G(4), s: 'Deret 4 petak menjadi dinding. Tutup dan alasnya harus di sisi yang berlawanan.', vb: GS(l5, '1 2 3 r:4 5'), j: 'Pada gambar 4, dua petak ada di <b>sisi yang sama</b>. Tutupnya dobel, alasnya terbuka.' }],
   ringkas: [['catat', 'Cari aturan <b>empat gambar</b>'], ['#3 4 5', '<b>Hitung</b> sisi dan titik'], ['putar', 'Cek <b>arah</b> dan letak'], ['cari', 'Perhatikan <b>unsur kecil</b>']]
 });
 }
@@ -174,6 +178,30 @@ GM.logika('galeri', M, 'fm-gerak', 'Matriks: rotasi dan pergeseran', {
     { v: G9(m3), q: 'Gambar di kotak kosong?', o: [g(d(2, 2)), g(d(1, 2)), g(d(2, 1)), g(d(0, 2))], s: 'Ke kanan bergeser kanan. Ke bawah bergeser turun.', vb: G9(isi(m3, d(2, 2)), [8]), j: 'Titik berada di <b>pojok kanan bawah</b>.' },
     { v: G9(m4), q: 'Gambar di kotak kosong?', o: [g(t(2, 2)), g(t(1, 2)), g(t(2, 0)), g(t(2, 1))], s: 'Arah berubah menurut kolom. Isian berubah menurut baris.', vb: G9(isi(m4, t(2, 2)), [8]), j: 'Kolom 3 <b>terbalik</b> dan baris 3 <b>penuh</b>.' }],
   ringkas: [['#→', 'Ukur gerak <b>ke kanan</b>'], ['#↓', 'Ukur gerak <b>ke bawah</b>'], ['timbang', 'Jawaban harus cocok <b>dua arah</b>'], ['putar', 'Arah baris dan kolom <b>boleh beda</b>']]
+});
+}
+
+{
+const di = (n, f) => ({ s: 'square', z: 12, f, x: 22 + 28 * ((n - 1) % 3), y: 22 + 28 * ((n - 1) / 3 | 0) }), k = (...n) => n.map(i => di(i, 1)), w = (h, p) => [...h.map(i => di(i, 1)), ...p.map(i => di(i, 0))];
+const m1 = [k(1, 3, 5), k(5, 9), k(1, 3, 9), k(2, 4), k(4, 8), k(2, 8), k(3, 6, 7), k(1, 6), null], m2 = [w([1, 4], [2]), w([3, 6], [2]), w([2], [3, 6]), w([7], [4, 8]), w([9], [6, 8]), w([6, 8], [9]), w([1, 5], [7]), w([3, 5], [9]), null];
+const m3 = [k(1, 5), k(5, 9), k(1, 5, 9), k(3), k(3, 7), k(3, 7), k(2, 8), k(4, 8), null], m4 = [k(1, 5, 9), k(3, 5, 9), k(5, 9), k(2, 4, 6), k(4, 7), k(4), k(1, 6, 7, 8), k(3, 6, 8), null];
+GM.logika('galeri', M, 'fm-gabung', 'Matriks: gabung, hilang, dan cermin', {
+  buka: 'Di ruang ini, lukisan ketiga <b>lahir dari dua lukisan sebelumnya</b>. Cari tahu caranya.',
+  kenali: [['#A + B', 'Gabung', 'Gambar 1 dan 2 <b>ditumpuk</b> menjadi gambar 3.'], ['#sama|hilang', 'Sama hilang', 'Kotak yang ada di <b>kedua gambar</b> dihapus.'], ['venn', 'Irisan', 'Hanya kotak yang ada di <b>kedua gambar</b> yang tersisa.'], ['#→ | ←', 'Cermin', 'Kiri menjadi kanan, atau atas menjadi bawah.'], ['#■ ↔ □', 'Balik warna', 'Penuh menjadi kosong, kosong menjadi penuh.']],
+  contoh: { soal: 'Gambar apa di kotak kosong?', tahap: [
+    [G9(m1), 'Tanyakan satu hal: <b>apa nasib kotak yang sama?</b>'],
+    [G9(m1, [0, 1, 2]), 'Baris 1: kotak <b>tengah</b> ada di gambar 1 dan 2. Di gambar 3 kotak itu <b>hilang</b>.'],
+    [G9(m1, [3, 4, 5]), 'Baris 2: kotak kiri tengah ada di keduanya, lalu <b>hilang</b> juga. Aturannya cocok.'],
+    [G9(m1, [6, 7]), 'Baris 3: kotak <b>kanan tengah</b> ada di keduanya, jadi hilang. Sisanya digabung.'],
+    [G9(isi(m1, k(1, 3, 7)), [8]), 'Tersisa kiri atas, kanan atas, dan kiri bawah.']] },
+  bersama: { soal: 'Banyak kotaknya tetap tiga. Berarti bukan digabung.', tahap: [
+    { v: G9(m2, [0, 1]), q: 'Apa yang terjadi dari gambar 1 ke gambar 2?', p: 'Dua kotak penuh di kiri pindah ke mana?', o: ['Dicerminkan kiri-kanan', 'Dicerminkan atas-bawah', 'Warnanya dibalik'], j: 'Kolom kiri pindah ke kanan: <b>cermin kiri-kanan</b>.' },
+    { v: G9(m2, [1, 2]), q: 'Lalu dari gambar 2 ke gambar 3?', p: 'Tempatnya sama. Apa yang berubah?', o: ['Warnanya dibalik', 'Dicerminkan kiri-kanan', 'Kotak yang sama hilang'], j: 'Penuh menjadi kosong dan sebaliknya: <b>warna dibalik</b>.' },
+    { v: G9(m2, [6, 7]), q: 'Pilih gambar untuk kotak kosong.', p: 'Tempat sama dengan gambar 2, warnanya dibalik.', o: [g(w([9], [3, 5])), g(w([3, 5], [9])), g(w([7], [1, 5])), g(w([3], [5, 9]))], vb: G9(isi(m2, w([9], [3, 5])), [8]), j: 'Kanan bawah <b>penuh</b>, dua lainnya <b>kosong</b>.' }] },
+  sendiri: [
+    { v: G9(m3), q: 'Gambar di kotak kosong?', o: [g(k(2, 4, 8)), g(k(2, 4)), g(k(8)), g(k(2, 4, 6, 8))], s: 'Di baris 1, kotak yang sama hilang atau tetap?', vb: G9(isi(m3, k(2, 4, 8)), [8]), j: 'Kotak yang sama <b>tetap ada</b>. Aturannya <b>tumpuk</b>.' },
+    { v: G9(m4), q: 'Gambar di kotak kosong?', o: [g(k(6, 8)), g(k(1, 3, 7)), g(k(1, 3, 6, 7, 8)), g(k(6))], s: 'Gambar 3 selalu paling sepi. Kotak mana yang tersisa?', vb: G9(isi(m4, k(6, 8)), [8]), j: 'Hanya kotak yang ada di <b>kedua gambar</b> yang tersisa: irisan.' }],
+  ringkas: [['tanya', 'Apa nasib <b>kotak yang sama</b>?'], ['#ramai|sepi', 'Ramai = <b>tumpuk</b>, sepi = <b>irisan</b>'], ['#3 → 3', 'Banyaknya tetap: <b>cermin</b> atau <b>warna</b>'], ['#↓', 'Baris gagal? Coba <b>kolom</b>']]
 });
 }
 }

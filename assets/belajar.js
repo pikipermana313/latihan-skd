@@ -12,7 +12,7 @@
   var ADA = ['nasionalisme', 'integritas', 'bela-negara', 'konsensus', 'bahasa',
     'silogisme', 'induktif', 'analitis', 'berhitung', 'deret', 'perbandingan', 'cerita', 'kecukupan', 'fig-serial', 'fig-analogi', 'fig-matriks', 'analogi-kata',
     'pelayanan', 'jejaring', 'sosbud', 'tik', 'profesionalisme', 'antiradikal'];   // topik yang sudah punya berkas data/m/
-  var TANPA_MISI = ['num-taksir', 'num-setara', 'cer-optimasi', 'ind-argumen', 'kc-data', 'fm-gabung'];   // belum punya misi di game.html
+  var TANPA_MISI = [];   // belum punya misi di game.html
   SKD.bab = {};
   SKD.mT = function (kepala) {
     function baris(s, t) { return '<tr>' + s.split('|').map(function (x) { return '<' + t + '>' + x + '</' + t + '>'; }).join('') + '</tr>'; }

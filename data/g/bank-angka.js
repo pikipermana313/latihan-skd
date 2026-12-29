@@ -105,6 +105,44 @@ GM.logika('bank', H, 'num-bilangan', 'Bilangan, FPB, dan KPK', {
   ringkas: [['#FPB', 'Kalikan balok <b>yang sama</b>'], ['#KPK', 'Yang sama <b>dan semua sisanya</b>'], ['#a × b', '<b>FPB × KPK</b> = a × b'], ['#÷ 3', '<b>Jumlah angkanya</b> habis dibagi 3']]
 });
 
+GM.logika('bank', H, 'num-taksir', 'Taksiran hasil hitung', {
+  buka: 'Angkanya jelek, waktunya sempit. Tenang, soal ini hanya meminta <b>hasil yang paling dekat</b>.',
+  kenali: [['#≈', 'Taksiran', '<b>Hasil kira-kira</b>, cukup dekat untuk memilih opsi.'], ['#498|≈ 500', 'Membulatkan', 'Mengganti angka dengan <b>angka bulat terdekat</b> yang mudah dihitung.'], ['#24,9%|≈ 1/4', 'Pecahan akrab', 'Persen yang hampir sama dengan <b>1/2, 1/4, 1/5, atau 1/10</b>.'], ['timbang', 'Jarak opsi', 'Opsi berjauhan: <b>bulatkan dengan berani</b>. Opsi rapat: bulatkan lebih teliti.']],
+  contoh: { soal: 'Hasil 19,8% × 502 + 3.987 ÷ 7,9 paling dekat dengan …', tahap: [
+    [R('b:19,8% × b:502 + g:3.987 ÷ g:7,9'), 'Tidak perlu hasil tepat. Cari <b>angka bulat terdekat</b>.'],
+    [[R('b:19,8% × b:502 + g:3.987 ÷ g:7,9'), R('b:20% × b:500 + g:4.000 ÷ g:8', { i: 'p' })], '19,8% ≈ <b>20%</b>, 502 ≈ <b>500</b>, 3.987 ≈ <b>4.000</b>, dan 7,9 ≈ <b>8</b>.'],
+    [[R('b:20% × b:500 + g:4.000 ÷ g:8', { i: 'p' }), R('b:100 + g:500')], '1/5 dari 500 = <b>100</b>. Lalu 4.000 ÷ 8 = <b>500</b>.'],
+    [[R('b:100 + g:500'), R('≈ y:600', { i: 'q' })], 'Taksirannya <b>600</b>. Hasil aslinya sekitar 604, jadi dekat sekali.']] },
+  bersama: { soal: 'Hasil 48,9 × 20,3 − 299 paling dekat dengan …', tahap: [
+    { v: R('b:48,9 × g:20,3 − a:299'), q: 'Pembulatan yang paling enak dihitung?', p: 'Cari puluhan atau ratusan terdekat.', o: ['50 × 20 − 300', '40 × 20 − 200', '48 × 21 − 299', '50 × 30 − 300'], vb: [R('b:48,9 × g:20,3 − a:299'), R('b:50 × g:20 − a:300', { i: 'p' })], j: 'Semuanya dibulatkan ke <b>angka terdekat</b>.' },
+    { v: R('b:50 × g:20 − a:300', { i: 'p' }), q: 'Berapa 50 × 20?', p: '5 × 2 = 10, lalu tambah dua nol.', o: ['1.000', '100', '700', '10.000'], vb: [R('b:50 × g:20 − a:300', { i: 'p' }), R('b:1.000 − a:300')], j: '50 × 20 = <b>1.000</b>.' },
+    { v: R('b:1.000 − a:300'), q: 'Jadi, taksirannya?', p: 'Kurangkan 300.', o: ['700', '1.300', '400', '900'], vb: [R('b:1.000 − a:300'), R('≈ y:700', { i: 'q' })], j: '1.000 − 300 = <b>700</b>. Hasil aslinya sekitar 694.' }] },
+  sendiri: [
+    { v: R('24,9% × 804'), q: 'Hasil 24,9% × 804 paling dekat dengan …', o: ['200', '20', '400', '320'], s: '24,9% hampir sama dengan 1/4.', vb: [R('b:1/4 × b:800'), R('≈ y:200', { i: 'q' })], j: '800 ÷ 4 = <b>200</b>.' },
+    { v: R('b:5.982 ÷ b:29,7 + g:151'), q: 'Hasil 5.982 ÷ 29,7 + 151 paling dekat dengan …', o: ['350', '2.150', '250', '450'], s: 'Pakai 6.000 ÷ 30, lalu tambah 150.', vb: [R('b:6.000 ÷ b:30 + g:150'), R('b:200 + g:150 = y:350', { i: 'p' })], j: '200 + 150 = <b>350</b>.' },
+    { v: [R('b:7,1 × g:3,1'), R('≈ b:7 × g:3 = 21', { i: 'p' })], q: '7,1 × 3,1 ditaksir menjadi 21. Hasil aslinya …', o: [['Lebih dari 21'], ['Kurang dari 21', 'Kedua angka tadi <b>diperkecil</b>, jadi taksirannya kekecilan.'], 'Tepat 21', 'Tidak dapat diketahui'], s: 'Kedua angka dibulatkan ke bawah atau ke atas?', vb: R('7,1 × 3,1 = y:22,01'), j: 'Keduanya dibulatkan <b>ke bawah</b>, jadi hasil asli <b>lebih besar</b>.' }],
+  ringkas: [['#≈', 'Bulatkan ke <b>angka terdekat</b>'], ['#24,9%|≈ 1/4', 'Pakai <b>pecahan akrab</b>'], ['timbang', 'Lihat <b>jarak opsi</b> dulu'], ['#↓ ↓', 'Dibulatkan ke bawah: hasil asli <b>lebih besar</b>']]
+});
+
+GM.logika('bank', H, 'num-setara', 'Operasi yang hasilnya sama', {
+  buka: 'Dua hitungan bisa tampak berbeda, padahal <b>hasilnya sama</b>. Kita cari kembarannya tanpa menghitung panjang.',
+  kenali: [['#=', 'Setara', '<b>Hasilnya sama</b>, walau bentuknya berbeda.'], ['#× 2|÷ 2', 'Pada perkalian', 'Satu angka <b>dikali</b>, angka lain <b>dibagi</b> dengan bilangan yang sama.'], ['#× 10|× 10', 'Pada pembagian', 'Kedua angka <b>dikali atau dibagi</b> dengan bilangan yang sama.'], ['#99 =|100 − 1', 'Pecah angka', 'Tulis angka sebagai <b>angka bulat dikurangi sedikit</b>.']],
+  contoh: { soal: 'Bentuk mana yang sama dengan 15 × 36?', tahap: [
+    [R('b:15 × g:36'), 'Jangan langsung dikalikan. Cari cara supaya <b>angkanya lebih bulat</b>.'],
+    [[R('b:15 × g:36'), R('b:×_2 dan g:÷_2', { i: 'p' })], '15 dikali 2. Supaya hasilnya tetap, 36 harus <b>dibagi 2</b>.'],
+    [[R('b:15 × g:36'), R('b:30 × g:18', { i: 'q' })], 'Menjadi <b>30 × 18</b>.'],
+    [[R('b:15 × g:36 = y:540'), R('b:30 × g:18 = y:540', { i: 'q' })], 'Keduanya sama-sama <b>540</b>. Yang kedua jauh lebih mudah.']] },
+  bersama: { soal: 'Bentuk mana yang sama dengan 720 ÷ 45?', tahap: [
+    { v: R('b:720 ÷ g:45'), q: 'Supaya hasil bagi tetap sama, kedua angka harus …', p: 'Ingat menyederhanakan pecahan 720/45.', o: ['Dibagi dengan angka yang sama', 'Satu dikali, satu dibagi', 'Dikurangi angka yang sama'], j: 'Sama seperti menyederhanakan pecahan: <b>keduanya dibagi angka yang sama</b>.' },
+    { v: R('b:720 ÷ g:45'), q: 'Keduanya dibagi 9. Hasilnya?', p: '720 ÷ 9 dan 45 ÷ 9.', o: ['80 ÷ 5', '80 ÷ 9', '144 ÷ 5', '240 ÷ 9'], vb: [R('b:720 ÷ g:45'), R('b:80 ÷ g:5', { i: 'p' })], j: '720 ÷ 9 = 80 dan 45 ÷ 9 = 5. Jadi <b>80 ÷ 5</b>.' },
+    { v: [R('b:720 ÷ g:45'), R('b:80 ÷ g:5', { i: 'p' })], q: 'Berapa hasilnya?', p: '80 ÷ 5.', o: ['16', '18', '14', '40'], vb: [R('b:720 ÷ g:45 = y:16'), R('b:80 ÷ g:5 = y:16', { i: 'p' })], j: '80 ÷ 5 = <b>16</b>.' }] },
+  sendiri: [
+    { v: R('b:12,5 × g:64'), q: 'Mana yang sama dengan 12,5 × 64?', o: [['100 × 8'], ['25 × 128', 'Keduanya dikali 2, jadi hasilnya <b>empat kali lipat</b>.'], '125 × 64', '100 × 16'], s: '12,5 dikali 8. Lalu 64 diapakan?', vb: [R('b:12,5 × g:64'), R('b:100 × g:8 = y:800', { i: 'p' })], j: 'Satu dikali 8, satu dibagi 8: <b>100 × 8</b>.' },
+    { v: R('b:0,36 ÷ g:0,09'), q: 'Mana yang sama dengan 0,36 ÷ 0,09?', o: [['36 ÷ 9'], ['36 ÷ 0,9', 'Yang satu dikali 100, yang lain hanya dikali 10.'], '3,6 ÷ 9', '360 ÷ 9'], s: 'Geser koma dua angka pada <b>kedua</b> bilangan.', vb: [R('b:0,36 ÷ g:0,09'), R('b:36 ÷ g:9 = y:4', { i: 'p' })], j: 'Keduanya dikali 100: <b>36 ÷ 9</b>.' },
+    { v: R('b:37 × g:99'), q: 'Mana yang sama dengan 37 × 99?', o: [['37 × 100 − 37'], ['37 × 100 − 1', 'Yang dikurangi adalah <b>satu kali 37</b>, bukan 1.'], '37 × 100 − 99', '37 × 90 + 9'], s: '99 = 100 − 1. Kalikan 37 ke keduanya.', vb: [R('b:37 × g:99'), R('3.700 − 37 = y:3.663', { i: 'p' })], j: '37 × (100 − 1) = <b>37 × 100 − 37</b>.' }],
+  ringkas: [['#× 2|÷ 2', 'Kali: satu <b>naik</b>, satu <b>turun</b>'], ['#× 10|× 10', 'Bagi: <b>keduanya</b> diperlakukan sama'], ['#99', '<b>100 − 1</b>'], ['larang', 'Jangan ubah <b>satu sisi saja</b>']]
+});
+
 GM.logika('bank', Q, 'kuan-nilai', 'Membandingkan dua nilai', {
   buka: 'Ada dua nilai, P dan Q. Tugas Anda bukan menghitung sampai selesai, melainkan tahu <b>mana yang lebih besar</b>.',
   kenali: [['timbang', 'Kuantitas P dan Q', 'Dua <b>nilai yang dibandingkan</b>.'], ['#P > Q', 'Lebih besar', 'Tanda <b>&gt;</b> berarti kiri lebih besar. Mulutnya terbuka ke nilai besar.'], ['#P = Q', 'Sama', 'Keduanya <b>bernilai sama</b>, meski bentuknya berbeda.'], ['tanya', 'Tidak dapat ditentukan', 'Hanya bila nilainya <b>bisa lebih dari satu</b>. Kalau semua angka diketahui, pasti bisa ditentukan.'], ['#×', 'Kali silang', 'Cara cepat membandingkan <b>dua pecahan</b>.']],
@@ -161,4 +199,31 @@ GM.logika('bank', Q, 'kuan-bangun', 'Geometri bangun datar', {
     { v: BG([{ j: 'kotak', a: 2.4, t: 2.4, c: 'b', isi: 'P' }, { j: 'kotak', a: 3, t: 1.8, c: 'g', isi: 'Q' }]), q: 'Persegi dan persegi panjang (bukan persegi) kelilingnya sama. P = luas persegi, Q = luas persegi panjang. Hubungannya?', o: pq(0), s: 'Coba keliling 20: persegi 5 × 5, persegi panjang 6 × 4 atau 9 × 1.', vb: TB(['Bangun|Luas', 'b:5 × 5|25', 'g:6 × 4|24', 'g:9 × 1|9'], { h: 1 }), j: 'Pada keliling yang sama, <b>persegi selalu paling luas</b>.' }],
   ringkas: [['#4 × s', 'Keliling persegi. <b>Luas s²</b>'], ['#2(p + l)', 'Keliling persegi panjang. <b>Luas p × l</b>'], ['#½ a t', 'Luas segitiga: <b>jangan lupa setengah</b>'], ['#K = K', 'Keliling sama, <b>persegi paling luas</b>']]
 });
+
+/* ---------- Kecukupan data ---------- */
+{
+const D = 'Kecukupan Data', KC = ['Hanya (1) yang cukup', 'Hanya (2) yang cukup', 'Keduanya harus digabung', 'Masing-masing sudah cukup', 'Digabung pun tidak cukup'], kc = i => [KC[i], ...KC.filter((_, j) => j !== i)];
+const uji = (...h) => TB(['Diuji|Cukup?', '(1)_saja|' + h[0], '(2)_saja|' + h[1], ...(h[2] ? ['(1)_dan_(2)|' + h[2]] : [])], { h: 1, k: 1 });
+GM.logika('bank', D, 'kc-data', 'Kecukupan data', {
+  buka: 'Kali ini saya tidak bertanya berapa hasilnya. Saya bertanya: <b>datanya cukup atau tidak?</b>',
+  kenali: [['tanya', 'Cukup', 'Data memberi <b>tepat satu jawaban</b> yang pasti.'], ['larang', 'Tidak cukup', 'Masih ada <b>dua jawaban atau lebih</b> yang mungkin.'], ['#(1)', 'Uji satu per satu', 'Pakai pernyataan (1) saja. Lalu <b>lupakan</b>, dan pakai (2) saja.'], ['#(1)+(2)', 'Gabungkan', 'Hanya dilakukan bila <b>keduanya gagal</b> sendiri-sendiri.']],
+  kotak: { cukup: ['Cukup', 'Cukup', '#4fa35c'], kurang: ['Tidak cukup', 'Kurang', '#d9553f'] },
+  contoh: { soal: 'Berapa umur Ani?', tahap: [
+    [[T('(1) Ani 3 tahun lebih tua|daripada Budi', 'b'), T('(2) Budi berumur 12 tahun', 'g')], 'Ada dua pernyataan. <b>Uji satu per satu</b>.'],
+    [[T('(1) Ani 3 tahun lebih tua|daripada Budi', 'b'), uji('r:Tidak', '?')], 'Pakai (1) saja: umur Budi tidak diketahui. <b>Tidak cukup</b>.'],
+    [[T('(2) Budi berumur 12 tahun', 'g'), uji('r:Tidak', 'r:Tidak')], 'Lupakan (1). Pakai (2) saja: tidak ada kabar tentang Ani. <b>Tidak cukup</b>.'],
+    [[R('b:12 + b:3 = y:15'), uji('r:Tidak', 'r:Tidak', 'g:Ya')], 'Digabung: 12 + 3 = 15. Jawabannya <b>keduanya harus digabung</b>.']] },
+  bersama: { soal: 'Apakah bilangan bulat x genap? (1) x habis dibagi 4. (2) x habis dibagi 3.', tahap: [
+    { v: [T('(1) x habis dibagi 4', 'b'), R('4 , 8 , 12 , 16 , 20')], q: 'Pakai (1) saja. Apakah pasti genap?', p: 'Lihat contoh bilangannya. Adakah yang ganjil?', o: ['Cukup, pasti genap', 'Tidak cukup'], vb: uji('g:Ya', '?'), j: 'Semua kelipatan 4 genap. (1) saja <b>cukup</b>.' },
+    { v: [T('(2) x habis dibagi 3', 'g'), R('r:3 , b:6 , r:9 , b:12')], q: 'Lupakan (1). Pakai (2) saja?', p: '3 ganjil, 6 genap.', o: ['Tidak cukup', 'Cukup, pasti genap'], vb: uji('g:Ya', 'r:Tidak'), j: 'Bisa ganjil, bisa genap. (2) saja <b>tidak cukup</b>.' },
+    { v: uji('g:Ya', 'r:Tidak'), q: 'Jadi, jawabannya?', p: 'Lihat tabel hasil uji.', o: kc(0), j: '<b>Hanya (1)</b>. Tidak perlu menggabungkan.' }] },
+  main: [{ t: 'pilah', berdiri: [-.6, .5], judul: 'Berapa harga 1 apel?', tanya: 'Apakah data ini saja cukup untuk mengetahui harga 1 apel?', tempat: { cukup: 'Cukup', kurang: 'Tidak cukup' }, butir: [
+    ['kertas', 'apel', '3 apel sejenis harganya Rp12.000', 'cukup', '12.000 ÷ 3 = <b>Rp4.000</b>. Tepat satu jawaban.'], ['kertas', 'timbang', 'Apel lebih murah daripada jeruk', 'kurang', 'Harga jeruknya tidak diketahui.'], ['kertas', 'uang', '1 apel dan 1 jeruk harganya Rp7.000', 'kurang', 'Bisa 3.000 + 4.000, bisa 4.000 + 3.000.'], ['kertas', 'koin', 'Harga 1 apel separuh dari Rp8.000', 'cukup', '8.000 ÷ 2 = <b>Rp4.000</b>.']] }],
+  sendiri: [
+    { v: [BG([{ j: 'kotak', a: 1.9, t: 1.9, c: 'b', isi: 'Luas ?' }]), T('(1) Sisinya 5 cm', 'b'), T('(2) Kelilingnya 20 cm', 'g')], q: 'Berapa luas persegi itu?', o: kc(3), s: 'Dari keliling, bisakah sisinya dicari?', vb: [R('(1) 5 × 5 = y:25'), R('(2) 20 ÷ 4 = 5 → y:25', { i: 'p' })], j: 'Dari (1) maupun (2) sisinya 5, luasnya 25. <b>Masing-masing cukup</b>.' },
+    { v: [T('(1) x² = 49', 'b'), T('(2) x bilangan positif', 'g')], q: 'Berapa nilai x?', o: [[KC[2]], [KC[0], 'x² = 49 punya dua jawaban: 7 dan <b>−7</b>.'], KC[1], KC[4]], s: 'Akar dari 49 ada dua.', vb: [R('(1) b:7 atau r:−7'), R('(1)_dan_(2) → y:7', { i: 'p' })], j: '(1) memberi 7 atau −7. Dengan (2) tersisa <b>7</b>. Keduanya diperlukan.' },
+    { v: [T('(1) 2 pensil dan 1 buku|harganya Rp9.000', 'b'), T('(2) Buku lebih mahal|daripada pensil', 'g')], q: 'Berapa harga 1 pensil?', o: kc(4), s: 'Coba pensil Rp2.000, lalu coba pensil Rp1.000.', vb: TB(['Pensil|Buku|Total', '2.000|5.000|9.000', '1.000|7.000|9.000'], { h: 1 }), j: 'Dua kemungkinan ini sama-sama cocok. <b>Digabung pun tidak cukup</b>.' }],
+  ringkas: [['tanya', 'Cukup = <b>tepat satu jawaban</b>'], ['#(1)', 'Uji (1), <b>lupakan</b>, lalu uji (2)'], ['#(1)+(2)', 'Gabung <b>hanya bila perlu</b>'], ['#x² = 49', 'Awas <b>dua jawaban</b>']]
+});
+}
 }
