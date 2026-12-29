@@ -12,7 +12,6 @@
   var ADA = ['nasionalisme', 'integritas', 'bela-negara', 'konsensus', 'bahasa',
     'silogisme', 'induktif', 'analitis', 'berhitung', 'deret', 'perbandingan', 'cerita', 'kecukupan', 'fig-serial', 'fig-analogi', 'fig-matriks', 'analogi-kata',
     'pelayanan', 'jejaring', 'sosbud', 'tik', 'profesionalisme', 'antiradikal'];   // topik yang sudah punya berkas data/m/
-  var TANPA_MISI = [];   // belum punya misi di game.html
   SKD.bab = {};
   SKD.mT = function (kepala) {
     function baris(s, t) { return '<tr>' + s.split('|').map(function (x) { return '<' + t + '>' + x + '</' + t + '>'; }).join('') + '</tr>'; }
@@ -47,12 +46,9 @@
         babTopik(m.id).map(function (j) { return '<li><a href="#/belajar/' + j.id + '">' + h(j.n) + '</a></li>'; }).join('') + '</ol></section>';
     }).join('');
     var $a = A.root();
-    var game = B === 'TWK' ? '<a class="card" href="game.html" style="display:flex;gap:14px;align-items:center;margin-top:14px"><span style="font-size:2rem">' + IC('game') + '</span><span><b>Belajar sambil main: Kota ASN</b><br><span class="muted">24 misi 3D untuk semua bab TWK, lengkap dengan pengenalan istilah.</span></span></a>'
-      : B === 'TIU' ? '<a class="card" href="game.html#logika" style="display:flex;gap:14px;align-items:center;margin-top:14px"><span style="font-size:2rem">' + IC('game') + '</span><span><b>Belajar sambil main: Kota Logika</b><br><span class="muted">37 misi 3D untuk bab TIU. Tiap misi dimulai dari contoh yang dikerjakan langkah demi langkah.</span></span></a>'
-      : '<a class="card" href="game.html#bijak" style="display:flex;gap:14px;align-items:center;margin-top:14px"><span style="font-size:2rem">' + IC('game') + '</span><span><b>Belajar sambil main: Kota Bijak</b><br><span class="muted">24 misi 3D untuk semua bab TKP. Lihat akibat tiap tindakan, lalu susun poin 1 sampai 5.</span></span></a>';
     $a.innerHTML = '<div class="page-hero hero-materi"><div><span class="hero-ikon">' + IC('buku') + '</span><h1>Materi</h1><p>Baca materinya dulu, lalu latih soalnya.</p></div></div>' +
       '<div class="seg">' + A.SEC.map(function (b) { return '<button class="seg-b b-' + b + (B === b ? ' on' : '') + '" data-sec="' + b + '">' + A.ikonB[b] + ' ' + b + '</button>'; }).join('') + '</div>' +
-      game + (isi ? '<div class="grid g2 stagger" style="margin-top:14px">' + isi + '</div>'
+      (isi ? '<div class="grid g2 stagger" style="margin-top:14px">' + isi + '</div>'
         : '<div class="card" style="margin-top:14px"><b>Materi ' + B + ' segera hadir.</b><p class="muted">Sementara itu, cara mengerjakan tiap jenis soal ' + B + ' bisa dibaca di Jenis Soal.</p><a class="btn" href="#/materi">Buka Jenis Soal</a></div>') + A.footer();
     $a.querySelectorAll('[data-sec]').forEach(function (b) { b.onclick = function () { B = b.dataset.sec; daftarBab(); }; });
   }
@@ -62,7 +58,7 @@
     B = m.b;
     SKD.materi.forEach(function (x) { if (x.b === m.b && ada(x.id)) semua = semua.concat(babTopik(x.id)); });
     var i = semua.indexOf(j), prev = semua[i - 1], next = semua[i + 1];
-    var aksi = '<div class="btn-row">' + (TANPA_MISI.indexOf(j.id) >= 0 ? '' : '<a class="btn" href="game.html#' + j.id + '">' + IC('game') + ' Main misi</a>') + '<a class="btn primary" href="#/latihan/' + j.id + '">' + IC('pensil') + ' Latihan bab ini</a><a class="btn" href="#/materi/' + m.id + '/' + j.id + '">' + IC('tangga') + ' Cara mengerjakan</a></div>';
+    var aksi = '<div class="btn-row"><a class="btn primary" href="#/latihan/' + j.id + '">' + IC('pensil') + ' Latihan bab ini</a><a class="btn" href="#/materi/' + m.id + '/' + j.id + '">' + IC('tangga') + ' Cara mengerjakan</a></div>';
     A.root().innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/belajar">← Semua materi</a></div>' +
       '<div class="page-hero b-' + m.b + '"><div><span class="hero-ikon">' + A.ikon(m.id) + '</span><span class="badge">' + h(m.n) + '</span><h1>' + h(j.n) + '</h1></div></div>' +
       '<article class="card mt-isi"><p class="mt-inti">' + d.inti + '</p>' +

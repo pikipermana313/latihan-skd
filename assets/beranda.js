@@ -33,6 +33,13 @@
   };
 
   /* ================= BERANDA ================= */
+  /* jumlah misi (satu per bab) dan bintang yang tersimpan oleh game.html */
+  function bintangGame() {
+    var s = {}, bab = SKD.jenis.filter(A.adaBab);
+    try { s = (JSON.parse(localStorage.getItem('skd-game')) || {}).bintang || {}; } catch (e) {}
+    var n = bab.reduce(function (a, j) { return a + (s[j.id] || 0); }, 0);
+    return bab.length + ' misi · ' + n + ' bintang';
+  }
   function pageHome() {
     A.setNav('home');
     var active = A.active(), $a = A.root(), t = ringkasTO(), ls = A.latStats(), cap = A.capaianRingkas(), kini = new Date(), jam = kini.getHours();
@@ -47,10 +54,11 @@
       '<div class="kaki"><span><b>' + pct + '%</b> · ' + cap.k + ' dari ' + cap.n + ' jenis dikuasai</span></div></a>' +
       '<div class="samping">' + fokusHtml(ls) + '<a class="card tiga" href="#/kemajuan"><div>' + IC('api') + '<b>' + ls.streak + '</b><span>hari beruntun</span></div><div>' + IC('pensil') + '<b>' + ls.today + '</b><span>soal hari ini</span></div><div>' + IC('piala') + '<b>' + (t.n ? t.best : '–') + '</b><span>try out terbaik</span></div></a></div></div>' +
       '<div class="tiles">' +
-      tile('#/belajar', 'buku', 'Materi', 'Bacaan ringkas dan game 3D', 't-belajar', 'TWK, TIU, TKP · ' + SKD.jenis.filter(A.adaBab).length + ' bab') +
+      tile('#/belajar', 'buku', 'Materi', 'Bacaan ringkas tiap bab', 't-belajar', 'TWK, TIU, TKP · ' + SKD.jenis.filter(A.adaBab).length + ' bab') +
       tile('#/materi', 'lampu', 'Jenis Soal', 'Cara cepat, trik, dan jebakan', 't-materi', SKD.jenis.length + ' jenis') +
       tile('#/latihan', 'pensil', 'Latihan Soal', 'Langsung tahu benar atau salah', 't-latihan', ls.done + ' dikerjakan') +
       tile('#/paket', 'target', 'Try Out', 'Simulasi CAT 100 menit', 't-paket', A.availablePaket().length + ' paket') +
+      tile('game.html', 'game', 'Mini Game', 'Satu kota 3D untuk TWK, TIU, TKP', 't-game', bintangGame()) +
       tile('#/kemajuan', 'grafik', 'Kemajuan', 'Status, analisis, ketercapaian', 't-capaian', t.n ? t.n + ' try out' : 'belum ada try out') +
       tile('#/panduan', 'kompas', 'Panduan', 'Aturan dan ambang batas', 't-panduan', 'TWK · TIU · TKP') + '</div>' + A.footer();
     A.bindCountdown();

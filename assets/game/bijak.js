@@ -11,7 +11,7 @@
  * judul harus sama dengan nama jenis di data/jenis.js. Bintang dihitung dari jumlah poin langkah coba, bukan dari jumlah salah.
  */
 {
-const { b, tulis, grup, halang, W, LANGKAH, panel, acak, tween, jalan, hadap, sorot, lepas } = GM, P = GM.perabot, KANAN = Math.PI / 2, { rindang, jendelaGedung, mobil } = GM.alat;
+const { b, tulis, grup, halang, W, LANGKAH, panel, acak, tween, jalan, hadap, sorot, lepas } = GM, P = GM.perabot, KANAN = Math.PI / 2, { rindang, jendelaGedung } = GM.alat;
 const WARNA = [W.r, W.a, W.y, W.g, W.b], MOOD = ['curiga', 'sedih', 'biasa', 'senang', 'senang'], KATA = ['Paling rendah', 'Rendah', 'Cukup', 'Baik', 'Terbaik'];
 
 /* ---------- Tangga poin ---------- */
@@ -99,7 +99,7 @@ GM.bijak = (gedung, topik, id, n, o) => {
 };
 
 /* ---------- Peta ---------- */
-GM.adegan.kotaBijak = () => {
+GM.kawasan.bijak = () => {
   const R = GM.R(); b(R, '#9ccf86', 0, -.6, 0, 25, .6, 20); b(R, '#a06a4a', 0, -1.6, 0, 25, 1, 20);
   const jln = '#59646e', trot = '#efe6d8';
   b(R, trot, 0, 0, 0, 24.9, .05, 3); b(R, jln, 0, .02, 0, 24.9, .06, 2.1); for (let i = -11; i < 12; i += 1.6) b(R, '#ffffff', i, .04, 0, .8, .06, .1);
@@ -118,10 +118,5 @@ GM.adegan.kotaBijak = () => {
   /* Pos Kebangsaan */
   g = grup('kebangsaan', 7.8, 5.2, [7.8, 1.9], 4.6, 'Pos Kebangsaan'); b(g, trot, 0, 0, 0, 6, .06, 4.6); b(g, '#ffffff', -.8, 0, -.3, 3.4, 2, 2.4); b(g, W.r, -.8, 2, -.3, 3.8, .26, 2.8); b(g, '#ffffff', -.8, 2.26, -.3, 3.4, .2, 2.4); jendelaGedung(g, -2, .6, .92, 1, 1, .9, 1); jendelaGedung(g, .4, .6, .92, 1, 1, .9, 1); b(g, '#6d4327', -.8, 0, .92, .9, 1.4, .06); tulis(g, 'Kebangsaan', W.r, '#ffffff', -.8, 2.13, 1.11, 2.6, .24); b(g, '#e8eef2', 2, 0, .6, 1.2, .3, 1.2); b(g, W.y, 2, .3, .6, .12, 3.9, .12); b(g, W.r, 1.3, 3.6, .6, 1.3, .45, .06); b(g, '#ffffff', 1.3, 3.15, .6, 1.3, .45, .06); halang(7.8, 5.2, 5.6, 3.4);
   for (const [x, z, s] of [[-11.6, -8.6, 1.1], [-11.7, -2.6, .9], [-4.2, -8.6, 1.1], [-3.9, -2.8, .8], [3.9, -8.6, 1.1], [3.8, -2.8, .8], [11.6, -8.6, 1.1], [11.5, -2.4, .9], [-11.8, 8.8, .9], [-4.1, 3, .8], [-4.1, 8.6, 1], [3.9, 3, .8], [3.9, 8.6, 1], [11.7, 8.6, 1]]) rindang(x, z, s);
-  const kend = [[W.y, 1, 3], [W.g, -1, -6]].map(([w, arah, x]) => { const q = new THREE.Group(); mobil(q, w); q.scale.setScalar(.62); q.rotation.y = arah * KANAN; q.position.set(x, .08, -arah * .55); R.add(q); q.userData.arah = arah; q.traverse(m => m.userData.gerak = 1); return q; });
-  return {
-    batas: [12, 8], mulai: [-1.8, 1.4, .7], bayang: 17, fok: { x: -.2, y: .6, z: .4, l: 25, t: 21 }, langit: '#f4d9b8',
-    tiap(wk, dt) { const p = GM.anda() && GM.anda().g.position; for (const q of kend) { const s = q.userData.arah, d = p ? (p.x - q.position.x) * s : 9; if (p && Math.abs(p.z - q.position.z) < .9 && d > 0 && d < 2.6) continue; q.position.x += s * dt * 2.2; if (q.position.x * s > 11.6) q.position.x = -11.6 * s; } }
-  };
 };
 }

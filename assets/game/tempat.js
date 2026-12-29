@@ -104,9 +104,9 @@ A.pengawas = () => {
   return { mulai: [0, .4, .6], pemandu: [-1.8, -1.8, .8], tangga: [-2.2, .6], langit: '#f0a56b', terang: .56, sinar: '#ffd9a8' };
 };
 
-/* ---------- Peta kota ---------- */
+/* ---------- Kawasan TWK di map besar (dirakit peta.js) ---------- */
 function jendelaGedung(g, x0, y0, z, n, t, jx, jy, w = W.B, kanan) { for (let i = 0; i < n; i++) for (let j = 0; j < t; j++) kanan ? b(g, w, z, y0 + j * jy, x0 + i * jx, .06, .5, .45) : b(g, w, x0 + i * jx, y0 + j * jy, z, .45, .5, .06); }
-A.kota = () => {
+GM.kawasan = { asn: () => {
   const R = r(); b(R, '#7cc462', 0, -.6, 0, 25, .6, 20); b(R, W.o, 0, -1.6, 0, 25, 1, 20);
   const jln = '#59646e', trot = '#d9dde0';
   b(R, trot, 0, 0, 0, 24.9, .05, 3); b(R, jln, 0, .02, 0, 24.9, .06, 2.1); b(R, trot, 0, 0, 0, 3, .05, 19.9); b(R, jln, 0, .02, 0, 2.1, .06, 19.9);
@@ -126,12 +126,5 @@ A.kota = () => {
   /* Kantor Redaksi */
   g = grup('redaksi', -3.4, 7, [-4, 1.6], 3.9, 'Kantor Redaksi'); b(g, trot, 0, 0, 0, 3.8, .06, 4); b(g, W.p, 0, 0, 0, 3, 2.7, 3); b(g, '#ffffff', 0, 2.7, 0, 3.2, .2, 3.2); jendelaGedung(g, -.9, .5, 1.52, 3, 2, .9, 1.1); jendelaGedung(g, -.9, .5, 1.52, 3, 2, .9, 1.1, W.B, 1); b(g, '#ffffff', 0, 2.9, .4, 1.7, .9, .12); tulis(g, 'Berita', '#ffffff', W.k, 0, 3.55, .47, 1.4, .35); b(g, W.r, -.4, 3.02, .47, .6, .3, .03); b(g, W.S, .4, 3.02, .47, .6, .1, .03); b(g, W.S, .4, 3.2, .47, .6, .1, .03); halang(-3.4, 7, 3.2, 3.2);
   for (const [x, z, s] of [[-11, -8, 1.2], [-9.8, -2.4, 1], [-2.4, -8.6, 1.2], [-2.2, -3.4, .9], [2.3, -3, .9], [2.4, -8.8, 1.1], [10.6, -8.5, 1.2], [10.9, -3, 1], [3.2, 3, .9], [3, 8.6, 1.1], [-5.8, 8.8, 1], [-11.4, 8.8, 1.1], [11.3, 8.9, 1], [-11.6, 2.6, .8], [2.6, 5.6, 1]]) rindang(x, z, s);
-  /* kendaraan dan warga */
-  const kend = [[W.y, 1, 0], [W.r, -1, 5], [W.g, 1, -7]].map(([w, arah, x]) => { const q = new THREE.Group(); mobil(q, w); q.scale.setScalar(.62); q.rotation.y = arah * KANAN; q.position.set(x, .08, -arah * .55); r().add(q); q.userData.arah = arah; return q; });
-  return {
-    batas: [12, 9.5], mulai: [-4.6, 1.5, .7], bayang: 17, fok: { x: -.4, y: .6, z: .2, l: 25, t: 21 },
-    /* mobil berhenti kalau pemain di jalan di depannya */
-    tiap(wk, dt) { const p = GM.anda() && GM.anda().g.position; for (const q of kend) { const s = q.userData.arah, d = p ? (p.x - q.position.x) * s : 9; if (p && Math.abs(p.z - q.position.z) < .9 && d > 0 && d < 2.6) continue; q.position.x += s * dt * 2.2; if (q.position.x * s > 12.2) q.position.x = -12.2 * s; const f = Math.max(0, Math.min(1, (4.6 - Math.abs(q.position.x)) / 1.6)); q.position.z = -s * (.55 + 2 * f * f * (3 - 2 * f)); } }
-  };
-};
+} };
 }

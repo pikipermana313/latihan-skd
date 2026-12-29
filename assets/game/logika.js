@@ -4,7 +4,7 @@
  *   main = langkah tambahan (pilah, urut, cocok, cari) di antara coba bersama dan coba sendiri.
  */
 {
-const { b, tulis, grup, halang, W } = GM, P = GM.perabot, KANAN = Math.PI / 2, { rindang, jendelaGedung, mobil } = GM.alat;
+const { b, tulis, grup, halang, W } = GM, P = GM.perabot, KANAN = Math.PI / 2, { rindang, jendelaGedung } = GM.alat;
 
 /* ---------- Perabot ---------- */
 P.brankas = g => { b(g, '#5b6670', 0, 0, 0, 1.9, 2.3, 1.2); b(g, '#8399ab', 0, .15, .56, 1.6, 2, .14); b(g, W.y, .1, .95, .64, .7, .16, .1); b(g, W.y, .1, .68, .64, .16, .7, .1); b(g, W.k, -.55, .8, .64, .14, .5, .08); return 2.9; };
@@ -36,7 +36,7 @@ GM.logika = (gedung, topik, id, n, o) => {
 };
 
 /* ---------- Peta ---------- */
-GM.adegan.kotaLogika = () => {
+GM.kawasan.logika = () => {
   const R = GM.R(); b(R, '#8cc98a', 0, -.6, 0, 25, .6, 20); b(R, '#6b5a8a', 0, -1.6, 0, 25, 1, 20);
   const jln = '#59646e', trot = '#e6e1f0';
   /* jalan dan rel kereta */
@@ -56,15 +56,9 @@ GM.adegan.kotaLogika = () => {
   /* taman kubus */
   g = new THREE.Group(); g.position.set(.6, 0, 5); R.add(g); b(g, trot, 0, 0, 0, 3.4, .1, 3.4); b(g, '#8fd074', 0, .05, 0, 2.8, .1, 2.8); P.kubus(g); halang(.6, 5, 1.8, 1.8);
   for (const [x, z, s] of [[-11.4, -8.4, 1.2], [-11.5, -2.6, 1], [-4.4, -8.4, 1.1], [-4.4, -2.7, .9], [3.6, -8.6, 1.2], [3.5, -2.8, .9], [11.4, -8.4, 1.1], [11.3, -2.4, .9], [-11.2, 2.8, 1], [-11.5, 6.8, 1], [2.2, 3, .8], [11.4, 2.6, .8], [11.4, 7, 1], [2.3, 7.2, .9]]) rindang(x, z, s);
-  const kend = [[W.r, 1, 3], [W.b, -1, -6]].map(([w, arah, x]) => { const q = new THREE.Group(); mobil(q, w); q.scale.setScalar(.62); q.rotation.y = arah * KANAN; q.position.set(x, .08, -arah * .55); R.add(q); q.userData.arah = arah; q.traverse(m => m.userData.gerak = 1); return q; });
+  /* terowongan di kedua ujung rel */
+  for (const x of [-11.2, 11.2]) { b(R, '#6fae6d', x, 0, 9, 2.5, 2.1, 1.9); b(R, '#8cc98a', x, 2.1, 9, 2, .4, 1.4); b(R, W.k, x - Math.sign(x) * 1.26, .06, 9, .04, 1.6, 1.3); }
   const sepur = [0, 1, 2].map(i => { const q = new THREE.Group(); b(q, W.k, 0, .2, 0, 2.4, .2, .8); b(q, i ? '#dfe6f3' : W.r, 0, .4, 0, 2.6, 1, 1); b(q, W.b, 0, .55, 0, 2.62, .16, 1.02); for (const x of [-.8, 0, .8]) b(q, W.B, x, .85, .5, .5, .36, .04); b(q, W.k, 0, 1.4, 0, 2.4, .1, .8); q.position.set(-i * 2.8, 0, 9); R.add(q); return q; }); let sx = 6;
-  return {
-    batas: [12, 8], mulai: [-2.6, 1.4, .7], bayang: 17, fok: { x: -.2, y: .6, z: .4, l: 25, t: 21 }, langit: '#b9c9f2',
-    tiap(wk, dt) {
-      const p = GM.anda() && GM.anda().g.position;
-      for (const q of kend) { const s = q.userData.arah, d = p ? (p.x - q.position.x) * s : 9; if (p && Math.abs(p.z - q.position.z) < .9 && d > 0 && d < 2.6) continue; q.position.x += s * dt * 2.2; if (q.position.x * s > 11.6) q.position.x = -11.6 * s; }
-      sx += dt * 3.4; if (sx > 30) sx = -10; sepur.forEach((q, i) => { q.position.x = sx - i * 2.8; q.visible = Math.abs(q.position.x) < 11.3; });
-    }
-  };
+  return { tiap(wk, dt) { sx += dt * 3.4; if (sx > 30) sx = -10; sepur.forEach((q, i) => { q.position.x = sx - i * 2.8; q.visible = Math.abs(q.position.x) < 11.3; }); } };
 };
 }
