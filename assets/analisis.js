@@ -89,7 +89,7 @@
 
   function baris(x, src) {
     var w = x.nd ? x.d / x.nd : 0;
-    return '<div class="an-item an-row" data-st="' + x.st + '"><div class="an-n"><a class="an-link" href="#/analisis/' + src + '/' + x.j.id + '">' + h(x.j.n) + '</a><div>' + lencana(x) + (x.kisi ? '' : '<span class="badge abu">Di luar patokan</span>') + '</div><span class="an-buka">' + (x.n ? 'Lihat ' + x.n + ' soal →' : 'Belum ada soal') + '</span></div>' +
+    return '<div class="an-item an-row" data-st="' + x.st + '"><div class="an-n"><a class="an-link" href="#/analisis/' + src + '/' + x.j.id + '">' + h(x.j.n) + '</a><div>' + lencana(x) + (x.kisi ? '' : '<span class="badge abu">Di luar kisi-kisi</span>') + '</div><span class="an-buka">' + (x.n ? 'Lihat ' + x.n + ' soal →' : 'Belum ada soal') + '</span></div>' +
       '<div class="an-h"><span class="small muted">Hasil</span>' + hasil(x) + '</div>' +
       '<div class="an-w"><span class="small muted">Waktumu</span><b class="' + (x.tempo === 'lambat' ? 'lama' : '') + '">' + (w ? dtk(w) : '–') + '</b></div><div class="an-w"><span class="small muted">Saran</span>' + dtk(x.s) + '</div>' +
       '<a class="btn sm" href="#/latihan/' + x.j.id + '">Latih</a></div>';

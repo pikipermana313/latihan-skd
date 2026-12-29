@@ -44,7 +44,7 @@
 
   function daftarBab() {
     var isi = SKD.materi.filter(function (m) { return m.b === B && ada(m.id); }).map(function (m) {
-      return '<section class="card mt-topik b-' + m.b + '" id="tp-' + m.id + '"><div class="tc-head"><span class="tc-ikon">' + A.ikon(m.id) + '</span><h3>' + h(m.n) + '</h3></div><ol>' +
+      return '<section class="card mt-topik b-' + m.b + '" id="tp-' + m.id + '"><div class="tc-head"><span class="tc-ikon">' + A.ikon(m.id) + '</span><h3>' + h(m.n) + (m.kisi ? '' : ' <span class="badge warn">Di luar kisi-kisi</span>') + '</h3></div><ol>' +
         babTopik(m.id).map(function (j) { return '<li><a href="#/belajar/' + j.id + '">' + h(j.n) + '</a></li>'; }).join('') + '</ol><details class="mt-umum"><summary>Cara umum, trik, dan jebakan</summary><p>' + m.apa + '</p>' + A.blokDaftar('Cara umum', 'tangga', m.cara, 'cara') + A.blokDaftar('Trik cepat', 'petir', m.trik, 'trik') + A.blokDaftar('Jebakan', 'awas', m.jebakan, 'jebakan') +
         (m.b === 'TIU' ? '' : '<p class="small muted">Trik ini adalah pola untuk menimbang opsi, bukan kunci resmi BKN.</p>') + '</details></section>';
     }).join('');

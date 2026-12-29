@@ -46,7 +46,7 @@
   function isCek(c, id) { return !!(c[id] && c[id][0]); }
   function setCek(ids, on) { var c = cek(), t = Date.now(); ids.forEach(function (id) { c[id] = [on ? 1 : 0, t]; }); A.save('skd-cek', c); }
   A.jenisCek = function (id) { return isCek(cek(), id); }; A.setCekJenis = setCek;   // dipakai ceklis Fokus hari ini
-  // Hanya jenis yang masuk kisi-kisi 674 (topik kisi dan jenis bukan 'lama')
+  // Hanya jenis pada topik ber-kisi true (lihat data/materi.js) dan bukan 'lama'
   function masukKisi(j) { var m = A.materiById[j.topik]; return !!(m && m.kisi && !j.lama); }
   function kJenis(tid) { return A.topikJenis(tid).filter(masukKisi); }
   function jenisSec(b) { return SKD.jenis.filter(function (j) { return masukKisi(j) && A.materiById[j.topik].b === b; }); }
@@ -89,7 +89,7 @@
         pring(Math.round(k / js.length * 100), full ? IC('piala') : k + '<small>/' + js.length + '</small>', 'sm') + '</div><div class="cap-list">' + rows + '</div></section>';
     }).join('');
     var pAll = all.n ? Math.round(all.k / all.n * 100) : 0;
-    $a.innerHTML = '<div class="card cap-atas">' + pring(pAll, pAll + '<small>persen</small>', 'xl') + '<div><b class="f">' + all.k + ' dari ' + all.n + ' jenis dikuasai</b><p class="small muted">Centang jenis soal yang sudah kamu kuasai. Hanya jenis yang masuk kisi-kisi 674.</p></div></div>' +
+    $a.innerHTML = '<div class="card cap-atas">' + pring(pAll, pAll + '<small>persen</small>', 'xl') + '<div><b class="f">' + all.k + ' dari ' + all.n + ' jenis dikuasai</b><p class="small muted">Centang jenis soal yang sudah kamu kuasai. Analogi kata tidak dihitung karena di luar kisi-kisi.</p></div></div>' +
       '<div class="seg">' + segs + '</div>' +
       '<p class="muted small" style="margin:0 0 14px">Tanda <span class="badge ok">siap dicentang?</span> muncul bila kamu sudah mengerjakan ≥10 soal jenis itu dengan ketepatan ≥80%.</p>' +
       '<div class="cap-grid stagger">' + cards + '</div>';

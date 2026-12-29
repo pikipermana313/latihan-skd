@@ -1,5 +1,6 @@
 /* Materi halaman Pembahasan.
  * kisi: true = dipakai sebagai patokan belajar (TWK dan TKP: KepmenPANRB 674/2026; TIU: 10 PDF dan try out bimbel paket 46-48).
+ * kisi: false = di luar kisi-kisi: tidak masuk daftar ceklis (Ketercapaian, Fokus), kemajuan, dan campuran semua jenis; analogi kata atas keputusan pemakai.
  * Topik TIU yang semua jenisnya disimpan tidak ditampilkan (lihat akhir data/jenis.js).
  * cara/trik/jebakan: daftar butir (boleh HTML sederhana).
  */
@@ -88,11 +89,6 @@ SKD.materi = [
   jebakan: ['Berhenti setelah satu unsur cocok.', 'Hanya memeriksa baris terakhir.'] },
 
 /* ---------------- TIU: tidak tertulis di Kepmen 674 ---------------- */
-{ id: 'analogi-kata', b: 'TIU', n: 'Analogi Kata', kisi: true,
-  apa: 'Mencari pasangan kata dengan hubungan yang sama. Tidak tertulis di Kepmen 674, tetapi muncul di try out bimbel, biasanya hanya 2 soal.',
-  cara: ['Buat kalimat penghubung, misalnya "A dipakai untuk mengukur B".', 'Uji kalimat itu pada tiap opsi.'],
-  trik: ['Bila dua opsi cocok, perjelas kalimatnya.', 'Perhatikan urutan dan kelas kata.'],
-  jebakan: ['Pasangan yang berkaitan tema tetapi hubungannya lain.', 'Urutan terbalik.'] },
 { id: 'verbal', b: 'TIU', n: 'Penalaran Verbal (argumen)', kisi: false,
   apa: 'Menilai argumen: asumsi, penguat/pelemah, hubungan sebab-akibat. Nama subtopik ini tidak tercantum di Kepmen 674, tetapi melatih daya nalar yang dekat dengan penalaran induktif.',
   cara: ['Tentukan klaim utamanya.', 'Cari alasan yang menopangnya.', 'Uji tiap opsi: menguatkan, melemahkan, atau tidak relevan.'],
@@ -108,6 +104,11 @@ SKD.materi = [
   cara: ['Ubah huruf menjadi nomor (A=1 … Z=26).', 'Kerjakan seperti deret angka.'],
   trik: ['Patokan: E=5, J=10, O=15, T=20, Y=25.', 'Huruf mundur dan maju sering dalam dua larik.'],
   jebakan: ['Salah hitung saat melewati Z.'] },
+{ id: 'analogi-kata', b: 'TIU', n: 'Analogi Kata', kisi: false,
+  apa: 'Mencari pasangan kata dengan hubungan yang sama. Di luar kisi-kisi resmi (Kepmen 674/2026) dan tidak dihitung dalam daftar ceklis, tetapi masih muncul di try out bimbel, biasanya 2 soal.',
+  cara: ['Buat kalimat penghubung, misalnya "A dipakai untuk mengukur B".', 'Uji kalimat itu pada tiap opsi.'],
+  trik: ['Bila dua opsi cocok, perjelas kalimatnya.', 'Perhatikan urutan dan kelas kata.'],
+  jebakan: ['Pasangan yang berkaitan tema tetapi hubungannya lain.', 'Urutan terbalik.'] },
 
 /* ---------------- TKP ---------------- */
 { id: 'pelayanan', b: 'TKP', n: 'Pelayanan Publik', t: 'Pelayanan publik', kisi: true,

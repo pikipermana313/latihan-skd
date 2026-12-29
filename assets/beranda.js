@@ -69,7 +69,7 @@
 
   /* ================= FOKUS HARI INI ================= */
   /* skd-fokus = [[id topik, ...] urutan prioritas pilihan sendiri, waktu ubah]; kosong = urutan otomatis (yang paling lemah dulu) */
-  function topikAda() { return SKD.materi.filter(function (m) { return A.babTopik(m.id).length; }); }
+  function topikAda() { return SKD.materi.filter(function (m) { return m.kisi && A.babTopik(m.id).length; }); }
   function urutOtomatis() {
     var t = topikAda().map(function (m, i) { var s = A.topikStat(m.id); return { id: m.id, i: i, v: s.done >= 3 ? s.acc : 101 }; });
     return t.sort(function (a, b) { return a.v - b.v || a.i - b.i; }).map(function (x) { return x.id; });

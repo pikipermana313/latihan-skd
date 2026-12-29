@@ -84,11 +84,12 @@
   var cfg = { lv: 'semua', mode: 'baru', n: 10 };
 
   function bar(p, cls) { return '<div class="bar thick ' + (cls || '') + '"><span style="width:' + (p || 0) + '%"></span></div>'; }
-  function kisiBadge(ok) { return ok ? '<span class="badge ok">Sesuai patokan</span>' : '<span class="badge warn">Di luar patokan</span>'; }
+  function kisiBadge(ok) { return ok ? '<span class="badge ok">Sesuai patokan</span>' : '<span class="badge warn">Di luar kisi-kisi</span>'; }
   var TIU_KEL = [
-    [IC('obrolan') + ' Verbal (penalaran)', ['silogisme', 'induktif', 'analitis', 'analogi-kata', 'verbal']],
+    [IC('obrolan') + ' Verbal (penalaran)', ['silogisme', 'induktif', 'analitis', 'verbal']],
     [IC('angka') + ' Numerik', ['berhitung', 'deret', 'perbandingan', 'cerita', 'kecukupan', 'deret-huruf']],
-    [IC('bentuk') + ' Figural', ['fig-serial', 'fig-analogi', 'fig-matriks']]
+    [IC('bentuk') + ' Figural', ['fig-serial', 'fig-analogi', 'fig-matriks']],
+    [IC('buku') + ' Di luar kisi-kisi', ['analogi-kata']]
   ];
   A.gridTopik = function (b, list, card) {
     function grid(arr) { return '<div class="grid g3 stagger">' + arr.map(card).join('') + '</div>'; }
@@ -115,7 +116,7 @@
     $a.innerHTML = '<div class="page-hero hero-lat"><div><span class="hero-ikon">' + IC('pensil') + '</span><h1>Latihan Soal</h1><p>Satu soal per halaman. Jawab, langsung tahu benar atau salah beserta alasannya.</p></div>' +
       '<div class="hero-stats"><div><b>' + st.done + '</b><span>soal dikerjakan</span></div><div><b>' + (st.acc == null ? '–' : st.acc + '%') + '</b><span>ketepatan</span></div><div><b>' + st.streak + IC('api') + '</b><span>hari beruntun</span></div></div></div>' +
       '<div class="seg">' + SEC.map(function (b) { return '<button class="seg-b b-' + b + (ST.b === b ? ' on' : '') + '" data-b="' + b + '">' + IKON_B[b] + ' ' + b + '</button>'; }).join('') + '</div>' +
-      '<a class="card salah-card mix-card" href="#/latihan/campur-' + ST.b + '"><span class="tc-ikon">' + IC('acak') + '</span><div style="flex:1"><h3 style="margin:0">Campuran semua jenis ' + ST.b + '</h3><span class="muted small">Soal acak dari ' + SKD.jenis.filter(function (j) { var mm = MBY[j.topik]; return mm && mm.b === ST.b; }).length + ' jenis di ' + topiks.length + ' topik ' + ST.b + ', dibagi merata.</span></div><b class="small">Mulai →</b></a>' +
+      '<a class="card salah-card mix-card" href="#/latihan/campur-' + ST.b + '"><span class="tc-ikon">' + IC('acak') + '</span><div style="flex:1"><h3 style="margin:0">Campuran semua jenis ' + ST.b + '</h3><span class="muted small">Soal acak dari ' + SKD.jenis.filter(function (j) { var mm = MBY[j.topik]; return mm && mm.b === ST.b && mm.kisi; }).length + ' jenis di ' + topiks.filter(function (m) { return m.kisi && topikJenis(m.id).length; }).length + ' topik ' + ST.b + ', dibagi merata.</span></div><b class="small">Mulai →</b></a>' +
       A.gridTopik(ST.b, topiks, card) +
       '<a class="card salah-card" href="#/latihan/salah"><span class="tc-ikon">' + IC('ulang') + '</span><div style="flex:1"><h3 style="margin:0">Soal yang pernah salah</h3><span class="muted small">' + (st.wrong ? 'Ada ' + st.wrong + ' soal untuk diulang sampai benar.' : 'Belum ada. Soal yang salah akan terkumpul di sini.') + '</span></div><b class="small">' + (st.wrong ? 'Ulangi →' : '') + '</b></a>' + A.footer();
     $a.querySelectorAll('[data-b]').forEach(function (b) { b.onclick = function () { ST.b = b.dataset.b; pageUtama(); }; });
@@ -153,7 +154,7 @@
   function mixJenis(id) {
     var k = mixKey(id);
     if (!k) return JBY[id] && !JBY[id].simpan ? [JBY[id]] : [];
-    if (SEC.indexOf(k) >= 0) return SKD.jenis.filter(function (j) { var m = MBY[j.topik]; return m && m.b === k; });
+    if (SEC.indexOf(k) >= 0) return SKD.jenis.filter(function (j) { var m = MBY[j.topik]; return m && m.b === k && m.kisi; });   // topik di luar kisi-kisi dilatih terpisah
     return MBY[k] ? topikJenis(k) : [];
   }
   function srcRefs(id, lv) { var r = []; mixJenis(id).forEach(function (j) { r = r.concat(jenisRefs(j.id, lv)); }); return r; }
