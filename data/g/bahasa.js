@@ -149,4 +149,6 @@ GM.misi.redaksi = [
     ['Ia tidak hadir', 0, 'Tidak hadir adalah arti kata <b>absen</b>.']] }
 ], ringkas: [['buku', 'Denotatif <b>asli</b>, konotatif <b>kiasan</b>'], ['layar', '<b>Unduh, unggah, daring, luring</b>'], ['orang', 'Acuh = <b>peduli</b>, bergeming = <b>diam</b>'], ['cari', 'Tebak arti dari <b>konteks</b>']] }
 ];
+/* Jenis Makna kata tidak ada di patokan TWK (SKD.jenisSimpan di data/jenis.js): misinya disimpan, tidak ditampilkan. */
+GM.misi.redaksi = GM.misi.redaksi.filter(m => m.id !== 'bhs-makna');
 }

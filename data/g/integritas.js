@@ -2,6 +2,10 @@
  * judul misi (n) sama dengan nama jenis soal di data/jenis.js.
  * Jenis langkah (t) dijelaskan di LANGKAH, assets/game/mesin.js. Ikon dan barang juga ada di sana.
  */
+GM.ruang('int-teladan', { tema: 'museum', pintu: 'Galeri', siapa: 'laras', benda: {
+  papan: ['papan', 'A', 'Sembilan nilai', { j: 'Integritas', w: GM.W.r, k: [[GM.W.g, 'Jujur'], [GM.W.b, 'Berani']] }], layar: ['layar', 'B', 'Kisah sepatu Hatta', { k: [[GM.W.y, 'Hatta'], [GM.W.g, 'Natsir']] }], rak: ['rak', 'C', 'Rak kisah tokoh'],
+  telepon: ['telepon', 'E', 'Telepon dinas Lopa'], patung: ['patung', 'D', 'Patung Hoegeng'], upg: ['kotak', 'F', 'Kotak lapor UPG', { s: 'UPG', w: GM.W.g }], meja: ['meja', 'G', 'Meja kerja', { s: 'Meja' }] } });
+
 GM.misi.pelayanan = [
 { id: 'int-gratifikasi', n: 'Gratifikasi dan suap', adegan: 'loket', langkah: [
   { t: 'dialog', siapa: 'ratna', mood: 'senang', teks: 'Selamat datang. Ini hari pertama Anda di loket. Sebelum warga datang, <b>kenali dulu istilahnya</b>, lalu pelajari tiga benda di ruangan ini.', tombol: 'Mulai' },
@@ -153,5 +157,37 @@ GM.misi.pelayanan = [
     sampah: ['Buang saja', 0, 'Pemalsuan anggaran adalah pelanggaran berat. Membuang bukti <b>ikut menutupinya</b>.'] } },
   { t: 'urut', judul: 'Susun cara melapor', teks: 'Bangun tangga lima langkah melapor. Apa langkah pertama?', butir: ['Pastikan faktanya', 'Ukur berat pelanggarannya', 'Pilih jalur yang resmi', 'Jaga kerahasiaannya', 'Serahkan prosesnya ke pihak berwenang'], salah: 'Belum tepat. Mulai dari <b>fakta</b>, tentukan <b>beratnya</b>, baru pilih <b>jalurnya</b>.', jelas: 'Urutannya: <b>fakta, ukur, jalur resmi, rahasia, serahkan proses</b>.' },
   { t: 'cocok', judul: 'Pilih salurannya', teks: 'Ke mana urusan ini disampaikan?', pasang: [['Petugas loket menunda layanan warga tanpa alasan (maladministrasi)', 'Ombudsman'], ['Dugaan korupsi proyek jalan', 'KPK'], ['Saksi menerima ancaman dan butuh perlindungan', 'LPSK'], ['Pengawasan internal di instansi pemerintah', 'Inspektorat']], jelas: '<b>Ombudsman</b> untuk maladministrasi, <b>KPK</b> untuk korupsi, <b>LPSK</b> untuk perlindungan.' }
-], ringkas: [['cari', '<b>Pastikan fakta</b>, bukan dugaan'], ['jalur', 'Ringan <b>diingatkan</b>, berat <b>dilaporkan</b>'], ['rahasia', '<b>Jaga rahasia</b>, jangan diviralkan'], ['perisai', 'Pelapor dilindungi <b>LPSK</b>']] }
+], ringkas: [['cari', '<b>Pastikan fakta</b>, bukan dugaan'], ['jalur', 'Ringan <b>diingatkan</b>, berat <b>dilaporkan</b>'], ['rahasia', '<b>Jaga rahasia</b>, jangan diviralkan'], ['perisai', 'Pelapor dilindungi <b>LPSK</b>']] },
+
+{ id: 'int-teladan', n: 'Nilai integritas dan keteladanan tokoh', adegan: 'int-teladan', langkah: [
+  { t: 'dialog', siapa: 'laras', mood: 'senang', teks: 'Selamat datang di Galeri Keteladanan. Di sini Anda belajar <b>membaca nilai</b> dari tindakan para tokoh.', tombol: 'Mulai' },
+  { t: 'kenali', istilah: [
+    ['nilai', 'Integritas', '<b>Pikiran, ucapan, dan tindakan selaras</b>. Nilainya tampak dari perbuatan, bukan dari jabatan.', 'papan'],
+    ['orang', 'Keteladanan', '<b>Perbuatan baik yang patut dicontoh</b>. Yang dicontoh adalah nilainya.', 'patung'],
+    ['uang', 'Sederhana', 'Hidup <b>sesuai kebutuhan dan kemampuan</b>, tanpa memaksakan gaya hidup.', 'layar'],
+    ['perisai', 'Berani', '<b>Mempertahankan yang benar</b> walaupun ada risikonya.'],
+    ['timbang', 'Adil', 'Memakai <b>ukuran yang sama</b> untuk semua orang.'],
+    ['gedung', 'Trisula KPK', 'Tiga cara memberantas korupsi: <b>penindakan, pencegahan, dan pendidikan</b>.']] },
+  { t: 'belajar', benda: {
+    layar: ['uang', 'Mohammad Hatta', '<p>Hatta menyimpan <b>gambar sepatu Bally</b> yang ingin dibelinya. Sepatu itu tidak pernah terbeli sampai ia wafat.</p><p><b>Nilai:</b> sederhana. Ia tidak memakai jabatannya untuk memperoleh sepatu itu.</p>'],
+    patung: ['tolak', 'Hoegeng Imam Santoso', '<p>Saat bertugas di Medan, rumah dinasnya diisi <b>perabot mewah</b> oleh pengusaha judi. Hoegeng mengeluarkannya dari rumah.</p><p><b>Nilai:</b> berani dan jujur.</p>'],
+    telepon: ['telepon', 'Baharuddin Lopa', '<p>Lopa <b>mengunci telepon dinas</b> di rumahnya agar tidak dipakai keluarga untuk urusan pribadi.</p><p><b>Nilai:</b> disiplin. Fasilitas negara dipakai untuk tugas.</p>'] } },
+  { t: 'cocok', judul: 'Pasangkan tokohnya', teks: 'Siapa yang melakukan tindakan ini?', pasang: [['Memakai jas bertambal saat menjadi menteri', 'Mohammad Natsir'], ['Menyimpan gambar sepatu yang tidak pernah terbeli', 'Mohammad Hatta'], ['Mengeluarkan perabot dari pengusaha judi', 'Hoegeng'], ['Mengunci telepon dinas di rumah', 'Baharuddin Lopa'], ['Menolak tamu yang ingin membicarakan perkara', 'Artidjo Alkostar']], jelas: 'Ingat <b>tindakannya</b> lebih dulu, lalu nilainya.' },
+  { t: 'datang', siapa: 'darma', mood: 'senang', prop: 'parsel', dari: [4.6, -4.2, 0], ke: [3, -1.2], anda: [.5, -1.2], judul: 'Tamu datang', teks: 'Seorang pengusaha membawa bingkisan. Izin usahanya sedang Anda periksa.' },
+  { t: 'pilih', siapa: 'darma', mood: 'senang', teks: '"Ini hadiah kecil. Tidak ada hubungannya dengan izin saya."', opsi: [
+    ['Tolak dengan sopan dan lanjutkan pemeriksaan sesuai aturan', 1, 'Seperti Hoegeng, Anda <b>menolak pemberian</b> dari pihak yang berkepentingan.'],
+    ['Terima, lalu periksa izinnya lebih ketat', 0, 'Pemberian itu tetap <b>terkait jabatan Anda</b>. Memperketat pemeriksaan tidak menghapusnya.'],
+    ['Taruh bingkisan itu di pinggir jalan', 0, 'Yang diteladani adalah <b>nilainya</b>. Sekarang ada cara resmi untuk menolak dan melaporkan pemberian.']] },
+  { t: 'pergi', siapa: 'darma', ke: [4.6, -4.2], teks: '"Baik, saya bawa pulang. Silakan periksa seperti biasa."' },
+  { t: 'bawa', prop: 'parsel', dari: 'meja', judul: 'Bingkisan tanpa nama', teks: 'Sore harinya ada bingkisan di meja Anda. <b>Pengirimnya tidak diketahui</b>, jadi tidak bisa dikembalikan.', tanya: 'Bagaimana meneladani Hoegeng dengan aturan sekarang?', tempat: {
+    upg: ['Laporkan ke UPG', 1, 'Nilainya sama dengan sikap Hoegeng, dan caranya mengikuti <b>prosedur yang berlaku</b>.'],
+    rak: ['Simpan di rak', 0, 'Menyimpannya diam-diam berarti <b>menyembunyikan pemberian</b>.'],
+    patung: ['Taruh di dekat patung', 0, 'Memajang bingkisan tidak menyelesaikan kewajiban Anda untuk <b>melaporkannya</b>.'] } },
+  { t: 'pilah', berdiri: [1.2, 2.6], judul: 'Sejalan dengan teladan?', tanya: 'Tindakan ini sejalan atau bertentangan dengan teladan tokoh?', tempat: { upg: 'Sejalan', meja: 'Bertentangan' }, butir: [
+    ['uang', 'uang', 'Mengembalikan sisa uang perjalanan dinas', 'upg', 'Uang yang tidak terpakai <b>bukan milik pribadi</b>.'],
+    ['ponsel', 'telepon', 'Meminjamkan ponsel kantor kepada anak untuk bermain', 'meja', 'Lopa menjaga telepon dinas dari <b>urusan pribadi keluarga</b>.'],
+    ['map', 'timbang', 'Memeriksa berkas teman dengan syarat yang sama', 'upg', 'Memakai <b>ukuran yang sama</b> adalah wujud keadilan.'],
+    ['amplop', 'amplop', 'Memberi tahu saudara tentang rencana lelang yang masih rahasia', 'meja', 'Hatta menjaga <b>rahasia jabatan</b>, bahkan dari istrinya.']] },
+  { t: 'cocok', judul: 'Trisula KPK', teks: 'Termasuk cara yang mana?', pasang: [['Menyidik dan menuntut pelaku korupsi', 'Penindakan'], ['Memperbaiki sistem layanan agar celahnya tertutup', 'Pencegahan'], ['Mengajarkan nilai kejujuran di sekolah', 'Pendidikan']], jelas: 'Penindakan membuat <b>takut</b>, pencegahan membuat <b>sulit</b>, pendidikan membuat <b>tidak ingin</b> korupsi.' }
+], ringkas: [['cari', 'Cari <b>tindakan</b> tokoh, bukan jabatannya'], ['nilai', 'Pilih nilai yang <b>paling langsung</b> tampak'], ['lapor', 'Teladani <b>nilainya</b>, pakai prosedur sekarang'], ['gedung', 'Trisula: <b>penindakan, pencegahan, pendidikan</b>']] }
 ];
