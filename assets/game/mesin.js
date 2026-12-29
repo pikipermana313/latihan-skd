@@ -248,6 +248,7 @@ function bingkai(n) {
   const dt = Math.max(0, Math.min((n - lama) / 1000, .05)); lama = n; wk += dt;
   for (const j of [...gerak]) j(dt);
   if (info.tiap && !diam) info.tiap(wk, dt);
+  kendali(dt);
   for (const o of semua) {
     const s = o.jalan ? Math.sin(wk * 13) * .65 : 0; o.kk.rotation.x = s; o.kn.rotation.x = -s; o.lk.rotation.x = o.bawa ? -1.35 : o.loncat ? -2.7 : -s; o.ln.rotation.x = o.bawa ? -1.35 : o.loncat ? -2.7 : s;
     o.tb.position.y = o.jalan ? Math.abs(s) * .1 : o.loncat ? Math.abs(Math.sin(wk * 7)) * .35 : 0; o.kp.position.y = 2.08 + (diam ? 0 : Math.sin(wk * 2.2 + o.g.id) * .015);
@@ -301,8 +302,11 @@ for (const [i, f] of [['dekat', .62], ['jauh', 1.6]]) $(i).onclick = () => zum(f
 stage.addEventListener('wheel', e => { if (!info.geser) return; e.preventDefault(); zum(Math.exp(jepit(e.deltaY * (e.deltaMode ? 30 : 1), -240, 240) * .0015), ...tengah(e.clientX, e.clientY), 1); }, { passive: false });
 stage.addEventListener('pointerdown', e => {
   const tombol = e.target.closest('button'); if (tombol && !(info.geser && tombol.classList.contains('tanda'))) return;
-  jari.set(e.pointerId, [e.clientX, e.clientY]); if (jari.size === 2) { const [p, q] = [...jari.values()]; jarak = Math.hypot(p[0] - q[0], p[1] - q[1]); if (tekan) tekan.g = 1; for (const i of jari.keys()) stage.setPointerCapture(i); return; }
-  tekan = { x: e.clientX, y: e.clientY, p: putar, g: 0, tombol }; if (!tombol) stage.setPointerCapture(e.pointerId);
+  jari.set(e.pointerId, [e.clientX, e.clientY]); if (jari.size === 2) { const [p, q] = [...jari.values()]; jarak = Math.hypot(p[0] - q[0], p[1] - q[1]); if (tekan) { tekan.g = 1; if (tekan.tokoh) { tekan.tokoh = false; setTuas(0, 0); } } for (const i of jari.keys()) stage.setPointerCapture(i); return; }
+  tekan = { x: e.clientX, y: e.clientY, p: putar, g: 0, tombol };
+  /* menyeret tokohnya sendiri = berjalan mengikuti jari */
+  if (info.geser && pilih && !tombol && fok.l <= info.dekat) { const q = letakAnda(); tekan.tokoh = Math.hypot(q[0] - e.clientX, q[1] - e.clientY) < 42; }
+  if (!tombol) stage.setPointerCapture(e.pointerId);
 });
 stage.addEventListener('pointermove', e => {
   const l = jari.get(e.pointerId); if (!l || !tekan) return; const dx = e.clientX - l[0], dy = e.clientY - l[1];
@@ -310,17 +314,55 @@ stage.addEventListener('pointermove', e => {
   if (!tekan.g) { tekan.g = 1; stage.setPointerCapture(e.pointerId); }
   jari.set(e.pointerId, [e.clientX, e.clientY]);
   if (!info.geser) { putar = jepit(tekan.p - (e.clientX - tekan.x) * .004, -.55, .55); return; }
+  if (tekan.tokoh && jari.size === 1) { const q = letakAnda(); setTuas((e.clientX - q[0]) / 70, (e.clientY - q[1]) / 70); return; }
   if (jari.size === 1) { pindah(dx, dy); return; }
   if (jari.size === 2) { const [p, q] = [...jari.values()], j = Math.hypot(p[0] - q[0], p[1] - q[1]); pindah(dx / 2, dy / 2); if (j > 0 && jarak > 0) zum(jarak / j, ...tengah((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), 1); jarak = j; }
 });
 /* jari yang dilepas di luar panggung (sebelum bergerak) tetap harus dilupakan */
-const angkat = e => { jari.delete(e.pointerId); if (!jari.size) tekan = null; };
+const angkat = e => { jari.delete(e.pointerId); if (tekan && tekan.tokoh) setTuas(0, 0); if (!jari.size) tekan = null; };
 addEventListener('pointercancel', angkat); addEventListener('pointerup', angkat);
 stage.addEventListener('pointerup', e => {
   const q = tekan; if (!q || q.g || q.tombol || jari.size > 1 || !jari.has(e.pointerId) || !pilih) return; const r = stage.getBoundingClientRect();
   sinar.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, cam);
   const k = sinar.intersectObject(R, true)[0]; let o = k && k.object; while (o && !o.userData.id) o = o.parent; if (k) pilih(o && o.userData.id, k.point);
 });
+
+/* ---------- Tokoh dikendalikan pemain (hanya di map besar) ---------- */
+/* tuas = arah di layar, panjang 0..1; berasal dari lingkaran kiri bawah, seretan pada tokoh, atau papan tik */
+const tuas = { x: 0, y: 0 }, tombolArah = new Set(), ARAH = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0] };
+let melangkah = false, dekatId = null;
+function setTuas(x, y) { const n = Math.max(1, Math.hypot(x, y)); tuas.x = x / n; tuas.y = y / n; $('tombolTuas').style.transform = `translate(${tuas.x * 34}px,${tuas.y * 34}px)`; }
+function kendali(dt) {
+  const boleh = !!(info.geser && pilih && anda); $('tuas').hidden = !boleh;
+  if (!boleh) { if (melangkah) { melangkah = false; setTuas(0, 0); } if (dekatId) { dekatId = null; $('masuk').hidden = true; } return; }
+  let { x, y } = tuas; for (const t of tombolArah) { x += ARAH[t][0]; y += ARAH[t][1]; }
+  const n = Math.hypot(x, y), p = anda.g.position;
+  if (n > .15) {
+    const a = .74 + yaw, v = Math.min(1, n) * 7 * dt / n, dx = (x * Math.cos(a) + y * Math.sin(a)) * v, dz = (y * Math.cos(a) - x * Math.sin(a)) * v;
+    /* menabrak: coba bergeser menyusuri salah satu sumbu; kalau sudah terjepit, boleh keluar asal tetap di darat */
+    const jepitan = kena(p.x, p.z), bisa = (i, j) => jepitan ? !info.darat || info.darat(i, j) : !kena(i, j);
+    if (bisa(p.x + dx, p.z + dz)) { p.x += dx; p.z += dz; } else if (bisa(p.x + dx, p.z)) p.x += dx; else if (bisa(p.x, p.z + dz)) p.z += dz;
+    let d = (Math.atan2(dx, dz) - anda.g.rotation.y) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; anda.g.rotation.y += d * Math.min(1, dt * 12);
+    if (ke.l > info.dekat) { ke.l = 18; ke.t = 16; } ke.x = p.x; ke.y = .8; ke.z = p.z; anda.jalan = 1; melangkah = true;
+  } else if (melangkah) { anda.jalan = 0; melangkah = false; }
+  let id = null, j = 2.4; for (const el of tanda) if (!el.classList.contains('pulau')) { const q = benda[el.dataset.id].berdiri, r = Math.hypot(q[0] - p.x, q[1] - p.z); if (r < j) { j = r; id = el.dataset.id; } }
+  if (id !== dekatId) { dekatId = id; $('masuk').hidden = !id; if (id) $('masuk').textContent = 'Masuk ' + benda[id].label; }
+}
+$('masuk').onclick = () => { if (dekatId && pilih) pilih(dekatId); };
+{
+  const el = $('tuas'); let jariTuas = null;
+  const arah = e => { const r = el.getBoundingClientRect(); setTuas((e.clientX - r.left - r.width / 2) / 40, (e.clientY - r.top - r.height / 2) / 40); };
+  el.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); jariTuas = e.pointerId; el.setPointerCapture(e.pointerId); arah(e); });
+  el.addEventListener('pointermove', e => { if (e.pointerId === jariTuas) arah(e); });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(t, e => { if (e.pointerId === jariTuas) { jariTuas = null; setTuas(0, 0); } });
+}
+addEventListener('keydown', e => {
+  if (!info.geser || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (ARAH[e.code]) { if (pilih) { tombolArah.add(e.code); e.preventDefault(); } } else if (e.code === 'Enter' && dekatId && pilih && document.activeElement === document.body) pilih(dekatId);
+});
+addEventListener('keyup', e => tombolArah.delete(e.code)); addEventListener('blur', () => tombolArah.clear());
+/* letak tokoh di layar, dari sudut kiri atas halaman */
+function letakAnda() { const r = stage.getBoundingClientRect(); V.set(anda.g.position.x, 1.2, anda.g.position.z).project(cam); return [r.left + (V.x + 1) / 2 * r.width, r.top + (1 - V.y) / 2 * r.height]; }
 
 /* ---------- Panel ---------- */
 function panel({ siapa = 'anda', mood = 'biasa', gambar, judul, kelas = '', html = '', tombol = [], lebar }) {

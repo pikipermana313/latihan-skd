@@ -39,8 +39,8 @@ const labelGedung = SEMUA.flatMap(K => K.tempat.map(([t, nama, topik, pendek]) =
 async function kota(K) {
   const n = peta(), naik = PANGKAT.find(p => p[0] > n), hash = K ? K.alamat : '';
   if (K) { kepala(K.nama, 'Peta', '#'); const [x, z] = GM.pusatKawasan(K.alamat); GM.sorot(x - .3, .6, z + .3, 25, 21); } else { kepala('Kota SKD', 'Beranda', 'index.html#/'); GM.lepas(); }
-  panel(K ? { mood: 'senang', judul: `Pulau ${K.bidang}`, tombol: tab(K), html: `<p>Ketuk gedung untuk membuka misinya. Bintang di pulau ini: <b>${jml(K)} dari ${penuh(K)}</b>.</p>` }
-    : { mood: 'senang', judul: n ? 'Pilih pulau' : 'Selamat datang di Kota SKD', tombol: tab(), html: `<p>Ketuk pulau TWK, TIU, atau TKP. Geser untuk memindahkan peta, cubit atau tekan + dan − untuk zoom.${naik ? ` Pangkat berikutnya: <b>${naik[1]}</b>, ${naik[0] - n} bintang lagi.` : ''}</p>` });
+  panel(K ? { mood: 'senang', judul: `Pulau ${K.bidang}`, tombol: tab(K), html: `<p>Berjalanlah ke gedung dengan lingkaran merah, atau ketuk gedungnya. Bintang di pulau ini: <b>${jml(K)} dari ${penuh(K)}</b>.</p>` }
+    : { mood: 'senang', judul: n ? 'Pilih pulau' : 'Selamat datang di Kota SKD', tombol: tab(), html: `<p>Geser lingkaran merah untuk berjalan, atau ketuk pulau yang dituju. Geser laut untuk memindahkan peta, cubit untuk zoom.${naik ? ` Pangkat berikutnya: <b>${naik[1]}</b>, ${naik[0] - n} bintang lagi.` : ''}</p>` });
   const id = await ketuk([...SEMUA.map(P => [P.alamat, `${P.bidang}\n${jml(P)}/${penuh(P)} bintang`, 'pulau']), ...labelGedung]);
   if (SEMUA.some(P => P.alamat === id)) { if (id === hash) rute(); else location.hash = id; return; }
   const T = kotaDari(id).tempat.find(t => t[0] === id), q = GM.benda()[id], p = q.g.position;
