@@ -179,9 +179,9 @@
     'Perkiraan boleh, kepastian angka tidak.|Pantau hasil setelah mengambil tindakan.',
     'perkiraan|prediksi|keputusan|tindakan yang|langkah|rencana|diperkirakan|didukung data');
   J('ind-argumen', 'induktif', 'Memperkuat dan memperlemah argumen',
-    'Ada pendapat beserta alasannya; pilih pernyataan yang paling memperkuat, memperlemah, atau dikecualikan.',
+    'Ada pendapat beserta alasannya; pilih pernyataan yang paling memperkuat, memperlemah, atau dikecualikan. Ada juga bentuk dua argumen dan satu fakta: tentukan argumen mana yang diperkuat atau diperlemah.',
     'Tentukan pendapat dan alasannya.|Lingkari perintahnya: memperkuat, memperlemah, atau kecuali.|Uji tiap opsi: membuat pendapat makin yakin, makin ragu, atau tidak berpengaruh.',
-    'Penguat terbaik: data pembanding yang keadaannya sama.|Pelemah terbaik: ada penyebab lain, atau sebabnya ada tetapi akibatnya tidak muncul.',
+    'Penguat terbaik: data pembanding yang keadaannya sama.|Pelemah terbaik: ada penyebab lain, atau sebabnya ada tetapi akibatnya tidak muncul.|Dua argumen dan fakta: cari usulan yang <b>sudah dijalankan</b> dan <b>ada data hasilnya</b>. Hasil sesuai berarti memperkuat, hasil tidak sesuai berarti memperlemah. Tanpa data hasil, tidak berkaitan.',
     '', '', 'Pendapat: lampu jalan mengurangi kecelakaan malam. Pelemah: pada bulan yang sama jalan juga diperbaiki.');
 
   J('ana-urut', 'analitis', 'Urutan dan posisi',
