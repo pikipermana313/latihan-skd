@@ -3,7 +3,7 @@
  * Tiap fungsi mengembalikan { mulai:[x,z,arah], pemandu:[x,z,arah], tangga:[x,z], langit, terang, fok }.
  */
 {
-const { b, tulis, grup, halang, W } = GM, A = GM.adegan, KANAN = Math.PI / 2;
+const { b, tulis, grup, halang, W, angin } = GM, A = GM.adegan, KANAN = Math.PI / 2;
 const r = () => GM.R();
 const baru = (x, z, ry) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; r().add(g); return g; };
 
@@ -16,8 +16,8 @@ function cangkang({ lantai = ['#e6cfa4', '#f0ddb8'], dinding = ['#f7efe0', '#ecd
   b(R, '#6d4327', 4.6, 0, -4.98, 1.9, 3.1, .12); b(R, '#a9683b', 4.6, 0, -4.92, 1.55, 2.9, .12); b(R, W.y, 5.15, 1.3, -4.84, .14, .14, .12); b(R, lis, 4.6, .01, -4, 1.7, .05, 1.2);
   tulis(R, pintu, W.b, '#ffffff', 4.6, 3.5, -4.96, 1.9, .43);
 }
-function pohon(x, z, s = 1) { const R = r(); b(R, '#c4643a', x, 0, z, .7 * s, .6 * s, .7 * s); for (const [a, y, c, u, w] of [[0, .6, 0, .75, '#2f8f4e'], [.25, 1.1, .1, .6, '#46ad62'], [-.22, 1.2, -.12, .55, '#2f8f4e'], [.05, 1.6, .05, .5, '#5cc277']]) b(R, w, x + a * s, y * s, z + c * s, u * s, u * s, u * s); halang(x, z, .7 * s, .7 * s); }
-function rindang(x, z, s = 1) { const R = r(); b(R, '#6d4327', x, 0, z, .3 * s, 1.1 * s, .3 * s); b(R, '#3f9a55', x, 1 * s, z, 1.4 * s, .8 * s, 1.4 * s); b(R, '#55b869', x, 1.8 * s, z, .95 * s, .6 * s, .95 * s); halang(x, z, .3 * s, .3 * s); }
+function pohon(x, z, s = 1) { const R = r(); b(R, '#c4643a', x, 0, z, .7 * s, .6 * s, .7 * s); for (const [a, y, c, u, w] of [[0, .6, 0, .75, '#2f8f4e'], [.25, 1.1, .1, .6, '#46ad62'], [-.22, 1.2, -.12, .55, '#2f8f4e'], [.05, 1.6, .05, .5, '#5cc277']]) angin(b(R, w, x + a * s, y * s, z + c * s, u * s, u * s, u * s), 'daun'); halang(x, z, .7 * s, .7 * s); }
+function rindang(x, z, s = 1) { const R = r(); b(R, '#6d4327', x, 0, z, .3 * s, 1.1 * s, .3 * s); angin(b(R, '#3f9a55', x, 1 * s, z, 1.4 * s, .8 * s, 1.4 * s), 'daun'); angin(b(R, '#55b869', x, 1.8 * s, z, .95 * s, .6 * s, .95 * s), 'daun'); halang(x, z, .3 * s, .3 * s); }
 function meja(p, x, z, a, d, w = '#a9683b') { b(p, w, x, .85, z, a, .14, d); for (const i of [-1, 1]) for (const j of [-1, 1]) b(p, '#6d4327', x + i * (a / 2 - .15), 0, z + j * (d / 2 - .15), .16, .85, .16); }
 function monitor(p, x, y, z, w = W.b) { b(p, '#24303c', x, y, z, .5, .1, .35); b(p, '#24303c', x, y + .1, z, .12, .2, .12); b(p, '#24303c', x, y + .25, z, 1.15, .75, .12); b(p, '#5fd0ee', x, y + .33, z + .06, 1, .6, .04); b(p, w, x - .2, y + .4, z + .09, .3, .2, .03); b(p, W.y, x + .2, y + .4, z + .09, .3, .4, .03); }
 function kursi(x, z, w, ry) { const g = baru(x, z, ry); b(g, w, 0, .5, 0, .75, .12, .75); b(g, w, 0, .6, -.32, .75, .75, .12); b(g, '#5b6670', 0, 0, 0, .14, .5, .14); halang(x, z, .6, .6); }

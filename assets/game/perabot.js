@@ -4,7 +4,7 @@
  * Tiap pembuat perabot menggambar di titik (0,0), menghadap +z, lalu mengembalikan tinggi labelnya.
  */
 {
-const { b, tulis, grup, halang, W } = GM, P = GM.perabot = {}, KANAN = Math.PI / 2;
+const { b, tulis, grup, halang, W, angin } = GM, P = GM.perabot = {}, KANAN = Math.PI / 2;
 const T = { A: [-3.3, -4.35, 0, -3.3, -3], B: [.4, -4.35, 0, .4, -3], C: [-5.35, -1, 1, -4, -1], D: [-5.2, 2.9, 1, -3.6, 2.9], E: [1.8, .9, 0, .2, .9], F: [4.8, 1.9, 0, 3.1, 3], G: [-.5, 4.3, 0, -.5, 3.1] };
 const TEMA = {
   museum: { lantai: ['#d9b98f', '#e6caa3'], dinding: ['#fbe9d2', '#efd8ba'], lis: W.r, jendela: [] },
@@ -22,7 +22,7 @@ const nama = (g, s, y, z, a = 1.2, w = W.k) => tulis(g, s, w, '#ffffff', 0, y, z
 P.papan = (g, o) => { b(g, W.o, 0, 1.05, -.55, 2.9, 2.2, .14); b(g, o.l || '#fff6e4', 0, 1.15, -.5, 2.66, 2, .14); tulis(g, o.j, o.w || W.r, '#ffffff', 0, 2.82, -.41, 2.5, .48); const k = o.k || [[W.r], [W.y], [W.b]], n = k.length, u = 2.5 / n; k.forEach(([w, s], i) => { const x = -1.25 + u * (i + .5); b(g, w, x, 1.35, -.46, u - .14, 1, .1); if (s) tulis(g, s, w, w === W.y || w === W.w || w === W.B ? W.k : '#ffffff', x, 1.85, -.4, u - .2, .7); }); return 3.5; };
 /* lempeng besar bertulisan */
 P.lempeng = (g, o) => { alas(g, W.s, 1.1, .4); b(g, o.w || W.b, 0, .4, 0, 2, 2, .3); b(g, '#ffffff', 0, .55, .1, 1.8, 1.7, .14); tulis(g, o.s, '#ffffff', o.w || W.b, 0, 1.4, .18, 1.65, 1.4); return 3; };
-P.bendera = g => { alas(g, '#e8eef2', .8, .35); b(g, W.y, 0, .35, 0, .1, 3, .1); b(g, W.r, .75, 2.7, 0, 1.4, .47, .06); b(g, '#ffffff', .75, 2.23, 0, 1.4, .47, .06); return 3.7; };
+P.bendera = g => { alas(g, '#e8eef2', .8, .35); b(g, W.y, 0, .35, 0, .1, 3, .1); for (let i = 0; i < 10; i++) { angin(b(g, W.r, .12 + i * .14, 2.7, 0, .15, .47, .06), 'kain'); angin(b(g, '#ffffff', .12 + i * .14, 2.23, 0, .15, .47, .06), 'kain'); } return 3.7; };
 P.vitrin = (g, o) => { b(g, '#6d4327', 0, 0, 0, 1.7, .9, 1); b(g, '#d9b98f', 0, .9, 0, 1.8, .08, 1.1); (P['_' + o.isi] || P._naskah)(g); for (const x of [-.8, .8]) for (const z of [-.45, .45]) b(g, W.y, x, .98, z, .07, 1.05, .07); b(g, W.y, 0, 2.03, 0, 1.7, .07, 1); if (o.s) nama(g, o.s, .5, .51, 1.4); return 2.7; };
 P._naskah = g => { b(g, '#fff6e4', 0, 1, 0, 1, .06, .7); for (let i = 0; i < 4; i++) b(g, W.S, 0, 1.06, -.22 + i * .14, .7, .02, .05); };
 P._uang = g => { b(g, W.g, -.3, .98, 0, .7, .25, .4); b(g, W.r, .35, .98, .05, .6, .16, .4); b(g, W.y, .1, 1.23, 0, .3, .1, .3); };
@@ -33,7 +33,7 @@ P.peta = (g, o = {}) => { b(g, W.o, 0, .9, -.55, 3.3, 2.1, .14); b(g, '#5fb3dd',
 P.globe = g => { alas(g, W.o, .9, .7); b(g, W.y, 0, .7, 0, .16, .3, .16); b(g, '#3f8fd0', 0, 1, 0, 1.1, 1.3, 1.1); b(g, '#3f8fd0', 0, 1.2, 0, 1.4, .9, 1.4); b(g, '#3f8fd0', 0, 1.2, 0, 1.1, .9, 1.55); for (const [x, y, z, a, t, d] of [[-.3, 1.7, .79, .5, .3, .04], [.3, 1.35, .79, .4, .35, .04], [.71, 1.6, .2, .04, .4, .6], [0, 2.3, 0, .6, .04, .5]]) b(g, '#55b869', x, y, z, a, t, d); return 3; };
 P.batik = g => { b(g, W.o, -1.1, 0, 0, .14, 2.6, .3); b(g, W.o, 1.1, 0, 0, .14, 2.6, .3); b(g, W.o, 0, 2.5, 0, 2.5, .14, .2); b(g, '#7a3b1d', 0, .6, 0, 1.9, 1.9, .08); for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) b(g, (i + j) % 2 ? '#e9c46a' : '#3a2414', -.72 + i * .36, .74 + j * .36, .05, .2, .2, .03); return 3.1; };
 P.gamelan = g => { b(g, W.r, 0, 0, 0, 2.2, .5, .9); b(g, W.y, 0, .5, 0, 2.3, .1, 1); for (let i = 0; i < 5; i++) { b(g, '#d99a2b', -.84 + i * .42, .6, 0, .32, .2, .6); b(g, W.y, -.84 + i * .42, .8, 0, .14, .1, .16); } b(g, W.o, -1.1, .6, -.35, .1, 1.6, .1); b(g, W.o, 1.1, .6, -.35, .1, 1.6, .1); b(g, W.o, 0, 2.1, -.35, 2.4, .14, .14); b(g, '#d99a2b', 0, 1.1, -.35, .9, .9, .12); b(g, W.y, 0, 1.4, -.26, .3, .3, .1); return 2.8; };
-P.pohon = g => { b(g, '#c4643a', 0, 0, 0, .9, .6, .9); b(g, '#6d4327', 0, .6, 0, .22, .8, .22); b(g, '#3f9a55', 0, 1.2, 0, 1.4, .8, 1.4); b(g, '#55b869', .1, 2, 0, .9, .6, .9); return 3.1; };
+P.pohon = g => { b(g, '#c4643a', 0, 0, 0, .9, .6, .9); b(g, '#6d4327', 0, .6, 0, .22, .8, .22); angin(b(g, '#3f9a55', 0, 1.2, 0, 1.4, .8, 1.4), 'daun'); angin(b(g, '#55b869', .1, 2, 0, .9, .6, .9), 'daun'); return 3.1; };
 P.komodo = g => { b(g, '#8fd074', 0, 0, 0, 2.3, .3, 1.2); const h = '#6b7050'; b(g, h, 0, .5, 0, 1.2, .4, .5); b(g, h, .8, .6, 0, .55, .32, .36); b(g, h, -.85, .5, 0, .6, .22, .26); for (const x of [-.4, .4]) for (const z of [-.3, .3]) b(g, h, x, .3, z, .18, .3, .16); b(g, W.r, 1.12, .66, 0, .2, .05, .06); b(g, W.k, .95, .8, .19, .07, .07, .02); return 1.9; };
 P.podium = (g, o = {}) => { b(g, '#8a5a38', 0, 0, 0, 1.3, 1.2, .8); b(g, '#a9683b', 0, 1.2, 0, 1.5, .12, 1); b(g, W.k, 0, 1.32, .1, .05, .5, .05); b(g, W.k, 0, 1.8, .1, .16, .2, .16); if (o.s) tulis(g, o.s, W.r, '#ffffff', 0, .75, .41, 1.1, .5); return 2.6; };
 P.patung = (g, o = {}) => { alas(g, '#e8eef2', 1, .9); const w = o.w || '#b58a4a'; b(g, w, 0, .9, 0, 1, .6, .55); b(g, w, 0, 1.5, 0, .3, .12, .3); b(g, w, 0, 1.6, 0, .62, .65, .6); b(g, '#3a2414', 0, 2.2, 0, .68, .16, .66); if (o.s) nama(g, o.s, .5, .51, .95); return 3; };
@@ -64,12 +64,13 @@ function letak(id, [jenis, tempat, label, o = {}], hias) {
   const [x, z, putar, bx, bz] = T[tempat], g = grup(id, x, z, [bx, bz], 3, label || ''); if (putar) g.rotation.y = KANAN;
   const t = P[jenis](g, o); GM.benda()[id].tinggi = t; GM.benda()[id].jatuh = Math.min(1.2, t * .5);
   if (jenis === 'buku') GM.benda()[id].taruh = 1.25;
-  const datar = ['papan', 'peta', 'layar'].includes(jenis); if (datar) halang(putar ? -6 : x, putar ? z : -5, putar ? .8 : 3, putar ? 3 : .8); else putar ? halang(x, z, 1.1, 2.3) : halang(x, z, 2.3, 1.1);
+  const datar = ['papan', 'peta', 'layar', 'foto'].includes(jenis); if (datar) halang(putar ? -6 : x, putar ? z : -5, putar ? .8 : 3, putar ? 3 : .8); else putar ? halang(x, z, 1.1, 2.3) : halang(x, z, 2.3, 1.1);
 }
+GM.letak = letak;
 GM.ruang = (nama, r) => { GM.adegan[nama] = () => {
   GM.cangkang({ ...TEMA[r.tema], pintu: r.pintu || 'Pintu' });
   for (const id in r.benda) letak(id, r.benda[id]);
   (r.hias || []).forEach((h, i) => letak('hias' + i, [h[0], h[1], '', h[2]]));
-  return { mulai: [-.6, .6, .7], pemandu: [-3, .3, .9], tangga: [-1.3, 1.9], siapa: r.siapa, langit: r.langit, terang: r.terang, sinar: r.sinar };
+  return { mulai: [-.6, .6, .7], pemandu: [-3, .3, .9], tangga: [-1.3, 1.9], siapa: r.siapa, langit: r.langit, terang: r.terang, sinar: r.sinar, senja: r.senja, ...(r.lain || {}) };
 }; };
 }

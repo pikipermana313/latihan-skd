@@ -47,7 +47,7 @@ GM.kawasan.negara = () => {
 };
 /* pulau yang sama dipakai sebagai adegan misi alur antarlembaga */
 GM.adegan.negara = () => {
-  b(GM.R(), LAUT, 0, -2.2, 0, 300, 1, 300); pantai(0, 0, 25, 20); GM.kawasan.negara(); for (const id in LEMBAGA) papanNama(id, W.p);
+  GM.air(300); pantai(0, 0, 25, 20); GM.kawasan.negara(); for (const id in LEMBAGA) papanNama(id, W.p);
   return { batas: [12.2, 9.7], mulai: [-4, 1.6, .7], pemandu: [-4, 8.6, .4], siapa: 'nadia', tangga: [4, 8.9], bayang: 21, fok: { x: 0, y: .6, z: .4, l: 33, t: 25 }, langit: LAUT, cepat: 1 };
 };
 function papanNama(id, warna) {
@@ -75,7 +75,7 @@ function jembatan([x, z, a, p]) {
 function pulauTengah() {
   const R = GM.R(); pantai(0, 0, 10, 10); b(R, '#86cb74', 0, -.6, 0, 10, .6, 10); b(R, W.o, 0, -1.6, 0, 10, 1, 10);
   b(R, trot, 0, 0, 0, 5.4, .06, 5.4); b(R, trot, 3.5, 0, -3, 3, .05, 1.8); b(R, trot, 2, 0, -2.4, 1.6, .05, 3); b(R, trot, 0, 0, 3.8, 1.8, .05, 2.4); { const m = b(R, trot, -3.4, 0, -3.4, 1.8, .05, 4); m.rotation.y = Math.PI / 4; }
-  b(R, '#ffffff', 0, .05, 0, 2.2, .3, 2.2); b(R, '#e8eef2', 0, .35, 0, 1.3, .3, 1.3); b(R, W.y, 0, .65, 0, .16, 5.2, .16); b(R, W.r, .95, 5.2, 0, 1.8, .6, .08); b(R, '#ffffff', .95, 4.6, 0, 1.8, .6, .08); halang(0, 0, 2.2, 2.2);
+  b(R, '#ffffff', 0, .05, 0, 2.2, .3, 2.2); b(R, '#e8eef2', 0, .35, 0, 1.3, .3, 1.3); b(R, W.y, 0, .65, 0, .16, 5.2, .16); for (let i = 0; i < 12; i++) { GM.angin(b(R, W.r, .13 + i * .15, 5.2, 0, .16, .6, .08), 'kain'); GM.angin(b(R, '#ffffff', .13 + i * .15, 4.6, 0, .16, .6, .08), 'kain'); } halang(0, 0, 2.2, 2.2);
   const g = new THREE.Group(); g.position.set(-2.9, 0, 3.6); R.add(g); for (const i of [-1.3, 1.3]) b(g, W.k, i, 0, 0, .2, 1, .2); b(g, W.y, 0, .7, 0, 3.2, 1.1, .3); tulis(g, 'Kota SKD', W.y, W.k, 0, 1.25, .16, 3, .9); GM.padatkan(g); halang(-2.9, 3.6, 3.2, .4);
   for (const [x, z, s] of [[4, 3.8, 1], [-4, .4, .9], [-.2, -4.1, .9], [4, .6, .8]]) rindang(x, z, s);
 }
@@ -85,7 +85,7 @@ function kapal(layar) {
 }
 
 GM.adegan.peta = () => {
-  const R = GM.R(), hidup = []; b(R, LAUT, 0, -2.2, 0, 500, 1, 500);
+  const R = GM.R(), hidup = []; GM.air(500);
   /* riak ombak */
   for (let i = 0; i < 90; i++) { const x = (i * 37.7) % 130 - 65, z = (i * 23.3) % 116 - 58; if (!diPulau(x, z, -4)) b(R, '#6cc8ea', x, -1.2, z, 1.6 + i % 3 * .6, .04, .16); }
   for (const [id, [x, z, nama, warna, px, pz, lebar]] of Object.entries(PULAU)) hidup.push(GM.geser(x, z, () => {

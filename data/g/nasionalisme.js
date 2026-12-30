@@ -11,9 +11,6 @@ GM.ruang('nas-identitas', { tema, pintu, siapa, benda: {
 GM.ruang('nas-cinta', { tema, pintu, siapa, benda: {
   papan: ['papan', 'A', 'Empat istilah', { j: 'Cinta tanah air', k: [[r, 'Bangga'], [g, 'Peduli']] }], batik: ['batik', 'B', 'Kain batik'], gamelan: ['gamelan', 'C', 'Gamelan'],
   komodo: ['komodo', 'D', 'Komodo'], pohon: ['pohon', 'E', 'Taman puspa'], hindari: ['kotak', 'F', 'Kotak "Hindari"', { s: 'Hindari', w: r }], sehat: ['kotak', 'G', 'Kotak "Sikap sehat"', { s: 'Sehat', w: g }] } });
-GM.ruang('nas-sejarah', { tema: 'kayu', pintu, siapa, benda: {
-  papan: ['papan', 'A', 'Garis waktu', { j: 'Garis waktu', k: [[r, '1908'], [y, '1928'], [b, '1945'], [g, '1957']] }], peta: ['peta', 'B', 'Peta perjuangan'], rak: ['rak', 'C', 'Rak organisasi'],
-  naskah: ['vitrin', 'E', 'Naskah proklamasi', { isi: 'naskah', s: '1945' }], biola: ['biola', 'D', 'Kongres Pemuda'], sebelum: ['patung', 'F', 'Sebelum 1908', { s: 'Sebelum' }], sesudah: ['buku', 'G', 'Sesudah 1908', { s: 'Sesudah' }] } });
 GM.ruang('nas-global', { tema: 'biru', pintu, siapa, benda: {
   papan: ['papan', 'A', 'Papan bebas aktif', { j: 'Bebas aktif', w: b, k: [[b, 'Bebas'], [g, 'Aktif']] }], peta: ['peta', 'B', 'Peta laut', { titik: 1, j: 'Wilayah laut' }], globe: ['globe', 'E', 'Bola dunia'],
   rak: ['lempeng', 'C', 'Peran dunia', { s: ['1955', 'KAA'], w: r }], pohon: ['pohon', 'D', 'Taman'], tolak: ['kotak', 'F', 'Tolak', { s: 'Tolak', w: r }], ambil: ['kotak', 'G', 'Ambil', { s: 'Ambil', w: g }] } });
@@ -74,33 +71,7 @@ GM.misi.museum = [
   { t: 'pergi', siapa: 'wulan', ke: KELUAR, teks: '"Ide yang bagus. Saya ajak para perajin."' }
 ], ringkas: [['bendera', '<b>Bangga</b> tanpa merendahkan bangsa lain'], ['larang', 'Hindari <b>chauvinisme</b> dan <b>xenofobia</b>'], ['budaya', 'Batik: UNESCO, <b>2 Oktober 2009</b>'], ['tanaman', '<b>Lindungi, kembangkan, manfaatkan, bina</b>']] },
 
-{ id: 'nas-sejarah', n: 'Sejarah pergerakan nasional', adegan: 'nas-sejarah', langkah: [
-  { t: 'dialog', siapa, teks: 'Garis waktu museum ini berantakan. Bantu saya <b>menyusunnya kembali</b> sebelum pengunjung datang.', tombol: 'Mulai' },
-  { t: 'kenali', istilah: [
-    ['orang', 'Pergerakan nasional', 'Masa saat perjuangan dilakukan lewat <b>organisasi</b> untuk seluruh bangsa, bukan per daerah.', 'papan'],
-    ['buku', 'Boedi Oetomo', 'Organisasi yang lahir <b>20 Mei 1908</b>. Tanggalnya menjadi Hari Kebangkitan Nasional.', 'rak'],
-    ['larang', 'Nonkooperasi', '<b>Tidak mau bekerja sama</b> dengan pemerintah kolonial. Contohnya sikap PNI.'],
-    ['catat', 'BPUPKI', 'Badan yang <b>menyelidiki persiapan kemerdekaan</b>. Membahas dasar negara dan rancangan UUD.', 'naskah'],
-    ['gedung', 'PPKI', 'Panitia pengganti BPUPKI. Pada 18 Agustus 1945 panitia ini <b>mengesahkan UUD 1945</b>.', 'naskah'],
-    ['tentara', 'Agresi militer', '<b>Serangan militer Belanda</b> setelah Indonesia merdeka, yaitu pada 1947 dan 1948.'],
-    ['dunia', 'KMB', '<b>Konferensi Meja Bundar</b> di Den Haag. Setelahnya, Belanda mengakui kedaulatan Indonesia.']] },
-  { t: 'belajar', benda: {
-    papan: ['jam', 'Empat tonggak', '<p><b>1908</b> sadar berorganisasi. <b>1928</b> tekad persatuan.</p><p><b>1945</b> negara merdeka. <b>1957</b> wilayah darat dan laut menjadi utuh.</p>'],
-    rak: ['buku', 'Organisasi dan tokohnya', '<p><b>1908</b> Boedi Oetomo: Soetomo. <b>1912</b> Muhammadiyah: Ahmad Dahlan. <b>1912</b> Indische Partij: Tiga Serangkai.</p><p><b>1922</b> Taman Siswa: Ki Hajar Dewantara. <b>1927</b> PNI: Soekarno.</p>'],
-    biola: ['nada', 'Kongres Pemuda II', '<p><b>27–28 Oktober 1928</b>, dipimpin Soegondo Djojopoespito. Rumusan ikrar oleh Mohammad Yamin.</p><p>Hasilnya <b>Sumpah Pemuda</b>: satu tanah air, satu bangsa, satu bahasa persatuan.</p>'] } },
-  { t: 'pilah', berdiri: [-.6, .5], judul: 'Pilah ciri perjuangan', tanya: 'Sebelum atau sesudah 1908?', tempat: { sebelum: 'Sebelum 1908', sesudah: 'Sesudah 1908' }, butir: [
-    ['map', 'api', 'Perang fisik di daerah masing-masing', 'sebelum', 'Sebelum 1908 perjuangan bersifat <b>kedaerahan</b>.'],
-    ['buku', 'orang', 'Berjuang lewat organisasi, pendidikan, dan pers', 'sesudah', 'Sesudah 1908 perjuangan <b>terorganisasi</b>.'],
-    ['kertas', 'lencana', 'Bergantung pada satu raja atau ulama', 'sebelum', 'Akibatnya, perlawanan <b>mudah dipecah</b>.'],
-    ['buku', 'buku', 'Dipimpin kaum terpelajar', 'sesudah', '<b>Kaum terpelajar</b> memimpin pergerakan nasional.']] },
-  { t: 'urut', judul: 'Menuju proklamasi', teks: 'Peristiwa mana yang terjadi paling awal?', butir: ['Sidang pertama BPUPKI', 'Piagam Jakarta', 'PPKI dibentuk', 'Rengasdengklok', 'Proklamasi', 'UUD 1945 disahkan'], salah: 'Ingat urutannya: <b>BPUPKI, Piagam Jakarta, PPKI</b>, lalu proklamasi.', jelas: '29 Mei, 22 Juni, 7 Agustus, 16 Agustus, <b>17 Agustus</b>, 18 Agustus 1945.' },
-  { t: 'urut', judul: 'Jalur perundingan', teks: 'Perundingan mana yang pertama?', butir: ['Linggarjati', 'Renville', 'Roem–Royen', 'KMB'], salah: 'Ingat tahunnya: Linggarjati <b>1947</b>, Renville <b>1948</b>, lalu dua perundingan pada <b>1949</b>.', jelas: 'Urutannya <b>Linggarjati, Renville, Roem–Royen, KMB</b>.' },
-  { t: 'pilih', siapa, judul: 'Bu Laras bertanya', teks: 'Apa makna utama Sumpah Pemuda?', opsi: [
-    ['Identitas kebangsaan di atas identitas daerah', 1, 'Pemuda <b>tidak menghapus asal-usulnya</b>, tetapi mengikat diri sebagai satu bangsa.'],
-    ['Indonesia merdeka secara hukum', 0, 'Kemerdekaan baru dinyatakan pada <b>17 Agustus 1945</b>.'],
-    ['Semua budaya daerah dihapus', 0, 'Sumpah Pemuda <b>menyatukan</b>, bukan menghapus keragaman.']] }
-], ringkas: [['#1908', 'Boedi Oetomo: <b>kebangkitan nasional</b>'], ['#1928', 'Sumpah Pemuda: <b>persatuan</b>'], ['#1945', 'Proklamasi: <b>kemerdekaan</b>'], ['#1957', 'Deklarasi Djuanda: <b>laut dan darat utuh</b>']] },
-
+/* misi nas-sejarah ada di data/g/sejarah.js */
 { id: 'nas-global', n: 'Nasionalisme di era global', adegan: 'nas-global', langkah: [
   { t: 'dialog', siapa, mood: 'senang', teks: 'Ruangan ini menunjukkan peran Indonesia di dunia. Kuncinya: <b>saring, bukan tutup</b>.', tombol: 'Mulai' },
   { t: 'kenali', istilah: [

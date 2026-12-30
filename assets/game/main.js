@@ -21,7 +21,9 @@ const NEGARA = { nama: 'Pulau Lembaga Negara', bidang: 'Lembaga', alamat: 'negar
 const SEMUA = [ASN, NEGARA, LOGIKA, BIJAK], kunci = K => K.kunci || K.tempat.map(x => x[0]), kotaDari = t => SEMUA.find(K => kunci(K).includes(t));
 let simpan = { bintang: {} };
 try { const s = JSON.parse(localStorage.getItem('skd-game')); if (s && s.bintang) simpan = s; } catch (e) {}
-const catat = () => { try { localStorage.setItem('skd-game', JSON.stringify(simpan)); } catch (e) {} };
+/* kartu = koleksi, ulang = pertanyaan kilat yang belum diingat, babak = titik lanjut misi panjang */
+simpan.kartu = simpan.kartu || []; simpan.ulang = simpan.ulang || []; simpan.babak = simpan.babak || {}; GM.simpan = simpan;
+const catat = () => { try { localStorage.setItem('skd-game', JSON.stringify(simpan)); } catch (e) {} }; GM.catat = catat;
 const dapat = id => simpan.bintang[id] || 0, jml = K => kunci(K).reduce((a, t) => a + (GM.misi[t] || []).reduce((c, m) => c + dapat(m.id), 0), 0);
 const pangkat = n => PANGKAT.filter(p => n >= p[0]).pop()[1];
 const semuaMisi = () => SEMUA.flatMap(K => kunci(K).flatMap(t => GM.misi[t] || [])), total = () => SEMUA.reduce((a, K) => a + jml(K), 0), penuh = K => kunci(K).reduce((a, t) => a + (GM.misi[t] || []).length * 3, 0);
@@ -65,14 +67,16 @@ async function daftar(t) {
 }
 async function misi(id) {
   const t = tempatMisi(id), l = GM.misi[t], k = l.findIndex(m => m.id === id), m = l[k], lanjut = l[k + 1], K = kotaDari(t); kepala(m.n, 'Keluar', '#' + (m.lewat ? (m.lewat.includes(gedungAkhir) ? gedungAkhir : m.lewat[0]) : t)); diPeta = false;
-  const n = await jalankan(m), dulu = pangkat(total()); if (n > dapat(id)) { simpan.bintang[id] = n; catat(); } const kini = pangkat(total());
+  const n = await jalankan(m), dulu = pangkat(total()); delete simpan.babak[id]; if (n > dapat(id)) simpan.bintang[id] = n; catat(); const kini = pangkat(total());
   $('balik').textContent = 'Misi';
   const p = panel({ lebar: 1, judul: 'Misi selesai', kelas: 'baik', html: `${kini !== dulu ? `<p>Pangkat Anda naik menjadi <b>${kini}</b>.</p>` : ''}<div class="ringkas">${m.ringkas.map(r => `<div><span>${r[1]}</span></div>`).join('')}</div>`,
     tombol: [...(lanjut ? [{ teks: 'Misi berikutnya', utama: 1 }] : [{ teks: 'Kembali ke peta', utama: 1 }]), { teks: 'Lihat materi', href: 'index.html#/belajar/' + (m.bab || id) }, { teks: 'Latihan soal bab ini', href: 'index.html#/latihan/' + (m.bab || id) }, { teks: 'Ulangi misi' }] });
   document.querySelectorAll('.ringkas div').forEach((d, i) => d.prepend(ikon(m.ringkas[i][0]))); document.querySelector('#teks h2').append(' ', bintang(n));
   const i = await p; if (i === 0) location.hash = lanjut ? lanjut.id : K.alamat; else rute();
 }
-function rute() { copot(); document.body.classList.remove('peta'); const h = location.hash.slice(1); if (tempatMisi(h)) misi(h); else if (GM.lembaga[h]) lembaga(h); else if (GM.misi[h] && h !== 'alur') daftar(h); else kota(SEMUA.find(K => K.alamat === h)); }
+async function album() { kepala('Kartu', 'Peta', '#'); peta(); await GM.album(); location.hash = ''; }
+$('album').onclick = () => { GM.bunyi('klik'); location.hash = 'kartu'; };
+function rute() { copot(); GM.tutupTirai(); document.body.classList.remove('peta'); const h = location.hash.slice(1); if (h === 'kartu') album(); else if (tempatMisi(h)) misi(h); else if (GM.lembaga[h]) lembaga(h); else if (GM.misi[h] && h !== 'alur') daftar(h); else kota(SEMUA.find(K => K.alamat === h)); }
 addEventListener('hashchange', rute);
 /* Tinggi layar yang benar-benar terlihat. Aplikasi terpasang di sebagian HP Android melaporkan tinggi layar penuh,
  * padahal bilah status dan navigasi memakan tempat; bagian bawah panel diberi ruang supaya tombol tidak tertutup. */

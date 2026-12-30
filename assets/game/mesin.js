@@ -98,15 +98,17 @@ const bintang = (n, kosong = '#b9c4cc') => {
   const c = kanvas(36, 11, g => { for (let i = 0; i < 3; i++) for (const [a, y, l] of [[5, 0, 1], [4, 1, 3], [4, 2, 3], [0, 3, 11], [1, 4, 9], [2, 5, 7], [2, 6, 7], [2, 7, 7], [1, 8, 4], [6, 8, 4], [1, 9, 2], [8, 9, 2]]) kotak(g, i < n ? '#f2a900' : kosong, i * 12 + a, y, l, 1); });
   c.className = 'bintang'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', n + ' dari 3 bintang'); return c;
 };
-function wajah(g, o, m) {
+function wajah(g, o, m, kedip, buka) {
   kotak(g, o.kulit, 0, 0, 16, 16); kotak(g, o.rambut, 0, 0, 16, 4); kotak(g, o.rambut, 0, 4, 2, 4); kotak(g, o.rambut, 14, 4, 2, 4);
   if (o.jilbab) { kotak(g, o.jilbab, 0, 0, 16, 4); kotak(g, o.jilbab, 0, 0, 3, 16); kotak(g, o.jilbab, 13, 0, 3, 16); kotak(g, o.jilbab, 3, 14, 10, 2); }
   const t = '#1c1512', a = '#5a4030', b = '#8c2b22';
-  kotak(g, '#fff', 3, 7, 4, 3); kotak(g, '#fff', 9, 7, 4, 3); kotak(g, t, 5, 7, 2, 3); kotak(g, t, 9, 7, 2, 3);
+  kotak(g, '#fff', 3, 7, 4, 3); kotak(g, '#fff', 9, 7, 4, 3); kotak(g, t, 5, 7, 2, 3); kotak(g, t, 9, 7, 2, 3); kotak(g, '#fff', 5, 7, 1, 1); kotak(g, '#fff', 9, 7, 1, 1);
+  if (kedip) { kotak(g, o.kulit, 3, 7, 4, 3); kotak(g, o.kulit, 9, 7, 4, 3); kotak(g, t, 3, 9, 4, 1); kotak(g, t, 9, 9, 4, 1); }
   if (m === 'curiga') { kotak(g, t, 3, 6, 4, 1); kotak(g, t, 9, 5, 4, 1); }
   else if (m === 'sedih') { kotak(g, t, 5, 5, 2, 1); kotak(g, t, 3, 6, 2, 1); kotak(g, t, 9, 5, 2, 1); kotak(g, t, 11, 6, 2, 1); }
   else { kotak(g, a, 4, 5, 3, 1); kotak(g, a, 9, 5, 3, 1); }
-  if (m === 'senang') { kotak(g, b, 4, 11, 1, 1); kotak(g, b, 11, 11, 1, 1); kotak(g, b, 5, 12, 6, 1); kotak(g, '#e98f7a', 3, 10, 1, 1); kotak(g, '#e98f7a', 12, 10, 1, 1); }
+  if (buka) { kotak(g, b, 5, 11, 6, 3); kotak(g, '#ffffff', 6, 11, 4, 1); }
+  else if (m === 'senang') { kotak(g, b, 4, 11, 1, 1); kotak(g, b, 11, 11, 1, 1); kotak(g, b, 5, 12, 6, 1); kotak(g, '#e98f7a', 3, 10, 1, 1); kotak(g, '#e98f7a', 12, 10, 1, 1); }
   else if (m === 'sedih') { kotak(g, b, 6, 12, 4, 1); kotak(g, b, 5, 13, 1, 1); kotak(g, b, 10, 13, 1, 1); }
   else kotak(g, b, 6, 12, 4, 1);
   if (o.kumis) kotak(g, o.rambut, 5, 11, 6, 1);
@@ -138,17 +140,25 @@ const ORANG = {
   citra: { nama: 'Citra, ahli TI', kulit: '#d79a68', rambut: '#3a2414', baju: '#7d5bb5', celana: '#24303c', kacamata: 1 },
   agung: { nama: 'Pak Agung, penjaga pos', kulit: '#c08355', rambut: '#24180f', baju: '#d93a2b', celana: '#ffffff', kumis: 1 }
 };
-GM.ORANG = ORANG;
+GM.ORANG = ORANG; GM.wajah = wajah;
 
 /* ---------- Dunia 3D ---------- */
 const ren = new THREE.WebGLRenderer({ antialias: true });
 ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; stage.appendChild(ren.domElement);
 const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, 1, 200);
-const langit = new THREE.HemisphereLight('#ffffff', '#dccfbd', .64), mata = new THREE.DirectionalLight('#fff3da', .62);
-mata.position.set(9, 15, 7); mata.castShadow = true; mata.shadow.mapSize.set(2048, 2048); mata.shadow.bias = -.0006; mata.shadow.normalBias = .03; sc.add(langit, mata);
-const G = new THREE.BoxGeometry(1, 1, 1), MAT = {}, V = new THREE.Vector3();
-const mt = w => MAT[w] || (MAT[w] = Object.assign(new THREE.MeshLambertMaterial({ color: w }), { userData: { w } }));
-const MI = new THREE.MeshLambertMaterial({ color: '#ffffff' });
+const langit = new THREE.HemisphereLight('#ffffff', '#dccfbd', .64), mata = new THREE.DirectionalLight('#fff3da', .62), tepi = new THREE.DirectionalLight('#9fc4ff', .16);
+mata.position.set(9, 15, 7); mata.castShadow = true; mata.shadow.mapSize.set(2048, 2048); mata.shadow.bias = -.0006; mata.shadow.normalBias = .03; tepi.position.set(-8, 6, -9); sc.add(langit, mata, tepi);
+/* sisi balok menggelap ke bawah supaya benda tampak bervolume dan menapak */
+const G = new THREE.BoxGeometry(1, 1, 1); { const q = G.attributes.position, w = []; for (let i = 0; i < q.count; i++) { const c = q.getY(i) > 0 ? 1 : .8; w.push(c, c, c * (c < 1 ? 1.05 : 1)); } G.setAttribute('color', new THREE.Float32BufferAttribute(w, 3)); }
+const MAT = {}, V = new THREE.Vector3();
+const mt = w => MAT[w] || (MAT[w] = Object.assign(new THREE.MeshLambertMaterial({ color: w, vertexColors: true }), { userData: { w } }));
+const MI = new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true });
+/* balok yang bergerak kena angin, dihitung kartu grafis: daun bergoyang, kain bendera berkibar. Tandai balok dengan angin(balok, 'daun' | 'kain') */
+const waktu = { value: 0 }, ANGIN = {};
+for (const [n, rumus] of [['daun', 'transformed.x += sin(uT * 1.5 + pw.x * 1.7 + pw.z) * .035 * pw.y / length(instanceMatrix[0].xyz);'], ['kain', 'transformed.z += sin(uT * 4. - pw.x * 3.2 - pw.z * 3.2) * .09 / length(instanceMatrix[2].xyz);']]) {
+  const m = ANGIN[n] = MI.clone(); m.onBeforeCompile = q => { q.uniforms.uT = waktu; q.vertexShader = 'uniform float uT;\n' + q.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvec4 pw = modelMatrix * instanceMatrix * vec4(0., 0., 0., 1.);\n' + rumus + '\n#endif'); }; m.customProgramCacheKey = () => n;
+}
+const angin = (m, n) => { m.userData.angin = n; return m; };
 let R, benda = {}, halangan = [], batas = [6, 5], semua = [], anda, pemandu, bawaan, sementara, info = {}, pmd = 'ratna';
 
 /* balok: x,z = tengah; y = alas */
@@ -169,10 +179,12 @@ function tulis(p, teks, latar, warna, x, y, z, a, t, ry) {
 function padatkan(g) {
   g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(), l = [];
   g.traverse(m => { if (m.isMesh && m.geometry === G && m.material.userData.w && !m.userData.gerak) l.push(m); });
-  if (!l.length) return;
-  const im = new THREE.InstancedMesh(G, MI, l.length), c = new THREE.Color(), x = new THREE.Matrix4();
-  l.forEach((m, i) => { im.setMatrixAt(i, x.multiplyMatrices(inv, m.matrixWorld)); im.setColorAt(i, c.set(m.material.userData.w)); m.parent.remove(m); });
-  im.castShadow = im.receiveShadow = true; im.frustumCulled = false; g.add(im);
+  for (const jenis of [undefined, 'daun', 'kain']) {
+    const k = l.filter(m => m.userData.angin === jenis); if (!k.length) continue;
+    const im = new THREE.InstancedMesh(G, ANGIN[jenis] || MI, k.length), c = new THREE.Color(), x = new THREE.Matrix4();
+    k.forEach((m, i) => { im.setMatrixAt(i, x.multiplyMatrices(inv, m.matrixWorld)); im.setColorAt(i, c.set(m.material.userData.w)); m.parent.remove(m); });
+    im.castShadow = im.receiveShadow = true; im.frustumCulled = false; g.add(im);
+  }
 }
 const halang = (x, z, a, d) => halangan.push([x - a / 2 - .35, x + a / 2 + .35, z - d / 2 - .35, z + d / 2 + .35]);
 /* benda bertugas: berdiri = [x,z] tempat tokoh berdiri, tinggi = letak label */
@@ -200,7 +212,9 @@ function tokoh(id, x, z, ry) {
   const c = kanvas(16, 16, q => wajah(q, o, 'biasa')), tx = tekstur(c), rb = mt(o.jilbab || o.rambut), kl = mt(o.jilbab || o.kulit);
   const kp = new THREE.Mesh(new THREE.BoxGeometry(.92, .92, .86), [kl, kl, rb, kl, new THREE.MeshLambertMaterial({ map: tx }), rb]); kp.position.y = 2.08; kp.castShadow = true; tb.add(kp);
   b(tb, o.jilbab || o.rambut, 0, 2.5, -.03, .98, .14, .94); b(tb, o.jilbab || o.rambut, 0, 1.95, -.44, .98, .6, .1);
-  const r = { id, g, tb, kk, kn, lk, ln, kp, bawa: false, jalan: 0, loncat: 0, mood(m) { wajah(c.getContext('2d'), o, m); tx.needsUpdate = true; } };
+  if (o.peci) { b(tb, '#15110f', 0, 2.5, -.02, .8, .34, .76); }
+  const wj = c.getContext('2d');
+  const r = { id, g, tb, kk, kn, lk, ln, kp, bawa: false, jalan: 0, loncat: 0, rasa: 'biasa', kedip: 1 + Math.random() * 3, bicara: 0, mood(m) { r.rasa = m; r.muka(); }, muka(k, bk) { wajah(wj, o, r.rasa, k, bk); tx.needsUpdate = true; } };
   semua.push(r); return r;
 }
 const cariTokoh = id => semua.find(o => o.id === id);
@@ -242,20 +256,40 @@ const fok = { x: 0, y: 1, z: 0, l: 15, t: 13 }, ke = { ...fok }; let awalFok = {
 const sorot = (x, y, z, l, t) => Object.assign(ke, { x, y, z, l, t: t || l * .8 }), lepas = () => Object.assign(ke, awalFok);
 new ResizeObserver(() => { const w = stage.clientWidth, t = stage.clientHeight; if (!w || !t) return; ren.setSize(w, t); cam.aspect = w / t; }).observe(stage);
 const q0 = (el, tampak) => { el.style.visibility = tampak ? '' : 'hidden'; };
-let lama = performance.now(), wk = 0;
+let lama = performance.now(), wk = 0, pelan = 0;
+/* kedip, mulut bergerak saat bicara, isyarat tangan, dan kepala menggeleng */
+function hidup(o, dt) {
+  o.kedip -= dt; const tutup = o.kedip < .12, bk = o.bicara > 0 && Math.sin(wk * 17) > 0; if (o.kedip < 0) o.kedip = 2 + Math.random() * 3; if (o.bicara > 0) o.bicara -= dt;
+  if (tutup !== o.tutup || bk !== o.bk) { o.tutup = tutup; o.bk = bk; o.muka(tutup, bk); }
+  const u = Math.min(1, dt * 9), sedih = o.rasa === 'sedih'; let px = sedih ? .22 : 0, py = 0, pz = 0;
+  if (o.bicara > 0) { px = Math.sin(wk * 5) * .06; pz = Math.sin(wk * 2.6) * .07; if (!o.bawa && !o.jalan && !o.loncat) { o.ln.rotation.x = -.75 + Math.sin(wk * 6) * .3; o.lk.rotation.x = -.15 + Math.sin(wk * 4) * .15; } }
+  if (o.geleng > 0) { o.geleng -= dt; py = Math.sin(o.geleng * 16) * .35; }
+  o.kp.rotation.x += (px - o.kp.rotation.x) * u; o.kp.rotation.y += (py - o.kp.rotation.y) * Math.min(1, dt * 20); o.kp.rotation.z += (pz - o.kp.rotation.z) * u;
+  const nafas = o.jalan ? 0 : Math.sin(wk * 2 + o.g.id) * .012; o.tb.scale.set(1 - nafas * .5, 1 + nafas, 1 - nafas * .5);
+}
+/* HP lambat: turunkan ketajaman, lalu matikan bayangan. Jeda di atas 250 ms berarti halaman tidak tampil, bukan lambat. */
+let lambat = 0, hitungan = 0, ringan = 0;
+function hemat(ms) {
+  if (ms > 250 || document.hidden) return; lambat += ms; if (++hitungan < 100) return; const r = lambat / hitungan; lambat = hitungan = 0;
+  if (r > 36 && ringan < 2) { ringan++; if (ringan === 1) ren.setPixelRatio(1); else { mata.castShadow = false; GM.ringan = 1; } }
+}
+/* kamera datang dari jauh dan menyamping, lalu mendekat pelan */
+function pembuka(l = 1.7) { if (diam || info.geser) return; Object.assign(fok, { ...ke, y: ke.y + 2.5, l: ke.l * l, t: ke.t * l }); yaw = -.75; pelan = 2.2; }
 function bingkai(n) {
   requestAnimationFrame(bingkai);
-  const dt = Math.max(0, Math.min((n - lama) / 1000, .05)); lama = n; wk += dt;
+  const asli = n - lama, dt = Math.max(0, Math.min(asli / 1000, .05)); lama = n; wk += dt; if (!diam) waktu.value = wk; hemat(asli);
   for (const j of [...gerak]) j(dt);
   if (info.tiap && !diam) info.tiap(wk, dt);
   kendali(dt);
+  if (GM.suasana) GM.suasana(wk, dt);
   for (const o of semua) {
     const s = o.jalan ? Math.sin(wk * 13) * .65 : 0; o.kk.rotation.x = s; o.kn.rotation.x = -s; o.lk.rotation.x = o.bawa ? -1.35 : o.loncat ? -2.7 : -s; o.ln.rotation.x = o.bawa ? -1.35 : o.loncat ? -2.7 : s;
     o.tb.position.y = o.jalan ? Math.abs(s) * .1 : o.loncat ? Math.abs(Math.sin(wk * 7)) * .35 : 0; o.kp.position.y = 2.08 + (diam ? 0 : Math.sin(wk * 2.2 + o.g.id) * .015);
+    if (!diam) hidup(o, dt);
     if (o.bawa && bawaan) { bawaan.position.set(0, 1.18, .72).applyAxisAngle(V.set(0, 1, 0), o.g.rotation.y).add(o.g.position); bawaan.rotation.y = o.g.rotation.y; }
   }
-  const k = diam ? 1 : 1 - Math.exp(-dt * 4.5); for (const i in fok) fok[i] += (ke[i] - fok[i]) * k; yaw += (putar - yaw) * k;
-  const tg = Math.tan(cam.fov * Math.PI / 360), d = Math.max(fok.t / 2 / tg, fok.l / 2 / (tg * cam.aspect)), a = .74 + yaw, e = .6;
+  if (pelan > 0) pelan -= dt; const k = diam ? 1 : 1 - Math.exp(-dt * (pelan > 0 ? 1.7 : 4.5)); for (const i in fok) fok[i] += (ke[i] - fok[i]) * k; yaw += (putar - yaw) * k;
+  const tg = Math.tan(cam.fov * Math.PI / 360), d = Math.max(fok.t / 2 / tg, fok.l / 2 / (tg * cam.aspect)), a = .74 + yaw + (diam || info.geser ? 0 : Math.sin(wk * .3) * .02), e = .6;
   cam.position.set(fok.x + Math.sin(a) * Math.cos(e) * d, fok.y + Math.sin(e) * d, fok.z + Math.cos(a) * Math.cos(e) * d); cam.far = info.geser ? d * 4 + 80 : d + 80; cam.updateProjectionMatrix(); cam.lookAt(fok.x, fok.y, fok.z);
   ren.render(sc, cam);
   const w = stage.clientWidth, t = stage.clientHeight;
@@ -374,11 +408,11 @@ function panel({ siapa = 'anda', mood = 'biasa', gambar, judul, kelas = '', html
   $('isi').className = lebar ? 'lebar' : ''; const w = $('wajah');
   if (gambar) { const k = ikon(gambar); w.width = w.height = k.width; w.getContext('2d').drawImage(k, 0, 0); } else { w.width = w.height = 16; wajah(w.getContext('2d'), ORANG[siapa], mood); }
   document.querySelectorAll('.dok').forEach(d => d.remove());
-  $('teks').innerHTML = `<h2 class="${kelas}">${judul || ORANG[siapa].nama}</h2>${html}`; $('aksi').replaceChildren(); $('panel').scrollTop = 0;
+  $('teks').innerHTML = `<h2 class="${kelas}">${judul || ORANG[siapa].nama}</h2>${html}`; if (GM.saatPanel) GM.saatPanel({ siapa, mood, gambar, kelas, html }); $('aksi').replaceChildren(); $('panel').scrollTop = 0;
   return new Promise(ok => tombol.forEach((t, i) => {
     const o = typeof t === 'string' ? { teks: t } : t; if (o.sub) { const s = document.createElement('h3'); s.textContent = o.sub; $('aksi').append(s); }
     const e = document.createElement(o.href ? 'a' : 'button');
-    if (o.href) e.href = o.href; else e.onclick = () => { if (o.mati) return; $('aksi').replaceChildren(); ok(i); };
+    if (o.href) e.href = o.href; else e.onclick = () => { if (o.mati) return; GM.bunyi('klik'); $('aksi').replaceChildren(); ok(i); };
     e.textContent = o.teks; if (o.isi) { const s = document.createElement('span'); s.append(o.isi); e.append(s); } if (o.mati) e.setAttribute('aria-disabled', 'true');
     e.className = (o.kelas || '') + ((tombol.length === 1 && !o.href) || o.utama ? ' utama' : ''); $('aksi').append(e);
   }));
@@ -401,13 +435,15 @@ function geser(dx, dz, f) {
 }
 /* hentikan gerak yang sedang berjalan tanpa memasang ulang adegan */
 function henti() { gerak.clear(); copot(); if (anda) { anda.jalan = 0; anda.mood('biasa'); } }
+function langitGradasi(w, senja) { return new THREE.CanvasTexture(kanvas(4, 256, g => { const q = g.createLinearGradient(0, 0, 0, 256), c = new THREE.Color(w); q.addColorStop(0, '#' + c.clone().multiplyScalar(.8).getHexString()); q.addColorStop(.5, w); q.addColorStop(1, senja || '#' + c.clone().lerp(new THREE.Color('#fff4d8'), .75).getHexString()); g.fillStyle = q; g.fillRect(0, 0, 4, 256); })); }
 function pasang(nama) {
   bersih(); info = GM.adegan[nama]() || {}; pmd = info.siapa || 'ratna'; if (info.batas) batas = info.batas;
   Object.values(benda).forEach(q => padatkan(q.g)); const statis = new THREE.Group();
   [...R.children].forEach(m => { if (m.isMesh) statis.add(m); }); R.add(statis); padatkan(statis);
-  sc.background = new THREE.Color(info.langit || '#8ed4ea'); langit.intensity = info.terang || .64; mata.color.set(info.sinar || '#fff3da');
+  if (sc.background && sc.background.isTexture) sc.background.dispose(); sc.background = info.geser || info.cepat ? new THREE.Color(info.langit || '#8ed4ea') : langitGradasi(info.langit || '#79c6ea', info.senja); langit.intensity = (info.terang || .64) * .74; mata.intensity = .64; mata.color.set(info.sinar || '#fff3da');
   const s = info.bayang || 11, jauh = s > 20 ? 3 : 1; mata.position.set(9 * jauh, 15 * jauh, 7 * jauh); Object.assign(mata.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 1, far: 50 * (jauh > 1 ? 2.2 : 1) }); mata.shadow.camera.updateProjectionMatrix();
   $('zoom').hidden = !info.geser; awalFok = Object.assign({ x: -.2, y: 1.1, z: 0, l: 15.5, t: 13.4 }, info.fok); Object.assign(fok, awalFok); lepas();
+  if (GM.hiasUdara) GM.hiasUdara(info);
   anda = tokoh('anda', info.mulai[0], info.mulai[1], info.mulai[2]);
   if (info.pemandu) { pemandu = tokoh(pmd, ...info.pemandu); halang(info.pemandu[0], info.pemandu[1], .5, .5); }
 }
@@ -415,18 +451,19 @@ function pasang(nama) {
 /* ---------- Langkah misi ---------- */
 /* skor: bintang yang ditetapkan langkah tertentu (Kota Bijak memakai jumlah poin); null = dihitung dari jumlah salah */
 let salah = 0, skor = null;
-const nilai = () => skor || (salah <= 1 ? 3 : salah <= 3 ? 2 : 1);
+let ambang = [1, 3];   // misi panjang boleh memakai batas salah sendiri: m.batas
+const nilai = () => skor || (salah <= ambang[0] ? 3 : salah <= ambang[1] ? 2 : 1);
 GM.tetapkanNilai = n => { skor = n; GM.gantiNilai(n); };
 function catatSalah() { salah++; GM.gantiNilai(nilai()); }
-const keliru = (html, t = 'Coba lagi') => { anda.mood('sedih'); return panel({ mood: 'sedih', judul: 'Kurang tepat', kelas: 'buruk', html: `<p>${html}</p>`, tombol: [t] }).then(() => anda.mood('biasa')); };
-const benar = (html, t = 'Lanjut', lebar) => { anda.mood('senang'); anda.loncat = anda.bawa ? 0 : 1; return panel({ mood: 'senang', judul: 'Tepat', kelas: 'baik', lebar, html: `<p>${html}</p>`, tombol: [t] }).then(() => { anda.loncat = 0; anda.mood('biasa'); }); };
+const keliru = (html, t = 'Coba lagi') => { anda.mood('sedih'); anda.geleng = .8; GM.bunyi('salah'); return panel({ mood: 'sedih', judul: 'Kurang tepat', kelas: 'buruk', html: `<p>${html}</p>`, tombol: [t] }).then(() => anda.mood('biasa')); };
+const benar = (html, t = 'Lanjut', lebar) => { anda.mood('senang'); anda.loncat = anda.bawa ? 0 : 1; GM.bunyi('benar'); GM.percik(anda.g.position); return panel({ mood: 'senang', judul: 'Tepat', kelas: 'baik', lebar, html: `<p>${html}</p>`, tombol: [t] }).then(() => { anda.loncat = 0; anda.mood('biasa'); }); };
 async function keBenda(id, l = 6.5) { const q = benda[id], p = q.g.position; sorot(p.x, 1.5, p.z, l); await jalan(anda, ...q.berdiri); await hadap(anda, p.x, p.z); }
 async function lempar(id) { anda.bawa = false; const a = bawaan.position.clone(), q = benda[id], p = q.g.position, y = q.jatuh || 1; await tween(550, k => bawaan.position.set(a.x + (p.x - a.x) * k, a.y + (y - a.y) * k + Math.sin(k * Math.PI) * 1.4, a.z + (p.z - a.z) * k)); prop(); }
 /* anak tangga bernomor untuk urutan dan pasangan yang benar */
 const TANGGA = ['#d93a2b', '#e88b2d', '#ffd84a', '#2f9a68', '#1667c7', '#7d5bb5'];
 function mulaiTangga(n) { if (sementara) sc.remove(sementara); sementara = new THREE.Group(); sc.add(sementara); const [x, z] = info.tangga || [0, 0]; sementara.position.set(x, 0, z); sorot(x + (n - 1) * .3, 1.2, z, 8.5); }
 async function anakTangga(i, n) {
-  const g = new THREE.Group(), t = .35 + i * .3, w = TANGGA[i % 6]; b(g, w, 0, 0, 0, .72, t, .8); tulis(g, '' + (i + 1), w, i === 2 ? '#182838' : '#ffffff', 0, t + .012, 0, .6, .6).rotation.x = -Math.PI / 2;
+  const g = new THREE.Group(), t = .35 + i * .3, w = TANGGA[i % 6]; GM.bunyi('nada', i); b(g, w, 0, 0, 0, .72, t, .8); tulis(g, '' + (i + 1), w, i === 2 ? '#182838' : '#ffffff', 0, t + .012, 0, .6, .6).rotation.x = -Math.PI / 2;
   g.position.x = i * .74 - (n - 1) * .37; sementara.add(g); await tween(380, k => g.position.y = (1 - k * k) * 4);
 }
 
@@ -573,10 +610,11 @@ async function rangkum(s) {
   return await p === 1;
 }
 async function jalankan(m) {
-  salah = 0; skor = null; GM.gantiNilai(3); pasang(m.adegan);
-  for (let i = 0; i < m.langkah.length; i++) { $('maju').innerHTML = m.langkah.map((_, j) => `<i class="${j < i ? 'ok' : ''}"></i>`).join(''); if (GM.tutupPeraga && !['contoh', 'bersama', 'sendiri'].includes(m.langkah[i].t)) GM.tutupPeraga(); do await LANGKAH[m.langkah[i].t](m.langkah[i]); while (await rangkum(m.langkah[i])); }
-  $('maju').innerHTML = m.langkah.map(() => '<i class="ok"></i>').join(''); if (GM.tutupPeraga) GM.tutupPeraga(); prop(); lepas(); anda.mood('senang'); anda.loncat = 1; if (pemandu) { pemandu.mood('senang'); pemandu.loncat = 1; }
+  salah = 0; skor = null; ambang = m.batas || [1, 3]; GM.gantiNilai(3); let awal = 0; pasang(m.adegan); pembuka(); if (GM.ingatLagi) await GM.ingatLagi(m); if (m.langkah.some(s => s.t === 'babak')) { [awal, salah] = await GM.titikLanjut(m); GM.gantiNilai(nilai()); }
+  for (let i = awal; i < m.langkah.length; i++) { if (GM.titikLanjut) GM.titikLanjut(m, i, salah); $('maju').innerHTML = m.langkah.map((_, j) => `<i class="${j < i ? 'ok' : ''}"></i>`).join(''); if (GM.tutupPeraga && !['contoh', 'bersama', 'sendiri'].includes(m.langkah[i].t)) GM.tutupPeraga(); do await LANGKAH[m.langkah[i].t](m.langkah[i]); while (await rangkum(m.langkah[i])); }
+  $('maju').innerHTML = m.langkah.map(() => '<i class="ok"></i>').join(''); if (GM.tutupPeraga) GM.tutupPeraga(); prop(); lepas(); GM.bunyi('menang'); GM.percik(anda.g.position, 70); anda.mood('senang'); anda.loncat = 1; if (pemandu) { pemandu.mood('senang'); pemandu.loncat = 1; }
   return nilai();
 }
-Object.assign(GM, { b, tulis, grup, halang, tokoh, ketuk, panel, pasang, padatkan, geser, henti, bersih, jalankan, RANGKUM, jalan, jalur, jarakGedung, zum, hadap, sorot, lepas, ikon, bintang, copot, W, sc, cariTokoh, buang, acak, tween, benar, keliru, catatSalah, pmd: () => pmd, pemandu: () => pemandu, info: () => info, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
+GM.bunyi = GM.percik = () => {};
+Object.assign(GM, { diam, angin, kanvas, tekstur, pembuka, prop, jeda, keBenda, mt, nilai, setHalang: () => halangan, pmdGanti: id => { pmd = id; }, b, tulis, grup, halang, tokoh, ketuk, panel, pasang, padatkan, geser, henti, bersih, jalankan, RANGKUM, jalan, jalur, jarakGedung, zum, hadap, sorot, lepas, ikon, bintang, copot, W, sc, cariTokoh, buang, acak, tween, benar, keliru, catatSalah, pmd: () => pmd, pemandu: () => pemandu, info: () => info, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
 }
