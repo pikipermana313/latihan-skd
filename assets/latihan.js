@@ -197,13 +197,17 @@
     var mm = MBY[k];
     return { n: 'Campuran ' + mm.n, ciri: 'Soal dari ' + js.length + ' jenis (' + js.map(function (j) { return j.n; }).join(', ') + '), diambil bergiliran supaya merata, lalu diacak.', b: mm.b, ikon: IC('acak'), tag: mm.b + ' · ' + mm.n, kisi: kisiBadge(mm.kisi), back: '#/latihan/' + k, backN: mm.n, mat: '#/materi/' + k, matN: IC('buku') + ' Baca materi topik ini' };
   }
-  /* Pilihan jumlah soal: kelipatan 10 dalam menu tarik-turun, ditambah "Semua". */
+  /* Pilihan jumlah soal: kelipatan 10, "Semua", atau angka yang diketik sendiri. */
   function nSelect(cnt) {
     var opts = [], x;
-    for (x = 10; x < cnt && x <= 100; x += 10) opts.push(x);
-    var cur = opts.indexOf(cfg.n) >= 0 ? cfg.n : (cfg.n >= cnt || !opts.length ? 'all' : opts[opts.length - 1]);
-    return '<select class="nsel" id="nSel" aria-label="Jumlah soal per sesi">' + opts.map(function (v) { return '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + v + ' soal</option>'; }).join('') +
-      '<option value="1000000000"' + (cur === 'all' ? ' selected' : '') + '>Semua (' + cnt + ' soal)</option></select>';
+    for (x = 10; x < cnt && x <= 100; x += 10) opts.push([x, x + ' soal']);
+    var ada = opts.some(function (o) { return o[0] === cfg.n; });
+    opts.push([1e9, 'Semua (' + cnt + ' soal)'], ['tulis', 'Tulis sendiri…']);
+    return menu('nSel', cfg.tulis ? 'tulis' : ada ? cfg.n : cfg.n >= cnt || opts.length < 3 ? 1e9 : opts[opts.length - 3][0], opts) +
+      (cfg.tulis ? '<input class="nsel" id="nTulis" type="number" inputmode="numeric" min="1" max="' + cnt + '" value="' + Math.min(cfg.n, cnt) + '" aria-label="Tulis jumlah soal, 1 sampai ' + cnt + '"><span class="muted small">Isi 1 sampai ' + cnt + '.</span>' : '');
+  }
+  function menu(id, cur, arr) {
+    return '<select class="nsel" id="' + id + '">' + arr.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
   }
 
   function pageMulai(id) {
@@ -213,21 +217,33 @@
     if (mixKey(id) && SEC.indexOf(mixKey(id)) >= 0) A.root().innerHTML = '<div class="card empty"><div style="font-size:2.4rem">' + IC('jam') + '</div><h3>Memuat soal semua jenis…</h3><p class="muted">Pertama kali perlu mengunduh beberapa berkas soal.</p></div>';
     ensureAll(js, function () { renderMulai(id); });
   }
-  function renderMulai(id) {
+  function renderMulai(id, tetap) {
     var $a = A.root(), si = srcInfo(id), all = srcRefs(id), lv = lvPakai(id), refs = srcRefs(id, lv), s = statOf(all);
     var nWrong = refs.filter(function (r) { return store[r] && store[r][0] < 1; }).length;
-    function chips(key, arr) { return '<div class="chips">' + arr.map(function (x) { return '<button class="chip' + ((key === 'lv' ? lv : cfg[key]) === x[0] ? ' on' : '') + '" data-k="' + key + '" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
     var cnt = refs.length;
     $a.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="' + si.back + '">← ' + h(si.backN) + '</a>' + (si.mat ? '<a class="btn sm" href="' + si.mat + '">' + si.matN + '</a>' : '') + '</div>' +
       '<div class="page-hero b-' + si.b + '"><div><span class="hero-ikon">' + si.ikon + '</span><span class="badge">' + h(si.tag) + '</span> ' + si.kisi + '<h1>' + h(si.n) + '</h1><p>' + h(si.ciri) + '</p></div></div>' +
       '<div class="card start-card"><div class="kv"><span>Soal tersedia</span><b>' + s.n + '</b></div><div class="kv"><span>Sudah dikerjakan</span><b>' + s.done + ' · ' + (s.acc == null ? 'belum ada nilai' : s.acc + '% tepat') + '</b></div>' +
-      '<label class="field" style="margin-top:14px">Jenis soal</label>' + chips('lv', lvAda(id).map(function (k) { return [k, LV[k] + ' (' + srcRefs(id, k).length + ')']; })) +
-      '<label class="field" style="margin-top:14px">Urutan</label>' + chips('mode', [['baru', 'Belum dikerjakan dulu'], ['acak', 'Acak'], ['salah', 'Yang salah saja' + (nWrong ? ' (' + nWrong + ')' : '')]]) +
-      '<label class="field" style="margin-top:14px" for="nSel">Jumlah soal per sesi</label>' + nSelect(cnt) +
+      '<div class="pilih"><label class="field" for="lvSel">Jenis soal</label>' + menu('lvSel', lv, lvAda(id).map(function (k) { return [k, LV[k] + ' (' + srcRefs(id, k).length + ' soal)']; })) +
+      '<label class="field" for="modeSel">Urutan</label>' + menu('modeSel', cfg.mode, [['baru', 'Belum dikerjakan dulu'], ['acak', 'Acak'], ['salah', 'Yang salah saja (' + nWrong + ')']]) +
+      '<label class="field" for="nSel">Jumlah soal per sesi</label>' + nSelect(cnt) + '</div>' +
       '<div class="btn-row" style="margin-top:20px"><button class="btn primary big" id="goL"' + (cnt ? '' : ' disabled') + '>Mulai latihan' + (cnt ? ' →' : ' (tidak ada soal)') + '</button></div></div>' + A.footer();
-    $a.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { cfg[b.dataset.k] = b.dataset.v; renderMulai(id); }; });
-    document.getElementById('nSel').onchange = function () { cfg.n = +this.value; };
-    document.getElementById('goL').onclick = function () { cfg.n = +document.getElementById('nSel').value; mulai(id, null); };
+    var el = function (x) { return document.getElementById(x); };
+    el('lvSel').onchange = function () { cfg.lv = this.value; renderMulai(id, 'lvSel'); };
+    el('modeSel').onchange = function () { cfg.mode = this.value; };
+    el('nSel').onchange = function () {
+      cfg.tulis = this.value === 'tulis';
+      if (!cfg.tulis) cfg.n = +this.value;
+      renderMulai(id, cfg.tulis ? 'nTulis' : 'nSel');
+    };
+    var nt = el('nTulis');
+    if (nt) nt.onkeydown = function (e) { if (e.key === 'Enter') el('goL').click(); };
+    el('goL').onclick = function () {
+      var n = nt ? Math.floor(+nt.value) : +el('nSel').value;
+      if (!(n >= 1)) { A.toast('Tulis jumlah soal, minimal 1.'); nt.focus(); return; }
+      cfg.n = nt ? Math.min(n, cnt) : n; mulai(id, null);
+    };
+    if (tetap) { el(tetap).focus(); if (tetap === 'nTulis') nt.select(); return; }
     window.scrollTo({ top: 0 });
   }
 

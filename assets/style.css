@@ -290,6 +290,7 @@ body.exam-mode .app{padding-bottom:60px}
 .salah-card{display:flex;align-items:center;gap:14px;margin-top:16px;--ac:var(--bad)}
 .mix-card{--ac:var(--primary);margin:0 0 16px}
 .nsel{display:block;min-width:200px;cursor:pointer}
+.pilih{display:grid;gap:6px;max-width:420px;margin-top:14px}.pilih .nsel{width:100%}.pilih .nsel+.field{margin-top:10px}.pilih input.nsel{cursor:text}
 .per-jenis{text-align:left;margin:16px 0 4px}
 .per-jenis h3{margin:0 0 8px;font-size:1rem}
 .pj{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
