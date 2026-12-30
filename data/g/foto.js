@@ -1,9 +1,10 @@
 /* Foto asli untuk misi sejarah, semuanya domain publik atau CC0 dari Wikimedia Commons.
- * GM.foto[id] = [keterangan, pembuat atau koleksi, lisensi, halaman sumber]; berkas: gambar/sejarah/<id>.webp
+ * Dipakai Mini Game (GM.foto) dan halaman Materi (SKD.foto, lewat SKD.mG).
+ * foto[id] = [keterangan, pembuat atau koleksi, lisensi, halaman sumber]; berkas: gambar/sejarah/<id>.webp
  */
 {
 const C = 'https://commons.wikimedia.org/wiki/File:', P = 'domain publik';
-GM.foto = {
+(typeof GM === 'undefined' ? SKD : GM).foto = {
   diponegoro: ['Penangkapan Pangeran Diponegoro (1830), lukisan tahun 1857', 'Lukisan Raden Saleh', P, C + 'Raden_Saleh_-_Diponegoro_arrest.jpg'],
   stovia: ['Pelajar STOVIA, sekolah dokter di Batavia', 'Koleksi Tropenmuseum', P, C + 'COLLECTIE_TROPENMUSEUM_Leerlingen_van_de_School_tot_Opleiding_van_Indische_Artsen_(STOVIA)_Doctor_Jawa_TMnr_60047128.jpg'],
   soetomo: ['Dr. Soetomo, pendiri Boedi Oetomo', 'Arsip Nasional RI', P, C + 'Soetomo,_ANRI.jpg'],

@@ -1052,3 +1052,12 @@ img.logo{display:block;width:38px;height:38px;background:none;box-shadow:0 0 0 2
 [data-theme=dark] .masuk-in{border-color:var(--primary-2)}
 .masuk-in.kode{letter-spacing:.3em;font-size:1.2rem;text-align:center}
 .page-hero:not([class*="b-T"]){background:var(--primary-soft)}
+/* foto asli di dalam bacaan Materi */
+.mt-foto{margin:2px 0 8px;max-width:250px}.mt-foto button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden}
+.mt-foto img{display:block;width:100%;max-height:230px;object-fit:cover;object-position:50% 15%}
+.mt-foto figcaption{margin-top:5px;font-size:.8rem;font-weight:400;line-height:1.35;color:var(--muted)}.mt-foto small{display:block;font-size:.94em}
+.mt-foto button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.mt-dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:14px 0}.mt-dua .mt-foto{max-width:none}
+@media (min-width:700px){.mt td .mt-foto,.mt-isi li .mt-foto{float:left;width:220px;margin-right:16px}.mt-isi li:has(>.mt-foto){display:flow-root}.mt td:has(.mt-foto){min-width:300px}}
+.mt-besar{border:0;border-radius:20px;padding:14px;width:min(760px,94vw);max-height:92vh;overflow:auto;background:var(--card);color:var(--text)}.mt-besar::backdrop{background:rgba(20,24,16,.8)}
+.mt-besar img{display:block;width:100%;max-height:68vh;object-fit:contain;border-radius:12px;background:#1b2118}.mt-besar p{margin:10px 0}

@@ -1,6 +1,6 @@
 /* Materi TWK: Nasionalisme (format: lihat assets/belajar.js) */
 (function () {
-  var T = SKD.mT, U = SKD.mU, M = SKD.bab;
+  var T = SKD.mT, U = SKD.mU, G = SKD.mG, M = SKD.bab;
 
 M['nas-identitas'] = {
   inti: 'Identitas nasional adalah ciri yang membuat bangsa Indonesia dikenali dan berbeda dari bangsa lain. Dalam soal, identitas ini hampir selalu muncul sebagai simbol negara: bendera, bahasa, lambang, lagu kebangsaan, semboyan, dan Rupiah.',
@@ -57,21 +57,22 @@ M['nas-sejarah'] = {
   inti: 'Perjuangan bangsa bergeser dari perlawanan bersenjata yang bersifat kedaerahan menjadi pergerakan nasional yang terorganisasi. Soal biasanya menanyakan tonggak, tokoh, dan makna tiap peristiwa.',
   isi: [
     ['Sebelum dan sesudah 1908', T('Aspek|Sebelum 1908|Sesudah 1908',
-      'Sifat|Kedaerahan|Nasional', 'Cara|Perang fisik|Organisasi, pendidikan, pers, politik', 'Pemimpin|Raja, bangsawan, ulama|Kaum terpelajar', 'Kelemahan|Mudah dipecah dan bergantung pada satu tokoh|Diawasi dan ditekan pemerintah kolonial')],
+      'Sifat|Kedaerahan|Nasional', 'Cara|Perang fisik|Organisasi, pendidikan, pers, politik', 'Pemimpin|Raja, bangsawan, ulama|Kaum terpelajar', 'Kelemahan|Mudah dipecah dan bergantung pada satu tokoh|Diawasi dan ditekan pemerintah kolonial') +
+      '<div class="mt-dua"><div>' + G('diponegoro') + '<p><b>Sebelum 1908</b>: Diponegoro ditangkap saat berunding pada 1830, lalu perangnya berakhir. Perlawanan bergantung pada satu tokoh.</p></div><div>' + G('stovia') + '<p><b>Sesudah 1908</b>: kaum terpelajar, seperti pelajar STOVIA, memimpin perjuangan lewat organisasi.</p></div></div>'],
     ['Organisasi pergerakan', T('Tahun|Organisasi|Catatan',
-      '1908|Boedi Oetomo|20 Mei, didirikan Soetomo dan pelajar STOVIA atas gagasan Wahidin Soedirohoesodo. Bergerak di pendidikan dan budaya, bukan partai politik',
+      '1908|Boedi Oetomo|' + G('soetomo') + '20 Mei, didirikan Soetomo dan pelajar STOVIA atas gagasan Wahidin Soedirohoesodo. Bergerak di pendidikan dan budaya, bukan partai politik',
       '1912|Sarekat Islam|Berawal dari Sarekat Dagang Islam (Samanhudi, Solo), berkembang di bawah H.O.S. Tjokroaminoto',
       '1912|Muhammadiyah|Didirikan K.H. Ahmad Dahlan, bergerak di pendidikan dan sosial',
-      '1912|Indische Partij|Tiga Serangkai: Douwes Dekker, Tjipto Mangoenkoesoemo, Soewardi Soerjaningrat. Partai politik pertama yang terang-terangan menuntut kemerdekaan',
+      '1912|Indische Partij|' + G('serangkai') + 'Tiga Serangkai: Douwes Dekker, Tjipto Mangoenkoesoemo, Soewardi Soerjaningrat. Partai politik pertama yang terang-terangan menuntut kemerdekaan',
       '1922|Taman Siswa|Didirikan Ki Hajar Dewantara (nama baru Soewardi)',
       '1925|Perhimpunan Indonesia|Pelajar di Belanda, antara lain Mohammad Hatta. Memakai nama "Indonesia" sebagai identitas politik',
       '1926|Nahdlatul Ulama|Dipimpin K.H. Hasjim Asy\'ari',
       '1927|PNI|Dipimpin Soekarno, bersikap nonkooperasi')],
-    ['Kongres Pemuda', U('<b>Kongres I</b> (30 April–2 Mei 1926): menyamakan pandangan tentang persatuan, belum menghasilkan ikrar.', '<b>Kongres II</b> (27–28 Oktober 1928): dipimpin Soegondo Djojopoespito, dengan rumusan ikrar oleh Mohammad Yamin. Hasilnya Sumpah Pemuda: bertumpah darah satu, berbangsa satu, dan menjunjung bahasa persatuan, bahasa Indonesia.', '<b>Kongres Perempuan I</b> (22 Desember 1928, Yogyakarta): menjadi dasar Hari Ibu.')],
+    ['Kongres Pemuda', U('<b>Kongres I</b> (30 April–2 Mei 1926): menyamakan pandangan tentang persatuan, belum menghasilkan ikrar.', G('pppi') + '<b>Kongres II</b> (27–28 Oktober 1928): dipimpin Soegondo Djojopoespito, dengan rumusan ikrar oleh Mohammad Yamin. Hasilnya Sumpah Pemuda: bertumpah darah satu, berbangsa satu, dan menjunjung bahasa persatuan, bahasa Indonesia.', '<b>Kongres Perempuan I</b> (22 Desember 1928, Yogyakarta): menjadi dasar Hari Ibu.')],
     ['Menuju proklamasi', T('Tanggal (1945)|Peristiwa',
-      '29 Mei–1 Juni|Sidang pertama BPUPKI, membahas dasar negara', '22 Juni|Panitia Sembilan menyusun Piagam Jakarta', '10–17 Juli|Sidang kedua BPUPKI, membahas rancangan UUD', '7 Agustus|PPKI dibentuk menggantikan BPUPKI', '16 Agustus|Peristiwa Rengasdengklok: golongan muda mendesak proklamasi segera, tanpa campur tangan Jepang', '17 Agustus|Proklamasi di Jalan Pegangsaan Timur 56, Jakarta. Teks dirumuskan di rumah Laksamana Maeda dan diketik Sayuti Melik', '18 Agustus|PPKI mengesahkan UUD 1945 serta memilih Soekarno dan Hatta')],
+      '29 Mei–1 Juni|' + G('bpupki') + 'Sidang pertama BPUPKI, membahas dasar negara', '22 Juni|Panitia Sembilan menyusun Piagam Jakarta', '10–17 Juli|Sidang kedua BPUPKI, membahas rancangan UUD', '7 Agustus|PPKI dibentuk menggantikan BPUPKI', '16 Agustus|Peristiwa Rengasdengklok: golongan muda mendesak proklamasi segera, tanpa campur tangan Jepang', '17 Agustus|' + G('proklamasi') + G('bendera') + 'Proklamasi di Jalan Pegangsaan Timur 56, Jakarta. Teks dirumuskan di rumah Laksamana Maeda dan diketik Sayuti Melik', '18 Agustus|PPKI mengesahkan UUD 1945 serta memilih Soekarno dan Hatta')],
     ['Mempertahankan kemerdekaan', T('Waktu|Peristiwa',
-      '10 November 1945|Pertempuran Surabaya, kini Hari Pahlawan', '25 Maret 1947|Perjanjian Linggarjati ditandatangani', '21 Juli 1947|Agresi Militer Belanda I', '17 Januari 1948|Perjanjian Renville', '19 Desember 1948|Agresi Militer Belanda II', '1 Maret 1949|Serangan Umum di Yogyakarta', '7 Mei 1949|Perjanjian Roem–Royen', '27 Desember 1949|Belanda mengakui kedaulatan setelah Konferensi Meja Bundar di Den Haag', '17 Agustus 1950|Kembali ke bentuk negara kesatuan', '13 Desember 1957|Deklarasi Djuanda: laut di antara pulau adalah bagian wilayah Indonesia')],
+      '10 November 1945|' + G('surabaya') + 'Pertempuran Surabaya, kini Hari Pahlawan', '25 Maret 1947|' + G('linggarjati') + 'Perjanjian Linggarjati ditandatangani', '21 Juli 1947|Agresi Militer Belanda I', '17 Januari 1948|' + G('renville') + 'Perjanjian Renville', '19 Desember 1948|Agresi Militer Belanda II', '1 Maret 1949|Serangan Umum di Yogyakarta', '7 Mei 1949|Perjanjian Roem–Royen', '27 Desember 1949|' + G('kmb') + 'Belanda mengakui kedaulatan setelah Konferensi Meja Bundar di Den Haag', '17 Agustus 1950|Kembali ke bentuk negara kesatuan', '13 Desember 1957|' + G('djuanda') + 'Deklarasi Djuanda: laut di antara pulau adalah bagian wilayah Indonesia')],
     ['Satu kalimat makna', U('<b>1908</b>: lahirnya kesadaran berorganisasi.', '<b>1928</b>: lahirnya tekad persatuan.', '<b>1945</b>: lahirnya negara merdeka.', '<b>1957</b>: utuhnya wilayah darat dan laut.')]
   ],
   hafal: ['20 Mei 1908 Hari Kebangkitan Nasional, 28 Oktober 1928 Sumpah Pemuda, 10 November Hari Pahlawan.', 'Urutan perjanjian: Linggarjati, Renville, Roem–Royen, KMB.', 'Urutan: BPUPKI, Piagam Jakarta, PPKI, proklamasi, pengesahan UUD.', '1 Juni Hari Lahir Pancasila, 1 Oktober Hari Kesaktian Pancasila.'],

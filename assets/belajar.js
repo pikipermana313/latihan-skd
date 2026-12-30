@@ -4,6 +4,7 @@
  *   SKD.bab['<id jenis>'] = { inti, isi: [[judul, html], ...], hafal: [html, ...], contoh: { q, a } }
  * Pembantu isi: SKD.mT('kepala|kolom', 'sel|sel', ...) = tabel, SKD.mU('butir', ...) = daftar,
  *   SKD.mO('baris', ...) = otretan ({a|b} = pecahan, ~x~ = dicoret), SKD.mF(fig, 'keterangan') = gambar figural,
+ *   SKD.mG('id foto') = foto asli dari data/g/foto.js, ditaruh di dalam baris atau paragraf yang membahasnya,
  *   SKD.mK('tindakan poin 5', ..., 'tindakan poin 1') = tangga poin TKP.
  */
 (function () {
@@ -25,6 +26,15 @@
     }).join('') + '</div>';
   };
   SKD.mF = function (fig, ket) { return '<figure class="mt-fig">' + window.Figural.stem(fig) + (ket ? '<figcaption>' + ket + '</figcaption>' : '') + '</figure>'; };
+  SKD.mG = function (id) { var f = SKD.foto[id]; return '<figure class="mt-foto"><button type="button" data-foto="' + id + '" aria-label="Perbesar foto: ' + h(f[0]) + '"><img src="gambar/sejarah/' + id + '.webp" alt="" loading="lazy"></button><figcaption>' + h(f[0]) + ' <small>' + h(f[1]) + ' · ' + h(f[2]) + '</small></figcaption></figure>'; };
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.mt-foto [data-foto]'); if (!t) return;
+    var id = t.dataset.foto, f = SKD.foto[id], d = document.createElement('dialog'); d.className = 'mt-besar';
+    d.innerHTML = '<img src="gambar/sejarah/' + id + '.webp" alt=""><p>' + h(f[0]) + '. ' + h(f[1]) + ', ' + h(f[2]) + '. <a href="' + h(f[3]) + '" target="_blank" rel="noopener">Sumber: Wikimedia Commons</a></p><button type="button" class="btn primary">Tutup</button>';
+    d.onclick = function (x) { if (!x.target.closest('a')) d.close(); }; d.onclose = function () { d.remove(); };
+    window.addEventListener('hashchange', function () { if (d.open) d.close(); }, { once: true });
+    document.body.appendChild(d); d.showModal();
+  });
   SKD.mK = function () { return '<ol class="mt-poin">' + [].map.call(arguments, function (x, i) { return '<li><b>' + (5 - i) + '</b><span>' + x + '</span></li>'; }).join('') + '</ol>'; };
 
   function ada(tid) { return ADA.indexOf(tid) >= 0; }
