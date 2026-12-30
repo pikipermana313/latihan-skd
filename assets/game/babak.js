@@ -1,7 +1,6 @@
 /* Langkah misi gaya cerita (dipakai mulai misi Sejarah pergerakan nasional):
  *   { t: 'babak', no, tahun, judul, adegan }        layar pembuka babak dengan tahun berputar, lalu pindah ruangan
- *   { t: 'foto', foto, judul, teks, kait }          foto asli dengan keterangan; ketuk untuk memperbesar
- *   { t: 'aksi', nama, judul, teks, sesudah }       menjalankan animasi info.aksi[nama] milik adegan
+ *   { t: 'aksi', nama, judul, teks, sesudah, foto, kait }   animasi info.aksi[nama] milik adegan, lalu penjelasan berfoto
  *   { t: 'kilat', judul, soal: [[tanya, [benar, salah, ...], alasan, id foto], ...] }   kuis kilat; yang salah diulang dan disimpan untuk misi berikutnya
  *   { t: 'kartu', id: [...] }                       kartu koleksi; isi di GM.kartu[id] = [nama, tahun, id foto atau null, ikon, cara ingat]
  * Pembantu html: GM.kait('teks') = kotak Cara ingat, GM.htmlFoto(id) = foto dengan sumbernya.
@@ -48,8 +47,7 @@ GM.titikLanjut = async (m, i, salah) => {
   const p = await panel({ gambar: 'jam', judul: 'Lanjutkan perjalanan?', html: `<p>Terakhir Anda sampai di <b>${m.langkah[j].no}: ${m.langkah[j].judul}</b>.</p>`, tombol: [{ teks: 'Lanjutkan', utama: 1 }, { teks: 'Mulai dari awal' }] }); return p ? [0, 0] : [j, n || 0];
 };
 
-LANGKAH.foto = s => { if (s.sorot) GM.sorot(...s.sorot); GM.bunyi('rana'); return panel({ lebar: 1, judul: s.judul, html: `<div class="berfoto">${GM.htmlFoto(s.foto)}<div><p>${s.teks}</p>${s.kait ? GM.kait(s.kait) : ''}</div></div>`, tombol: [s.tombol || 'Lanjut'] }); };
-LANGKAH.aksi = async s => { panel({ siapa: s.siapa || GM.pmd(), judul: s.judul, html: `<p>${s.teks}</p>` }); await GM.info().aksi[s.nama](); await panel({ siapa: s.siapa || GM.pmd(), mood: 'senang', judul: s.judul, html: `<p>${s.sesudah}</p>${s.kait ? GM.kait(s.kait) : ''}`, tombol: ['Lanjut'] }); GM.lepas(); };
+LANGKAH.aksi = async s => { panel({ siapa: s.siapa || GM.pmd(), judul: s.judul, html: `<p>${s.teks}</p>` }); await GM.info().aksi[s.nama](); await panel({ siapa: s.siapa || GM.pmd(), mood: 'senang', judul: s.judul, lebar: !!s.foto, html: `<div class="${s.foto ? 'berfoto' : ''}">${s.foto ? GM.htmlFoto(s.foto) : ''}<div><p>${s.sesudah}</p>${s.kait ? GM.kait(s.kait) : ''}</div></div>`, tombol: ['Lanjut'] }); GM.lepas(); };
 
 /* ---------- Kuis kilat ---------- */
 async function tanya(q, judul) {

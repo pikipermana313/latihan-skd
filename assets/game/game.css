@@ -82,7 +82,7 @@ button:hover,.aksi a:hover{filter:brightness(1.05)}button:focus-visible,a:focus-
 .foto{margin:0 0 10px;max-width:420px}.foto button{display:block;width:100%;padding:8px 8px 0;border:3px solid var(--ink);border-bottom:0;background:#fffdf3;cursor:zoom-in}
 .foto img{display:block;width:100%;max-height:min(34vh,300px);object-fit:contain;background:#182838;animation:cuci 1.1s both}@keyframes cuci{from{filter:sepia(1) brightness(1.9);opacity:.2}}
 .foto figcaption{border:3px solid var(--ink);border-top:0;background:#fffdf3;padding:6px 9px 8px;font-size:15px;line-height:1.3}.foto small{display:block;color:#4a5b6c;font-size:13px}
-.berfoto .foto{margin-bottom:10px}@media(min-width:700px){.berfoto{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}}
+.berfoto .foto{margin-bottom:10px}.berfoto .foto img{max-height:min(25vh,300px)}.kecil{float:left;width:58px;height:46px;object-fit:cover;object-position:50% 15%;border:2px solid var(--ink);margin:2px 9px 4px 0}.rangkum li:has(.kecil){overflow:hidden;list-style:none;margin-left:-20px}@media(min-width:700px){.berfoto{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}}
 .kait{border:3px solid var(--ink);background:var(--kuning);padding:8px 12px 10px;margin:4px 0 8px;line-height:1.4}.kait>b:first-child{display:block;font:400 21px/1.1 "Jersey 15","Atkinson Hyperlegible",sans-serif}
 .tebak .foto img{max-height:min(23vh,300px)}.soal{font-size:1.12em;font-weight:700}
 .rak{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:4px 0 10px}
