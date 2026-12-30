@@ -8,6 +8,8 @@
 {
 const { $, panel, LANGKAH, W } = GM; GM.kartu = GM.kartu || {}; GM.foto = GM.foto || {};
 const berkas = id => `gambar/sejarah/${id}.webp`;
+/* <p data-f="id foto">teks</p> di isi benda = baris berfoto: foto kecil tepat di samping kalimat yang membahasnya */
+GM.isi = h => h.replace(/<p data-f="(\w+)">([^]*?)<\/p>/g, (_, id, t) => { const f = GM.foto[id]; return `<div class="baris"><button type="button" data-foto="${id}" aria-label="Perbesar foto: ${f[0]}"><img src="${berkas(id)}" alt="${f[0]}"></button><p>${t}<small>${f[1]} · ${f[2]}</small></p></div>`; });
 GM.kait = t => `<div class="kait"><b>Cara ingat</b>${t}</div>`;
 GM.htmlFoto = (id, polos) => { const f = GM.foto[id]; return `<figure class="foto"><button type="button" data-foto="${id}" aria-label="Perbesar foto"><img src="${berkas(id)}" alt="${polos ? 'Foto sejarah' : f[0]}"></button><figcaption>${polos ? '' : f[0]}<small>${f[1]} · ${f[2]}</small></figcaption></figure>`; };
 

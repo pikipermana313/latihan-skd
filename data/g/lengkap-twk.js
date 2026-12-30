@@ -36,20 +36,20 @@ L('nas-identitas', {
   kartu: ['35–36B', 'Simbol negara', 'garuda', 'lambang', '<b>Be-Ba-La-La</b>: bendera 35, bahasa 36, lambang 36A, lagu 36B.'] });
 
 L('nas-cinta', {
-  f: { batik: [null, 'Kode batik: <b>2-10-2009</b>. Tanggal 2 bulan 10, tahun 2009.'], komodo: [null, '<b>Bangsa</b> melati, <b>pesona</b> anggrek, <b>langka</b> rafflesia.'], gamelan: [null, 'Seperti merawat pohon: <b>lindungi</b> bibitnya, <b>kembangkan</b>, <b>manfaatkan</b> buahnya, lalu <b>bina</b> penerusnya.'] },
+  f: { batik: ['batik', 'Kode batik: <b>2-10-2009</b>. Tanggal 2 bulan 10, tahun 2009.'], komodo: [null, '<b>Bangsa</b> melati, <b>pesona</b> anggrek, <b>langka</b> rafflesia.'], gamelan: [null, 'Seperti merawat pohon: <b>lindungi</b> bibitnya, <b>kembangkan</b>, <b>manfaatkan</b> buahnya, lalu <b>bina</b> penerusnya.'] },
   plus: {
     papan: ['bendera', 'Beda empat istilah', '<p><b>Nasionalisme</b>: setia pada bangsa. <b>Patriotisme</b>: rela berkorban.</p><p><b>Chauvinisme</b>: merendahkan bangsa lain. <b>Xenofobia</b>: takut atau benci orang asing.</p>', null, 'Dua yang pertama <b>sehat</b>, dua yang terakhir <b>sakit</b>.'],
     pohon: ['tanaman', 'Wujud nyata cinta tanah air', '<p><b>Alam</b>: menanam kembali. <b>Budaya</b>: mempraktikkan. <b>Ekonomi</b>: memilih produk lokal yang bermutu. <b>Ilmu</b>: meneliti masalah bangsa.</p><p><b>5 November</b>: Hari Cinta Puspa dan Satwa Nasional.</p>', null, 'Di soal, <b>tindakan nyata</b> mengalahkan slogan.'] },
   kilat: [
     ['Kapan batik diakui UNESCO?', ['2 Oktober 2009', '2 Mei 2009', '28 Oktober 2010', '10 November 2011'], 'Tanggal itu menjadi <b>Hari Batik Nasional</b>.'],
     ['Apa sebutan cinta bangsa yang merendahkan bangsa lain?', ['Chauvinisme', 'Patriotisme', 'Xenofobia', 'Primordialisme'], '<b>Xenofobia</b> berarti takut atau benci pada orang asing.'],
-    ['Apa puspa pesona Indonesia?', ['Anggrek bulan', 'Melati putih', 'Padma raksasa', 'Edelweis'], 'Melati <b>bangsa</b>, anggrek <b>pesona</b>, padma raksasa <b>langka</b>.'],
+    ['Bunga pada foto ini mendapat sebutan apa?', ['Puspa pesona', 'Puspa bangsa', 'Puspa langka', 'Puspa nusantara'], 'Ini anggrek bulan. Melati <b>bangsa</b>, anggrek <b>pesona</b>, padma raksasa <b>langka</b>.', 'anggrek'],
     ['Mana yang bukan langkah pemajuan kebudayaan menurut UU 5/2017?', ['Penyeragaman', 'Pelindungan', 'Pemanfaatan', 'Pembinaan'], 'Empat langkahnya: <b>pelindungan, pengembangan, pemanfaatan, pembinaan</b>.'],
     ['Warisan budaya mana yang diakui UNESCO pada 2021?', ['Gamelan', 'Angklung', 'Batik', 'Tari Saman'], 'Batik 2009, angklung 2010, saman 2011, <b>gamelan 2021</b>.']],
-  kartu: ['2009', 'Batik di UNESCO', null, 'budaya', 'Batik diakui <b>2-10-2009</b>. Cinta tanah air: bangga <b>tanpa merendahkan</b>.'] });
+  kartu: ['2009', 'Batik di UNESCO', 'batik', 'budaya', 'Batik diakui <b>2-10-2009</b>. Cinta tanah air: bangga <b>tanpa merendahkan</b>.'] });
 
 L('nas-global', {
-  f: { papan: ['hatta', '<b>Bebas</b> memilih sikap, <b>aktif</b> bertindak. Bukan penonton.'], globe: ['adammalik', 'Tahunnya naik enam-enam: <b>1955</b> KAA, <b>1961</b> GNB, <b>1967</b> ASEAN.'], peta: [null, 'Kalikan dua: <b>12</b> lalu <b>24</b>. Yang terjauh <b>200</b> untuk mencari ikan.'] },
+  f: { papan: ['hatta', '<b>Bebas</b> memilih sikap, <b>aktif</b> bertindak. Bukan penonton.'], globe: ['asean', 'Tahunnya naik enam-enam: <b>1955</b> KAA, <b>1961</b> GNB, <b>1967</b> ASEAN.'], peta: [null, 'Kalikan dua: <b>12</b> lalu <b>24</b>. Yang terjauh <b>200</b> untuk mencari ikan.'] },
   plus: {
     rak: ['orang', 'Konferensi Asia Afrika, 1955', '<p>Berlangsung di <b>Bandung</b>, 18–24 April 1955, dan dihadiri <b>29 negara</b>.</p><p>Hasilnya <b>Dasasila Bandung</b>, sepuluh prinsip perdamaian dan kerja sama.</p>', 'bandung', '<b>Dasa</b> berarti sepuluh, jadi <b>Dasasila</b> berisi sepuluh prinsip.'],
     pohon: ['cari', 'Saring, bukan tutup', '<p><b>Selektif</b>: ambil ilmu dan etos kerja. <b>Adaptif</b>: ubah cara, bukan nilai.</p><p><b>Percaya diri</b>: tampilkan budaya sendiri dengan mutu yang baik.</p>', null, 'Bayangkan <b>saringan teh</b>: airnya lewat, ampasnya tertahan.'] },
@@ -58,7 +58,7 @@ L('nas-global', {
     ['Siapa wakil Indonesia saat ASEAN didirikan?', ['Adam Malik', 'Mohammad Hatta', 'Mohammad Roem', 'Djuanda'], 'Adam Malik hadir di <b>Bangkok, 8 Agustus 1967</b>.', 'adammalik'],
     ['Apa arti bebas aktif?', ['Menentukan sikap sendiri dan ikut mewujudkan perdamaian', 'Netral dan tidak ikut campur', 'Memihak negara yang paling kuat', 'Bebas dari semua perjanjian'], 'Bebas aktif <b>bukan netral dan diam</b>.'],
     ['Sampai berapa mil hak Indonesia atas sumber daya alam di ZEE?', ['200 mil', '12 mil', '24 mil', '3 mil'], 'Laut teritorial 12 mil, zona tambahan 24 mil, <b>ZEE 200 mil</b>.'],
-    ['Negara mana yang bukan pendiri ASEAN?', ['Vietnam', 'Filipina', 'Thailand', 'Singapura'], 'Pendirinya <b>Indonesia, Malaysia, Singapura, Thailand, Filipina</b>.']],
+    ['Negara mana yang bukan pendiri ASEAN?', ['Vietnam', 'Filipina', 'Thailand', 'Singapura'], 'Pendirinya <b>Indonesia, Malaysia, Singapura, Thailand, Filipina</b>.', 'asean']],
   kartu: ['1955', 'Konferensi Asia Afrika', 'bandung', 'dunia', '<b>1955</b> KAA, <b>1961</b> GNB, <b>1967</b> ASEAN. Selisihnya enam tahun.'] });
 
 L('nas-persatuan', {
@@ -76,8 +76,8 @@ L('nas-persatuan', {
 
 /* ---------- Pos Siaga ---------- */
 L('bn-nilai', {
-  f: { papan: [null, 'Kata kuncinya <b>cinta, sadar, setia, rela, mampu</b>. Makin ke belakang makin berat tindakannya.'], pasal: [null, '<b>27</b> bela negara, <b>30</b> tahan negara. Yang 27 lebih umum, yang 30 tentang pertahanan dan keamanan.'], tameng: [null, 'Cadangan itu <b>sukarela</b>, seperti menjadi relawan.'] },
-  plus: { bendera: ['tentara', 'TNI dan Polri', '<p><b>TNI</b> (AD, AL, AU) mempertahankan keutuhan dan <b>kedaulatan</b> negara.</p><p><b>Polri</b> menjaga <b>keamanan dan ketertiban</b> serta menegakkan hukum. Rakyat adalah kekuatan pendukung.</p>', null, 'TNI menghadapi <b>musuh negara</b>, Polri menghadapi <b>pelanggar hukum</b>.'] },
+  f: { papan: [null, 'Kata kuncinya <b>cinta, sadar, setia, rela, mampu</b>. Makin ke belakang makin berat tindakannya.'], pasal: [null, '<b>27</b> bela negara, <b>30</b> tahan negara. Yang 27 lebih umum, yang 30 tentang pertahanan dan keamanan.'], tameng: ['komcad', 'Cadangan itu <b>sukarela</b>, seperti menjadi relawan.'] },
+  plus: { bendera: ['tentara', 'TNI dan Polri', '<p><b>TNI</b> (AD, AL, AU) mempertahankan keutuhan dan <b>kedaulatan</b> negara.</p><p><b>Polri</b> menjaga <b>keamanan dan ketertiban</b> serta menegakkan hukum. Rakyat adalah kekuatan pendukung.</p>', 'taruna', 'TNI menghadapi <b>musuh negara</b>, Polri menghadapi <b>pelanggar hukum</b>.'] },
   kilat: [
     ['Pasal mana yang mengatur hak dan kewajiban membela negara?', ['Pasal 27 ayat (3)', 'Pasal 30 ayat (1)', 'Pasal 28 ayat (1)', 'Pasal 33 ayat (3)'], 'Pasal 30 ayat (1) mengatur <b>pertahanan dan keamanan</b>.'],
     ['Petugas tetap menolong korban banjir pada hari liburnya. Nilai apa yang paling menonjol?', ['Rela berkorban', 'Kemampuan awal bela negara', 'Setia pada Pancasila', 'Sadar berbangsa'], 'Ada <b>waktu dan tenaga yang dikorbankan</b>.'],
@@ -90,7 +90,7 @@ L('bn-peran', {
   f: { papan: [null, 'Tanya: <b>keahlian saya apa?</b> Di situlah bela negaranya.'], syarat: [null, '<b>Mampu, berwenang, sah, berdampak</b>. Satu saja gugur, cari tindakan lain.'], tenda: [null, 'Urutannya mengikuti umur: <b>sekolah, masyarakat, tempat kerja</b>.'] },
   plus: {
     peta: ['orang', 'Fisik dan nonfisik', '<p><b>Fisik</b>: menghadapi ancaman bersenjata, misalnya prajurit TNI.</p><p><b>Nonfisik</b>: menguatkan bangsa lewat profesi, misalnya guru di daerah terpencil. Nilainya <b>sama</b>.</p>', null, 'Senjata guru adalah <b>ilmu</b>, senjata nelayan adalah <b>laporan</b>.'],
-    radio: ['suara', 'Peran saat bencana', '<p>Bantu <b>sesuai koordinasi petugas</b>: dapur umum, pendataan korban, dan bantuan yang benar-benar dibutuhkan.</p><p>Sebarkan <b>informasi resmi</b> saja. Datang tanpa koordinasi bisa menghambat penyelamatan.</p>', null, '<b>Tanya posko dulu</b>, baru bergerak.'] },
+    radio: ['suara', 'Peran saat bencana', '<p>Bantu <b>sesuai koordinasi petugas</b>: dapur umum, pendataan korban, dan bantuan yang benar-benar dibutuhkan.</p><p>Sebarkan <b>informasi resmi</b> saja. Datang tanpa koordinasi bisa menghambat penyelamatan.</p>', 'bantuan', '<b>Tanya posko dulu</b>, baru bergerak.'] },
   kilat: [
     ['Nelayan melihat kapal asing yang mencurigakan. Apa tindakan yang tepat?', ['Mencatat posisinya dan melapor ke petugas', 'Mengejar dan menabraknya', 'Membiarkan karena bukan tugasnya', 'Mengunggahnya agar viral'], 'Tindakannya <b>sesuai kemampuan dan kewenangan</b>.'],
     ['Mana contoh bela negara nonfisik?', ['Guru mengajar di daerah terpencil', 'Prajurit menjaga perbatasan', 'Komponen Cadangan saat mobilisasi', 'Pasukan menghadapi agresi'], 'Nonfisik berarti <b>lewat profesi dan kehidupan sehari-hari</b>.'],
@@ -101,7 +101,7 @@ L('bn-peran', {
 
 L('bn-ancaman', {
   f: { radar: [null, '<b>Hibrida</b> seperti mobil hibrida: dua tenaga digabung.'], papan: [null, '<b>Asta</b> berarti delapan: tiga alam ditambah lima sosial.'], komputer: [null, 'Hambatan dari <b>dalam</b>, gangguan dari <b>luar</b>.'] },
-  plus: { tenda: ['api', 'Tiga masa bencana', '<p><b>Prabencana</b>: mitigasi dan kesiapsiagaan. <b>Tanggap darurat</b>: penyelamatan dan kebutuhan dasar.</p><p><b>Pascabencana</b>: rehabilitasi dan rekonstruksi. Koordinatornya <b>BNPB</b> di pusat dan <b>BPBD</b> di daerah.</p>', null, '<b>Siap, selamat, pulih</b>.'] },
+  plus: { tenda: ['api', 'Tiga masa bencana', '<p><b>Prabencana</b>: mitigasi dan kesiapsiagaan. <b>Tanggap darurat</b>: penyelamatan dan kebutuhan dasar.</p><p><b>Pascabencana</b>: rehabilitasi dan rekonstruksi. Koordinatornya <b>BNPB</b> di pusat dan <b>BPBD</b> di daerah.</p>', 'tsunami', '<b>Siap, selamat, pulih</b>.'] },
   kilat: [
     ['Serangan siber disertai propaganda dan tekanan militer termasuk ancaman apa?', ['Hibrida', 'Militer', 'Nonmiliter', 'Lokal'], 'Hibrida menggabungkan ancaman <b>militer dan nonmiliter</b>.'],
     ['Apa isi trigatra?', ['Geografi, penduduk, kekayaan alam', 'Ideologi, politik, ekonomi', 'Darat, laut, udara', 'Militer, nonmiliter, hibrida'], 'Trigatra adalah unsur <b>alamiah</b>, pancagatra unsur sosial.'],
@@ -111,19 +111,19 @@ L('bn-ancaman', {
   kartu: ['3 + 5', 'Astagatra', null, 'nyatakan', 'Asta = 8: <b>trigatra</b> alam ditambah <b>pancagatra</b> sosial.'] });
 
 L('bn-sejarah', {
-  f: { radio: ['yogya', 'Ibu kota jatuh <b>19</b> Desember, pemerintah darurat berdiri <b>22</b> Desember: hanya <b>tiga hari</b>.'], patung: [null, 'Tanggal <b>1</b> bulan <b>3</b>: satu serangan, tiga bukti bagi dunia, yaitu negara, pemerintah, dan TNI masih ada.'], peta: ['surabaya', 'Surabaya <b>November</b>, Ambarawa <b>Desember</b>, Bandung <b>Maret</b>, Margarana <b>November</b> tahun berikutnya.'] },
+  f: { radio: ['yogya', 'Ibu kota jatuh <b>19</b> Desember, pemerintah darurat berdiri <b>22</b> Desember: hanya <b>tiga hari</b>.'], patung: ['monumen', 'Tanggal <b>1</b> bulan <b>3</b>: satu serangan, tiga bukti bagi dunia, yaitu negara, pemerintah, dan TNI masih ada.'], peta: [null, 'Surabaya <b>November</b>, Ambarawa <b>Desember</b>, Bandung <b>Maret</b>, Margarana <b>November</b> tahun berikutnya.'] },
   plus: { papan: ['orang', 'I Gusti Ngurah Rai', '<p>Memimpin <b>Puputan Margarana</b> di Bali pada <b>20 November 1946</b>.</p><p><b>Puputan</b> berarti bertempur sampai titik darah penghabisan.</p>', 'ngurahrai', 'Nama bandara di Bali mengingatkan kita kepada <b>pahlawan Margarana</b>.'] },
   kilat: [
     ['Foto ini diambil di Yogyakarta, 19 Desember 1948. Peristiwa apa yang terjadi?', ['Agresi Militer Belanda II', 'Agresi Militer Belanda I', 'Serangan Umum 1 Maret', 'Pertempuran Surabaya'], 'Belanda menduduki ibu kota RI. Tanggal itu kini <b>Hari Bela Negara</b>.', 'yogya'],
     ['Siapa pemimpin PDRI?', ['Sjafruddin Prawiranegara', 'Mohammad Roem', 'Soedirman', 'Mohammad Natsir'], 'PDRI berdiri di <b>Sumatra Barat</b>, 22 Desember 1948.'],
     ['Pertempuran apa yang dipimpin tokoh ini?', ['Puputan Margarana', 'Palagan Ambarawa', 'Medan Area', 'Bandung Lautan Api'], '<b>I Gusti Ngurah Rai</b>, Bali, 20 November 1946.', 'ngurahrai'],
-    ['1 Maret diperingati sebagai hari apa?', ['Hari Penegakan Kedaulatan Negara', 'Hari Bela Negara', 'Hari Pahlawan', 'Hari Juang TNI AD'], 'Dasarnya <b>Keppres 2/2022</b>, mengenang Serangan Umum 1949.'],
+    ['1 Maret diperingati sebagai hari apa?', ['Hari Penegakan Kedaulatan Negara', 'Hari Bela Negara', 'Hari Pahlawan', 'Hari Juang TNI AD'], 'Dasarnya <b>Keppres 2/2022</b>, mengenang Serangan Umum 1949.', 'monumen'],
     ['Teladan apa yang tampak saat Sjafruddin mengembalikan mandat?', ['Amanah dan tidak haus kekuasaan', 'Takut memimpin', 'Kalah dalam pemilu', 'Menolak persatuan'], 'Mandat dikembalikan <b>dengan sukarela</b> pada Juli 1949.']],
   kartu: ['1948', 'Hari Bela Negara', 'yogya', 'tentara', '<b>19 Desember</b> ibu kota diduduki, <b>22 Desember</b> PDRI berdiri.'] });
 
 /* ---------- Gedung Konstitusi ---------- */
 L('pil-pancasila', {
-  f: { sejarah: ['pancasila', '<b>1</b> lahir, <b>22</b> dirumuskan, <b>18</b> disahkan.'], naskah: ['garuda', '<b>Akarnya tetap</b>, cabangnya boleh tumbuh.'],
+  f: { sejarah: [null, '<b>1</b> lahir, <b>22</b> dirumuskan, <b>18</b> disahkan.'], naskah: ['garuda', '<b>Akarnya tetap</b>, cabangnya boleh tumbuh.'],
     sila1: [null, 'Bintang: cahaya <b>Tuhan</b>.'], sila2: [null, 'Rantai: manusia <b>saling terikat</b>.'], sila3: [null, 'Beringin: <b>tempat berteduh</b> bersama.'], sila4: [null, 'Banteng: hewan yang suka <b>berkumpul</b>.'], sila5: [null, 'Padi dan kapas: <b>pangan dan sandang</b> untuk semua.'] },
   kilat: [
     ['Kapan pidato pada foto ini disampaikan?', ['1 Juni 1945', '22 Juni 1945', '17 Agustus 1945', '18 Agustus 1945'], 'Soekarno mengusulkan dasar negara. Kini <b>Hari Lahir Pancasila</b>.', 'pancasila'],
@@ -135,7 +135,7 @@ L('pil-pancasila', {
 
 L('pil-uud', {
   f: { papan: ['piagam', '<b>Hak, juang, rahmat, tujuan</b>. Empat alinea, empat kata.'], buku: [null, '<b>31</b> sekolah, <b>32</b> budaya, <b>33</b> ekonomi, <b>34</b> fakir miskin: dari belajar sampai saling menolong.'], angka: ['konstituante', '<b>Usul 1/3, hadir 2/3, setuju separuh lebih satu</b>.'] },
-  plus: { rak: ['buku', 'Perjalanan konstitusi', '<p><b>18 Agustus 1945</b> UUD 1945. <b>1949</b> Konstitusi RIS. <b>1950</b> UUDS.</p><p><b>5 Juli 1959</b> Dekrit Presiden: kembali ke UUD 1945. <b>1999–2002</b> diubah empat kali.</p>', 'dekrit', 'Berangkat dari UUD 1945, lalu <b>pulang lagi</b> lewat dekrit 1959.'] },
+  plus: { rak: ['buku', 'Perjalanan konstitusi', '<p data-f="ppki"><b>18 Agustus 1945</b>: PPKI mengesahkan UUD 1945.</p><p data-f="daulat"><b>1949</b>: Konstitusi RIS setelah penyerahan kedaulatan. <b>1950</b>: UUDS.</p><p data-f="dekrit"><b>5 Juli 1959</b>: Dekrit Presiden, kembali ke UUD 1945.</p><p data-f="reformasi"><b>1999–2002</b>: diubah empat kali, setelah Reformasi 1998.</p>', null, 'Berangkat dari UUD 1945, lalu <b>pulang lagi</b> lewat dekrit 1959.'] },
   kilat: [
     ['Apa isi pokok Dekrit Presiden 5 Juli 1959?', ['Kembali ke UUD 1945', 'Membentuk negara serikat', 'Mengesahkan UUDS 1950', 'Mendirikan ASEAN'], 'Dekrit itu juga <b>membubarkan Konstituante</b>.', 'dekrit'],
     ['Alinea keberapa yang memuat tujuan negara dan rumusan Pancasila?', ['Alinea keempat', 'Alinea pertama', 'Alinea kedua', 'Alinea ketiga'], '<b>Hak, juang, rahmat, tujuan</b>.'],
@@ -145,9 +145,9 @@ L('pil-uud', {
   kartu: ['1959', 'Kembali ke UUD 1945', 'dekrit', 'buku', 'UUD 1945, RIS, UUDS, lalu <b>pulang</b> ke UUD 1945 lewat dekrit.'] });
 
 L('pil-lembaga', {
-  f: { mk: [null, '<b>MK</b> menguji <b>undang-undang</b>. <b>MA</b> menguji yang ada <b>di bawahnya</b>.'], pimpin: [null, '<b>Tanya</b> (interpelasi), <b>selidiki</b> (angket), <b>nilai</b> (menyatakan pendapat).'], palu: [null, 'Grasi dan rehabilitasi ke <b>MA</b>. Yang berawalan <b>A</b> (amnesti, abolisi) ke <b>DPR</b>.'] },
+  f: { mk: ['gedungmk', '<b>MK</b> menguji <b>undang-undang</b>. <b>MA</b> menguji yang ada <b>di bawahnya</b>.'], pimpin: ['gedungdpr', '<b>Tanya</b> (interpelasi), <b>selidiki</b> (angket), <b>nilai</b> (menyatakan pendapat).'], palu: [null, 'Grasi dan rehabilitasi ke <b>MA</b>. Yang berawalan <b>A</b> (amnesti, abolisi) ke <b>DPR</b>.'] },
   plus: {
-    bpk: ['cari', 'BPK', '<p>Memeriksa <b>pengelolaan dan tanggung jawab keuangan negara</b>. Lembaganya bebas dan mandiri.</p><p>Hasilnya diserahkan ke <b>DPR, DPD, dan DPRD</b>.</p>', null, 'B<b>P</b>K <b>p</b>eriksa uang. Jangan tertukar dengan K<b>P</b>K.'],
+    bpk: ['cari', 'BPK', '<p>Memeriksa <b>pengelolaan dan tanggung jawab keuangan negara</b>. Lembaganya bebas dan mandiri.</p><p>Hasilnya diserahkan ke <b>DPR, DPD, dan DPRD</b>.</p>', 'gedungbpk', 'B<b>P</b>K <b>p</b>eriksa uang. Jangan tertukar dengan K<b>P</b>K.'],
     ky: ['timbang', 'Komisi Yudisial', '<p><b>Mengusulkan</b> pengangkatan hakim agung serta menjaga <b>kehormatan dan perilaku</b> hakim.</p><p>KY <b>bukan pengadilan</b> dan tidak mengubah putusan.</p>', null, 'KY menjaga <b>orangnya</b>, bukan putusannya.'] },
   kilat: [
     ['Lembaga mana yang menguji undang-undang terhadap UUD?', ['Mahkamah Konstitusi', 'Mahkamah Agung', 'Komisi Yudisial', 'DPR'], 'MA menguji peraturan <b>di bawah</b> undang-undang.'],
@@ -155,7 +155,7 @@ L('pil-lembaga', {
     ['Amnesti diberikan Presiden dengan pertimbangan siapa?', ['DPR', 'MA', 'MK', 'KY'], 'Amnesti dan abolisi ke <b>DPR</b>, grasi dan rehabilitasi ke <b>MA</b>.'],
     ['Siapa yang mengusulkan calon hakim agung?', ['Komisi Yudisial', 'Mahkamah Konstitusi', 'BPK', 'DPD'], 'KY mengusulkan, <b>DPR menyetujui</b>, Presiden menetapkan.'],
     ['Lembaga mana yang memeriksa pengelolaan keuangan negara?', ['BPK', 'KPK', 'BPKP', 'DPD'], 'BPKP adalah pengawas <b>internal</b> pemerintah.']],
-  kartu: ['MK · MA', 'Siapa menguji apa', null, 'gedung', 'UU ke <b>MK</b>. Peraturan di bawah UU ke <b>MA</b>.'] });
+  kartu: ['MK · MA', 'Siapa menguji apa', 'gedungmk', 'gedung', 'UU ke <b>MK</b>. Peraturan di bawah UU ke <b>MA</b>.'] });
 
 L('pil-nkri', {
   f: { asas: [null, 'De<b>sentral</b>: diserahkan. De<b>konsentra</b>si: dilimpahkan. Pembantuan: <b>ditugasi</b>.'], kapal: ['djuanda', '<b>13-12</b>: Hari Nusantara. Laut <b>menghubungkan</b> pulau.'], peta: [null, 'Barat <b>Sabang</b>, timur <b>Merauke</b>, utara <b>Miangas</b>, selatan <b>Rote</b>.'] },
@@ -172,11 +172,11 @@ L('pil-nkri', {
   kartu: ['1950', 'Kembali ke NKRI', 'kmb', 'peta', 'Serikat sejak akhir 1949, bersatu lagi <b>17 Agustus 1950</b>.'] });
 
 L('pil-bhinneka', {
-  f: { sutasoma: ['garuda', '<b>Tan</b>tular <b>tan</b>pa membeda-bedakan: <b>Sutasoma</b>.'], batik: [null, '<b>Akulturasi</b> seperti es campur: isinya masih terlihat. <b>Asimilasi</b> seperti jus: menjadi baru.'], peta: [null, '<b>Strata</b> berarti lapisan, jadi stratifikasi itu <b>bertingkat</b>.'] },
-  plus: { papan: ['satu', 'Arti semboyan', '<p>Bhinneka Tunggal Ika: <b>berbeda-beda, tetapi tetap satu</b>.</p><p>Semboyan ini tertulis pada pita yang dicengkeram Garuda dan disebut dalam <b>Pasal 36A</b>.</p>', null, '<b>Tunggal</b> berarti satu, <b>ika</b> berarti itu.'] },
+  f: { sutasoma: [null, '<b>Tan</b>tular <b>tan</b>pa membeda-bedakan: <b>Sutasoma</b>.'], batik: ['kudus', '<b>Akulturasi</b> seperti es campur: isinya masih terlihat. <b>Asimilasi</b> seperti jus: menjadi baru.'], peta: [null, '<b>Strata</b> berarti lapisan, jadi stratifikasi itu <b>bertingkat</b>.'] },
+  plus: { papan: ['satu', 'Arti semboyan', '<p>Bhinneka Tunggal Ika: <b>berbeda-beda, tetapi tetap satu</b>.</p><p>Semboyan ini tertulis pada pita yang dicengkeram Garuda dan disebut dalam <b>Pasal 36A</b>.</p>', 'garuda', '<b>Tunggal</b> berarti satu, <b>ika</b> berarti itu.'] },
   kilat: [
     ['Karya siapa kakawin Negarakertagama?', ['Mpu Prapanca', 'Mpu Tantular', 'Mpu Sedah', 'Mpu Kanwa'], 'Mpu Tantular menulis <b>Sutasoma</b>.'],
-    ['Dua budaya berpadu dan ciri aslinya masih terlihat. Apa namanya?', ['Akulturasi', 'Asimilasi', 'Stratifikasi', 'Segregasi'], 'Contohnya <b>Menara Kudus</b>.'],
+    ['Dua budaya berpadu dan ciri aslinya masih terlihat. Apa namanya?', ['Akulturasi', 'Asimilasi', 'Stratifikasi', 'Segregasi'], 'Contohnya <b>Menara Kudus</b> pada foto ini.', 'kudus'],
     ['Perbedaan suku, agama, dan ras termasuk apa?', ['Diferensiasi sosial', 'Stratifikasi sosial', 'Mobilitas sosial', 'Integrasi vertikal'], 'Diferensiasi itu <b>mendatar</b>, stratifikasi bertingkat.'],
     ['Pasal mana yang menyebut semboyan Bhinneka Tunggal Ika?', ['Pasal 36A', 'Pasal 35', 'Pasal 36', 'Pasal 36B'], 'Semboyan itu disebut bersama <b>lambang negara</b>.'],
     ['Apa sikap yang sesuai dengan Bhinneka Tunggal Ika?', ['Menghargai perbedaan dan bekerja bersama', 'Menyeragamkan semua budaya', 'Menghindari kelompok lain', 'Mengutamakan suku terbesar'], 'Persatuan <b>bukan penyeragaman</b>.']],
@@ -184,7 +184,7 @@ L('pil-bhinneka', {
 
 /* ---------- Kantor Pelayanan ---------- */
 L('int-gratifikasi', {
-  f: { papan: [null, 'Suap ada <b>kesepakatan</b>. Gratifikasi <b>tidak perlu</b> kesepakatan.'], komputer: [null, 'Batasnya <b>30 hari kerja</b>, pintu terdekatnya <b>UPG</b>.'], arsip: [null, 'Nilai <b>besar</b>, <b>penerima</b> yang harus membuktikan.'] },
+  f: { papan: [null, 'Suap ada <b>kesepakatan</b>. Gratifikasi <b>tidak perlu</b> kesepakatan.'], komputer: ['gedungkpk', 'Batasnya <b>30 hari kerja</b>, pintu terdekatnya <b>UPG</b>.'], arsip: [null, 'Nilai <b>besar</b>, <b>penerima</b> yang harus membuktikan.'] },
   kilat: [
     ['Berapa batas waktu melaporkan gratifikasi?', ['30 hari kerja', '7 hari kerja', '14 hari kerja', '90 hari kerja'], 'Dihitung <b>sejak gratifikasi diterima</b>.'],
     ['Apa ciri utama suap?', ['Ada kesepakatan menukar pemberian dengan keputusan', 'Nilainya selalu besar', 'Selalu berbentuk uang', 'Diberikan setelah pensiun'], 'Gratifikasi <b>tidak perlu</b> kesepakatan.'],
@@ -234,13 +234,13 @@ L('int-lapor', {
   kartu: ['LPSK', 'Berani melapor', null, 'lapor', '<b>Fakta, jalur resmi, rahasia, serahkan proses</b>.'] });
 
 L('int-teladan', {
-  f: { layar: ['hatta', 'Sepatu Bally: <b>digambar</b>, tidak pernah dibeli.'], patung: ['hoegeng', 'Perabot mewah <b>keluar</b>, kejujuran <b>tinggal</b>.'], telepon: [null, 'Lopa mengunci telepon: <b>Lopa = lock</b>.'] },
+  f: { layar: ['hatta', 'Sepatu Bally: <b>digambar</b>, tidak pernah dibeli.'], patung: ['hoegeng', 'Perabot mewah <b>keluar</b>, kejujuran <b>tinggal</b>.'], telepon: ['lopa', 'Lopa mengunci telepon: <b>Lopa = lock</b>.'] },
   plus: { rak: ['buku', 'Mohammad Natsir', '<p>Memakai <b>jas bertambal</b> saat menjadi menteri, dan mengembalikan <b>mobil dinas</b> setelah tidak lagi menjabat.</p><p>Nilai: <b>sederhana dan jujur</b>.</p>', 'natsir', 'Jas <b>Natsir</b> bertambal, namanya tetap utuh.'] },
   kilat: [
     ['Kisah apa yang terkenal dari tokoh ini?', ['Mengeluarkan perabot pemberian pengusaha judi', 'Mengunci telepon dinas', 'Menyimpan gambar sepatu Bally', 'Memakai jas bertambal'], '<b>Hoegeng Imam Santoso</b>, saat bertugas di Medan.', 'hoegeng'],
     ['Nilai apa yang tampak dari kisah sepatu Bally Mohammad Hatta?', ['Sederhana', 'Adil', 'Peduli', 'Kerja keras'], 'Ia <b>tidak memakai jabatannya</b> untuk memperoleh sepatu itu.', 'hatta'],
     ['Siapa menteri yang memakai jas bertambal ini?', ['Mohammad Natsir', 'Baharuddin Lopa', 'Hoegeng', 'Adam Malik'], 'Natsir juga <b>mengembalikan mobil dinas</b>.', 'natsir'],
-    ['Mengapa Baharuddin Lopa mengunci telepon dinas di rumahnya?', ['Agar tidak dipakai untuk urusan pribadi', 'Agar tidak disadap', 'Agar tidak dicuri', 'Agar tidak mengganggu tidur'], 'Fasilitas negara hanya untuk <b>tugas</b>.'],
+    ['Mengapa Baharuddin Lopa mengunci telepon dinas di rumahnya?', ['Agar tidak dipakai untuk urusan pribadi', 'Agar tidak disadap', 'Agar tidak dicuri', 'Agar tidak mengganggu tidur'], 'Fasilitas negara hanya untuk <b>tugas</b>.', 'lopa'],
     ['Apa isi trisula pemberantasan korupsi KPK?', ['Penindakan, pencegahan, pendidikan', 'Pengawasan, pemeriksaan, pengadilan', 'Laporan, sidang, hukuman', 'Jujur, adil, berani'], '<b>Tindak, cegah, didik</b>.']],
   kartu: ['Teladan', 'Hatta, Hoegeng, Natsir', 'hoegeng', 'lencana', 'Sepatu <b>Hatta</b>, perabot <b>Hoegeng</b>, jas <b>Natsir</b>, telepon <b>Lopa</b>.'] });
 
@@ -293,7 +293,7 @@ L('bhs-paragraf', {
 L('alur-uu', {
   plus: {
     dpd: ['peta', 'Suara daerah: DPD', '<p>DPD hanya mengajukan RUU yang berkaitan dengan <b>daerah</b>: otonomi, pemekaran, hubungan pusat-daerah, dan sumber daya alam.</p>', null, 'DP<b>D</b>, D-nya <b>daerah</b>.'],
-    dpr: ['orang', 'Pembentuk undang-undang: DPR', '<p>DPR memegang <b>kekuasaan membentuk undang-undang</b>. Tiap RUU dibahas bersama <b>Presiden</b> sampai disetujui bersama.</p>', null, 'Seperti dua kunci brankas: <b>DPR dan Presiden</b> harus sama-sama memutar.'] },
+    dpr: ['orang', 'Pembentuk undang-undang: DPR', '<p>DPR memegang <b>kekuasaan membentuk undang-undang</b>. Tiap RUU dibahas bersama <b>Presiden</b> sampai disetujui bersama.</p>', 'gedungdpr', 'Seperti dua kunci brankas: <b>DPR dan Presiden</b> harus sama-sama memutar.'] },
   kilat: [
     ['RUU apa yang dapat diajukan DPD?', ['RUU yang berkaitan dengan daerah', 'Semua RUU', 'RUU APBN', 'RUU perjanjian internasional'], 'Misalnya <b>pemekaran dan otonomi</b>. Pasal 22D.'],
     ['Setelah berapa hari RUU yang disetujui bersama tetap sah tanpa tanda tangan Presiden?', ['30 hari', '7 hari', '60 hari', '90 hari'], 'Diatur dalam <b>Pasal 20 ayat (5)</b>.'],
@@ -303,7 +303,7 @@ L('alur-uu', {
 
 L('alur-apbn', {
   plus: {
-    bpk: ['cari', 'Pemeriksa: BPK', '<p>BPK <b>bebas dan mandiri</b>. Anggotanya dipilih <b>DPR</b> dengan pertimbangan <b>DPD</b>, lalu diresmikan Presiden.</p>', null, 'Yang memakai uang <b>tidak boleh</b> memeriksa dirinya sendiri.'],
+    bpk: ['cari', 'Pemeriksa: BPK', '<p>BPK <b>bebas dan mandiri</b>. Anggotanya dipilih <b>DPR</b> dengan pertimbangan <b>DPD</b>, lalu diresmikan Presiden.</p>', 'gedungbpk', 'Yang memakai uang <b>tidak boleh</b> memeriksa dirinya sendiri.'],
     dpr: ['nilai', 'Tiga fungsi DPR', '<p><b>Legislasi</b>: membentuk undang-undang. <b>Anggaran</b>: menyetujui APBN. <b>Pengawasan</b>: mengawasi pelaksanaannya.</p>', null, '<b>LAP</b>: <b>L</b>egislasi, <b>A</b>nggaran, <b>P</b>engawasan.'] },
   kilat: [
     ['Siapa yang mengajukan RUU APBN?', ['Presiden', 'DPR', 'BPK', 'DPD'], '<b>Pasal 23 ayat (2)</b>.'],
@@ -315,7 +315,7 @@ L('alur-apbn', {
 L('alur-hakim', {
   plus: {
     ma: ['palu', 'Dua puncak kehakiman: MA', '<p>MA mengadili pada tingkat <b>kasasi</b> dan menguji peraturan <b>di bawah undang-undang</b>.</p>', null, 'M<b>A</b>: hakim <b>a</b>gung.'],
-    mk: ['gedung', 'Dua puncak kehakiman: MK', '<p>MK memiliki <b>sembilan hakim konstitusi</b>: tiga diajukan MA, tiga DPR, dan tiga Presiden.</p>', null, '<b>3 + 3 + 3 = 9</b>, tidak ada yang dominan.'] },
+    mk: ['gedung', 'Dua puncak kehakiman: MK', '<p>MK memiliki <b>sembilan hakim konstitusi</b>: tiga diajukan MA, tiga DPR, dan tiga Presiden.</p>', 'gedungmk', '<b>3 + 3 + 3 = 9</b>, tidak ada yang dominan.'] },
   kilat: [
     ['Apa urutan pengangkatan hakim agung?', ['KY mengusulkan, DPR menyetujui, Presiden menetapkan', 'DPR mengusulkan, KY menyetujui, MA menetapkan', 'Presiden mengusulkan, MPR menyetujui, KY menetapkan', 'MA mengusulkan, DPD menyetujui, DPR menetapkan'], '<b>Pasal 24A ayat (3)</b>.'],
     ['Berapa jumlah hakim konstitusi?', ['Sembilan', 'Tiga', 'Tujuh', 'Sebelas'], 'Tiga dari MA, tiga dari DPR, <b>tiga dari Presiden</b>.'],
@@ -325,8 +325,8 @@ L('alur-hakim', {
 
 L('alur-pemilu', {
   plus: {
-    kpu: ['nilai', 'Pemilu pertama, 1955', '<p>Pemilu pertama Indonesia berlangsung pada <b>1955</b> untuk memilih anggota DPR dan Konstituante.</p><p>Kini penyelenggaranya <b>KPU</b>, yang bersifat nasional, tetap, dan mandiri.</p>', 'pemilu', 'Tahun <b>1955</b> ramai: April KAA, September pemilu.'],
-    mpr: ['gedung', 'Melantik, bukan memilih', '<p>Sejak UUD 1945 diubah, Presiden <b>dipilih langsung oleh rakyat</b>. MPR <b>melantik</b> Presiden dan Wakil Presiden.</p>', null, 'Rakyat <b>memilih</b>, MPR <b>melantik</b>.'] },
+    kpu: ['nilai', 'Pemilu pertama, 1955', '<p>Pemilu pertama Indonesia berlangsung pada <b>1955</b> untuk memilih anggota DPR dan Konstituante.</p><p data-f="tps">Kini penyelenggaranya <b>KPU</b>, yang bersifat nasional, tetap, dan mandiri.</p>', 'pemilu', 'Tahun <b>1955</b> ramai: April KAA, September pemilu.'],
+    mpr: ['gedung', 'Melantik, bukan memilih', '<p>Sejak UUD 1945 diubah, Presiden <b>dipilih langsung oleh rakyat</b>. MPR <b>melantik</b> Presiden dan Wakil Presiden. Pemilihan langsung pertama terjadi pada <b>2004</b>.</p>', 'lantik2004', 'Rakyat <b>memilih</b>, MPR <b>melantik</b>.'] },
   kilat: [
     ['Foto ini menunjukkan papan gambar partai pada pemilu pertama. Tahun berapa?', ['1955', '1945', '1971', '1999'], 'Pemilu <b>1955</b> memilih DPR dan Konstituante.', 'pemilu'],
     ['Apa kepanjangan luber jurdil?', ['Langsung, umum, bebas, rahasia, jujur, adil', 'Langsung, umum, bersama, rahasia, jujur, adil', 'Luas, umum, bebas, resmi, jujur, adil', 'Langsung, utama, bebas, rahasia, juang, adil'], 'Asas ini ada dalam <b>Pasal 22E</b>.'],
@@ -337,7 +337,7 @@ L('alur-pemilu', {
 L('alur-berhenti', {
   plus: {
     mk: ['timbang', 'Peran MK', '<p>MK memeriksa apakah pendapat DPR <b>terbukti secara hukum</b>. Waktunya paling lama <b>90 hari</b>.</p><p>MK memutus <b>benar atau tidaknya dugaan</b>, bukan memberhentikan.</p>', null, 'MK itu <b>dokter pemeriksa</b>, MPR yang mengambil keputusan.'],
-    mpr: ['gedung', 'Peran MPR', '<p>MPR yang <b>memutuskan</b> pemberhentian. Sidangnya dihadiri <b>3/4</b> anggota dan disetujui <b>2/3</b> yang hadir.</p>', null, 'Hadir <b>lebih banyak</b> (3/4), setuju <b>lebih sedikit</b> (2/3).'] },
+    mpr: ['gedung', 'Peran MPR', '<p>MPR yang <b>memutuskan</b> pemberhentian. Sidangnya dihadiri <b>3/4</b> anggota dan disetujui <b>2/3</b> yang hadir.</p><p data-f="lantik2001"><b>23 Juli 2001</b>: MPR memberhentikan Presiden Abdurrahman Wahid dan melantik Megawati. Waktu itu <b>MK belum ada</b>.</p>', null, 'Hadir <b>lebih banyak</b> (3/4), setuju <b>lebih sedikit</b> (2/3).'] },
   kilat: [
     ['Apa urutan pemberhentian Presiden?', ['DPR, MK, DPR, MPR', 'MPR, DPR, MK, MA', 'MK, DPR, MPR, KY', 'DPR, MA, MPR, MK'], 'DPR muncul <b>dua kali</b>.'],
     ['Berapa lama batas waktu MK memutus pendapat DPR?', ['90 hari', '30 hari', '60 hari', '14 hari'], 'MK <b>90</b> hari, MPR <b>30</b> hari.'],

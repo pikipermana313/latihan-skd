@@ -109,9 +109,9 @@ GM.misi.siaga = [
     ['perisai', 'Perang gerilya', 'Menyerang <b>secara tiba-tiba dan berpindah-pindah</b>. Dipimpin Jenderal Soedirman.', 'patung'],
     ['dunia', 'Diplomasi', 'Berjuang lewat <b>perundingan</b> dengan negara lain.', 'diplomasi']] },
   { t: 'belajar', benda: {
-    radio: ['gedung', 'PDRI menyelamatkan negara', '<p>Dipimpin <b>Sjafruddin Prawiranegara</b>. Resmi berdiri <b>22 Desember 1948</b> di Halaban, dekat Payakumbuh.</p><p>Pada Juli 1949 ia <b>mengembalikan mandat</b> dengan sukarela.</p>'],
-    patung: ['perisai', 'Serangan Umum', '<p><b>1 Maret 1949</b>: serangan ke Yogyakarta membuktikan bahwa RI dan TNI masih ada.</p><p>Kini 1 Maret adalah <b>Hari Penegakan Kedaulatan Negara</b>.</p>'],
-    peta: ['peta', 'Pertempuran penting', '<p><b>10 November 1945</b> Surabaya. <b>15 Desember 1945</b> Ambarawa. <b>24 Maret 1946</b> Bandung Lautan Api.</p><p><b>20 November 1946</b> Margarana, Bali.</p>'] } },
+    radio: ['gedung', 'PDRI menyelamatkan negara', '<p>Dipimpin <b>Sjafruddin Prawiranegara</b>. Resmi berdiri <b>22 Desember 1948</b> di Halaban, dekat Payakumbuh.</p><p data-f="mandat">Pada Juli 1949 ia <b>mengembalikan mandat</b> dengan sukarela.</p>'],
+    patung: ['perisai', 'Serangan Umum', '<p><b>1 Maret 1949</b>: serangan ke Yogyakarta membuktikan bahwa RI dan TNI masih ada.</p><p>Kini 1 Maret adalah <b>Hari Penegakan Kedaulatan Negara</b>.</p><p data-f="gerilya">Selama itu Jenderal <b>Soedirman</b> memimpin <b>perang gerilya</b> meski sedang sakit.</p>'],
+    peta: ['peta', 'Pertempuran penting', '<p data-f="tank"><b>10 November 1945</b>: Surabaya</p><p data-f="ambarawa"><b>15 Desember 1945</b>: Ambarawa</p><p data-f="lautanapi"><b>24 Maret 1946</b>: Bandung Lautan Api</p><p data-f="ngurahrai"><b>20 November 1946</b>: Margarana, Bali</p>'] } },
   { t: 'urut', judul: 'Susun kisah PDRI', teks: 'Apa yang terjadi pertama?', butir: ['Yogyakarta diduduki', 'PDRI berdiri', 'Serangan Umum', 'Roem–Royen', 'Mandat kembali'], salah: 'Ingat: agresi <b>Desember 1948</b>, Serangan Umum <b>Maret 1949</b>, Roem–Royen <b>Mei 1949</b>.', jelas: '19 Desember, 22 Desember 1948, 1 Maret, 7 Mei, <b>Juli 1949</b>. Belanda mengakui kedaulatan pada 27 Desember 1949.' },
   { t: 'pilah', berdiri: [-.6, .5], judul: 'Tiga jalur perjuangan', tanya: 'Lewat jalur mana?', tempat: { senjata: 'Senjata', diplomasi: 'Diplomasi', rakyat: 'Pemerintahan dan rakyat' }, butir: [
     ['map', 'tentara', 'Perang gerilya Jenderal Soedirman', 'senjata', 'Gerilya adalah jalur <b>senjata</b>.'],

@@ -30,7 +30,7 @@ GM.misi.museum = [
     ['bicara', 'Bahasa negara', 'Bahasa Indonesia dipakai dalam <b>peraturan, dokumen resmi, pendidikan, dan pelayanan publik</b>.', 'bahasa']] },
   { t: 'belajar', benda: {
     bendera: ['bendera', 'Bendera Merah Putih', '<p>Ukurannya <b>2 : 3</b>. Merah di atas, putih di bawah, sama besar.</p><p>Dikibarkan dari <b>matahari terbit sampai terbenam</b>. Setengah tiang berarti <b>berkabung</b>.</p>'],
-    garuda: ['lambang', 'Bulu Garuda', '<p>Jumlah bulunya melambangkan <b>17-8-1945</b>.</p><p>Tiap sayap <b>17</b>, ekor <b>8</b>, pangkal ekor <b>19</b>, leher <b>45</b>. Perancangnya <b>Sultan Hamid II</b>.</p>'],
+    garuda: ['lambang', 'Bulu Garuda', '<p>Jumlah bulunya melambangkan <b>17-8-1945</b>.</p><p>Tiap sayap <b>17</b>, ekor <b>8</b>, pangkal ekor <b>19</b>, leher <b>45</b>. </p><p data-f="sultanhamid">Perancangnya <b>Sultan Hamid II</b> dari Pontianak.</p>'],
     biola: ['nada', 'Indonesia Raya', '<p>Ciptaan <b>W.R. Supratman</b>. Pertama diperdengarkan dengan biola pada <b>28 Oktober 1928</b>.</p><p>Saat lagu ini dinyanyikan, semua <b>berdiri tegak dengan sikap hormat</b>.</p>'] } },
   { t: 'cocok', judul: 'Pasangkan pasal', teks: 'Pasal UUD 1945 mana yang mengatur simbol ini?', pasang: [['Bendera Merah Putih', 'Pasal 35'], ['Bahasa Indonesia', 'Pasal 36'], ['Garuda Pancasila', 'Pasal 36A'], ['Indonesia Raya', 'Pasal 36B'], ['Mata uang', 'Pasal 23B']], jelas: 'Ingat urutannya: <b>35 bendera, 36 bahasa, 36A lambang, 36B lagu</b>. Mata uang terpisah di <b>Pasal 23B</b>.' },
   { t: 'cari', di: 'bendera', judul: 'Periksa pemakaian bendera', teks: 'Ketuk <b>tiga</b> perlakuan yang dilarang.', baris: [
@@ -54,8 +54,8 @@ GM.misi.museum = [
     ['dunia', 'UNESCO', 'Badan PBB untuk <b>pendidikan, ilmu, dan budaya</b>. Badan ini mengakui warisan budaya dunia.'],
     ['toko', 'UMKM', '<b>Usaha Mikro, Kecil, dan Menengah</b>, misalnya perajin dan warung.']] },
   { t: 'belajar', benda: {
-    batik: ['budaya', 'Batik dan warisan dunia', '<p>Batik diakui UNESCO pada <b>2 Oktober 2009</b>. Tanggal itu menjadi <b>Hari Batik Nasional</b>.</p><p>Angklung 2010, Tari Saman 2011, pencak silat 2019, gamelan 2021.</p>'],
-    komodo: ['tanaman', 'Satwa dan puspa', '<p>Satwa nasional: <b>komodo</b>. Satwa langka: <b>elang jawa</b>.</p><p>Puspa bangsa: <b>melati putih</b>. Puspa pesona: <b>anggrek bulan</b>. Puspa langka: <b>padma raksasa</b>.</p>'],
+    batik: ['budaya', 'Batik dan warisan dunia', '<p>Batik diakui UNESCO pada <b>2 Oktober 2009</b>. Tanggal itu menjadi <b>Hari Batik Nasional</b>.</p><p data-f="angklung"><b>2010</b> angklung</p><p data-f="saman"><b>2011</b> Tari Saman</p><p data-f="silat"><b>2019</b> pencak silat</p><p data-f="gamelan"><b>2021</b> gamelan</p>'],
+    komodo: ['tanaman', 'Satwa dan puspa', '<p data-f="komodo">Satwa nasional: <b>komodo</b>.</p><p data-f="elangjawa">Satwa langka: <b>elang jawa</b>.</p><p data-f="melati">Puspa bangsa: <b>melati putih</b>.</p><p data-f="anggrek">Puspa pesona: <b>anggrek bulan</b>.</p><p data-f="padma">Puspa langka: <b>padma raksasa</b>.</p>'],
     gamelan: ['nada', 'Empat langkah memajukan budaya', '<p>UU 5/2017: <b>pelindungan, pengembangan, pemanfaatan, pembinaan</b>.</p><p>Budaya tidak cukup disimpan. Budaya perlu dipraktikkan dan diwariskan.</p>'] } },
   { t: 'pilah', berdiri: [-.6, .5], judul: 'Pilah sikap', tanya: 'Sikap sehat atau perlu dihindari?', tempat: { sehat: 'Sikap sehat', hindari: 'Hindari' }, butir: [
     ['bendera', 'bendera', 'Bangga pada Indonesia dan tetap menghargai negara lain', 'sehat', 'Inilah <b>nasionalisme</b> yang sehat.'],
@@ -84,7 +84,7 @@ GM.misi.museum = [
     ['orang', 'Diaspora', 'Orang Indonesia yang <b>tinggal di luar negeri</b>.']] },
   { t: 'belajar', benda: {
     papan: ['timbang', 'Bukan netral dan diam', '<p>Gagasan bebas aktif disampaikan <b>Mohammad Hatta</b> pada 1948.</p><p>Dasarnya Pembukaan UUD 1945: menolak penjajahan dan ikut menjaga <b>ketertiban dunia</b>.</p>'],
-    globe: ['dunia', 'Peran Indonesia', '<p><b>1955</b> KAA di Bandung. <b>1961</b> Gerakan Non-Blok. <b>1967</b> ASEAN di Bangkok, diwakili <b>Adam Malik</b>.</p><p>Pendiri ASEAN: Indonesia, Malaysia, Singapura, Thailand, Filipina.</p>'],
+    globe: ['dunia', 'Peran Indonesia', '<p data-f="bandung"><b>1955</b> KAA di Bandung.</p><p data-f="nonblok"><b>1961</b> Gerakan Non-Blok di Beograd. Soekarno lalu diutus menemui Presiden Kennedy.</p><p data-f="adammalik"><b>1967</b> ASEAN di Bangkok, diwakili <b>Adam Malik</b>.</p><p>Pendiri ASEAN: Indonesia, Malaysia, Singapura, Thailand, Filipina.</p>'],
     peta: ['kapal', 'Batas laut', '<p>Laut teritorial <b>12 mil</b>: kedaulatan penuh.</p><p>Zona tambahan <b>24 mil</b>: pengawasan. ZEE <b>200 mil</b>: hak atas sumber daya alam.</p>'] } },
   { t: 'pilah', berdiri: [-.6, .5], judul: 'Saring pengaruh luar', tanya: 'Ambil atau tolak?', tempat: { ambil: 'Ambil', tolak: 'Tolak' }, butir: [
     ['buku', 'buku', 'Ilmu dan teknologi baru', 'ambil', 'Ilmu dan teknologi <b>memajukan bangsa</b>.'],

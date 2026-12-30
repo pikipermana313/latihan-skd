@@ -30,7 +30,7 @@ GM.misi.konstitusi = [
     ['gedung', 'PPKI', 'Panitia yang <b>mengesahkan Pancasila</b> dalam Pembukaan UUD 1945 pada 18 Agustus 1945.'],
     ['timbang', 'Ideologi', 'Kumpulan <b>gagasan dan cita-cita</b> yang memberi arah bagi bangsa.']] },
   { t: 'belajar', benda: {
-    sejarah: ['jam', 'Tiga tanggal penting', '<p><b>1 Juni</b> Soekarno mengusulkan Pancasila. <b>22 Juni</b> Piagam Jakarta. <b>18 Agustus</b> disahkan.</p><p>Demi persatuan, sila pertama diubah menjadi <b>Ketuhanan Yang Maha Esa</b>.</p>'],
+    sejarah: ['jam', 'Tiga tanggal penting', '<p data-f="pancasila"><b>1 Juni</b>: Soekarno mengusulkan Pancasila.</p><p data-f="piagam"><b>22 Juni</b>: Piagam Jakarta.</p><p data-f="ppki"><b>18 Agustus</b>: disahkan PPKI.</p><p>Demi persatuan, sila pertama diubah menjadi <b>Ketuhanan Yang Maha Esa</b>.</p>'],
     naskah: ['buku', 'Kedudukan Pancasila', '<p><b>Dasar negara</b> dan <b>sumber segala sumber hukum negara</b>.</p><p>Nilai dasarnya <b>tetap</b>. Yang berkembang adalah penjabaran dan penerapannya.</p>'],
   } },
   { t: 'dialog', siapa, sorot: [-1, 1.4, 0, 12], teks: 'Sekarang datangi <b>lima lambang sila</b>. Tiap sila punya kata kunci perilaku yang sering muncul di soal.', tombol: 'Lanjut' },
@@ -123,8 +123,8 @@ GM.misi.konstitusi = [
     ['uang', 'Moneter dan fiskal', '<b>Moneter</b>: peredaran uang. <b>Fiskal</b>: pajak dan anggaran negara.', 'pusat']] },
   { t: 'belajar', benda: {
     asas: ['peta', 'Tiga asas', '<p><b>Desentralisasi</b> menyerahkan urusan. <b>Dekonsentrasi</b> melimpahkan ke gubernur atau instansi vertikal.</p><p><b>Tugas pembantuan</b> menugaskan daerah.</p>'],
-    kapal: ['kapal', 'Deklarasi Djuanda', '<p><b>13 Desember 1957</b>: laut di antara pulau menjadi <b>satu kesatuan wilayah</b>.</p><p>Diakui dunia lewat <b>UNCLOS 1982</b>. Kini 13 Desember adalah Hari Nusantara.</p>'],
-    peta: ['peta', 'Wilayah kita', '<p><b>38 provinsi</b>, dengan ujung <b>Sabang, Merauke, Miangas, dan Rote</b>.</p><p>Berbatasan darat dengan <b>Malaysia, Papua Nugini, dan Timor-Leste</b>.</p>'] } },
+    kapal: ['kapal', 'Deklarasi Djuanda', '<p><b>13 Desember 1957</b>: laut di antara pulau menjadi <b>satu kesatuan wilayah</b>.</p><p data-f="mochtar">Diakui dunia lewat <b>UNCLOS 1982</b>, yang diperjuangkan <b>Mochtar Kusumaatmadja</b>.</p><p>Kini 13 Desember adalah <b>Hari Nusantara</b>.</p>'],
+    peta: ['peta', 'Wilayah kita', '<p><b>38 provinsi</b>, dengan ujung <b>Sabang, Merauke, Miangas, dan Rote</b>.</p><p data-f="sabang">Ujung barat: <b>Sabang</b>, Aceh</p><p data-f="merauke">Ujung timur: <b>Merauke</b>, Papua Selatan</p><p data-f="rote">Ujung selatan: <b>Rote</b>, Nusa Tenggara Timur</p><p>Berbatasan darat dengan <b>Malaysia, Papua Nugini, dan Timor-Leste</b>.</p>'] } },
   { t: 'pilah', berdiri: [-.6, .5], judul: 'Pilah urusan', tanya: 'Urusan mutlak pusat atau bisa diurus daerah?', tempat: { pusat: 'Urusan pusat', daerah: 'Urusan daerah' }, butir: [
     ['map', 'dunia', 'Politik luar negeri', 'pusat', 'Termasuk <b>enam urusan mutlak pusat</b>.'],
     ['map', 'gedung', 'Perbaikan taman kota', 'daerah', 'Bisa diurus lewat <b>otonomi daerah</b>.'],
@@ -149,7 +149,7 @@ GM.misi.konstitusi = [
     ['konflik', 'Minoritas', 'Kelompok yang <b>jumlahnya lebih sedikit</b>. Hak dasarnya sama.'],
     ['gedung', 'FKUB', '<b>Forum Kerukunan Umat Beragama</b>, penghubung dalam persoalan antarumat.', 'beda']] },
   { t: 'belajar', benda: {
-    sutasoma: ['buku', 'Asal semboyan', '<p>Dari kakawin <b>Sutasoma</b> karya <b>Mpu Tantular</b>, masa Majapahit.</p><p>Jangan tertukar: <b>Negarakertagama</b> karya <b>Mpu Prapanca</b>.</p>'],
+    sutasoma: ['buku', 'Asal semboyan', '<p data-f="sutasoma">Dari kakawin <b>Sutasoma</b> karya <b>Mpu Tantular</b>, masa Majapahit.</p><p data-f="nagara">Jangan tertukar: <b>Negarakertagama</b> karya <b>Mpu Prapanca</b>.</p>'],
     batik: ['budaya', 'Akulturasi dan asimilasi', '<p><b>Akulturasi:</b> budaya berpadu, ciri aslinya <b>tetap ada</b>. Contohnya Menara Kudus.</p><p><b>Asimilasi:</b> berbaur sampai menjadi budaya <b>baru</b>.</p>'],
     peta: ['peta', 'Dua macam perbedaan', '<p><b>Diferensiasi:</b> perbedaan mendatar, seperti suku, agama, dan ras.</p><p><b>Stratifikasi:</b> perbedaan bertingkat, seperti ekonomi dan pendidikan.</p>'] } },
   { t: 'pilah', berdiri: [-.6, .5], judul: 'Nilai sikap warga', tanya: 'Sudah tepat atau perlu diperbaiki?', tempat: { tepat: 'Sudah tepat', kurang: 'Perlu diperbaiki' }, butir: [

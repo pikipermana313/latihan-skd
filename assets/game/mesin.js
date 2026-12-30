@@ -484,7 +484,7 @@ const LANGKAH = GM.LANGKAH = {
     while (tahu.length < id.length) {
       lepas(); panel({ siapa: pmd, judul: `Pelajari benda: ${tahu.length} dari ${id.length}`, html: `<p>${tahu.length ? 'Lanjutkan ke benda berikutnya.' : 'Ketuk benda bertanda kuning. Geser gambar untuk memutar pandangan.'}</p>` });
       const p = await ketuk(id.map(i => [i, '', tahu.includes(i) ? 'sudah' : ''])); panel({ judul: benda[p].label, html: '<p>Berjalan ke sana…</p>' });
-      await keBenda(p); const [gambar, judul, html, foto, kait] = s.benda[p], isi = html + (kait ? GM.kait(kait) : ''); await panel({ gambar, judul, lebar: !!foto, html: foto ? `<div class="berfoto">${GM.htmlFoto(foto)}<div>${isi}</div></div>` : isi, tombol: ['Mengerti'] }); if (!tahu.includes(p)) tahu.push(p);
+      await keBenda(p); const [gambar, judul, html, foto, kait] = s.benda[p], isi = GM.isi(html) + (kait ? GM.kait(kait) : ''); await panel({ gambar, judul, lebar: !!foto || html.includes('data-f='), html: foto ? `<div class="berfoto">${GM.htmlFoto(foto)}<div>${isi}</div></div>` : isi, tombol: ['Mengerti'] }); if (!tahu.includes(p)) tahu.push(p);
     }
     lepas();
   },
@@ -592,7 +592,7 @@ const awalKalimat = h => {   // kalimat pertama saja; yang terlalu pendek ditamb
 const butirKe = (l, jenis = 'ul') => `<${jenis}>${l.map(x => `<li>${x}</li>`).join('')}</${jenis}>`;
 const RANGKUM = {
   kenali: s => butirKe(s.istilah.map(q => `<b>${q[1]}</b>: ${awalKalimat(q[2])}`)),
-  belajar: s => butirKe(Object.values(s.benda).map(q => `${q[3] ? `<img class="kecil" src="gambar/sejarah/${q[3]}.webp" alt="">` : ''}<b>${q[1]}</b>: ${awalKalimat(q[2])}`)),
+  belajar: s => butirKe(Object.values(s.benda).map(q => [...q, q[3] || (/data-f="(\w+)/.exec(q[2]) || [])[1]]).map(q => `${q[q.length - 1] ? `<img class="kecil" src="gambar/sejarah/${q[q.length - 1]}.webp" alt="">` : ''}<b>${q[1]}</b>: ${awalKalimat(q[2])}`)),
   pilah: s => Object.keys(s.tempat).map(id => [s.tempat[id], s.butir.filter(q => q[3] === id)]).filter(q => q[1].length).map(q => `<p><b>${q[0]}</b></p>${butirKe(q[1].map(x => x[2]))}`).join(''),
   urut: s => butirKe(s.butir, 'ol'),
   cocok: s => butirKe(s.pasang.map(q => `<b>${q[1]}</b>: ${q[0]}`)),
