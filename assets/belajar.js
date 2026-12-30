@@ -42,6 +42,8 @@
     document.head.appendChild(s);
   }
 
+  // PDF gabungan infografis per bidang; buat ulang dengan ../alat-soal/infografis/gabung.py jika gambar berubah
+  var PDF_MB = { TWK: 13, TIU: 21, TKP: 14 };
   function daftarBab() {
     var isi = SKD.materi.filter(function (m) { return m.b === B && ada(m.id); }).map(function (m) {
       return '<section class="card mt-topik b-' + m.b + '" id="tp-' + m.id + '"><div class="tc-head"><span class="tc-ikon">' + A.ikon(m.id) + '</span><h3>' + h(m.n) + (m.kisi ? '' : ' <span class="badge warn">Di luar kisi-kisi</span>') + '</h3></div><ol>' +
@@ -51,6 +53,7 @@
     var $a = A.root();
     $a.innerHTML = '<div class="page-hero hero-materi"><div><span class="hero-ikon">' + IC('buku') + '</span><h1>Materi</h1><p>Tiap bab berisi bacaan dan cara mengerjakan jenis soalnya.</p></div></div>' +
       '<div class="seg">' + A.SEC.map(function (b) { return '<button class="seg-b b-' + b + (B === b ? ' on' : '') + '" data-sec="' + b + '">' + A.ikonB[b] + ' ' + b + '</button>'; }).join('') + '</div>' +
+      '<div class="btn-row" style="margin-top:14px"><a class="btn" id="unduh-info" href="gambar/pdf/Infografis-' + B + '.pdf" download="Infografis-' + B + '.pdf">' + IC('unduh') + ' Unduh infografis ' + B + ' (' + PDF_MB[B] + ' MB)</a></div>' +
       (isi ? '<div class="grid g2 stagger" style="margin-top:14px">' + isi + '</div>'
         : '<div class="card" style="margin-top:14px"><b>Materi ' + B + ' segera hadir.</b></div>') + A.footer();
     $a.querySelectorAll('[data-sec]').forEach(function (b) { b.onclick = function () { B = b.dataset.sec; daftarBab(); }; });

@@ -1,7 +1,7 @@
 /* Service worker: situs tetap bisa dibuka tanpa internet.
  * Strategi: tanya server dulu (selalu versi terbaru saat online),
  * jika gagal pakai salinan tersimpan. */
-var CACHE = 'latihan-skd-v98';
+var CACHE = 'latihan-skd-v99';
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return fetch('./precache.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (list) {
@@ -24,6 +24,7 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (/\.pdf$/.test(new URL(req.url).pathname)) return;   // PDF besar: biarkan browser mengunduh, jangan disimpan di cache
   // no-cache: selalu tanya server dulu, jangan pakai salinan 10 menit milik browser
   e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(function (res) {
     if (res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
