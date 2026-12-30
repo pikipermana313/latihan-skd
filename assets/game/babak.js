@@ -78,5 +78,5 @@ LANGKAH.kartu = async s => {
   const S = GM.simpan; S.kartu = [...new Set([...S.kartu, ...s.id])]; GM.catat(); GM.bunyi('kartu'); GM.percik(GM.anda().g.position, 40);
   const p = panel({ lebar: 1, judul: 'Kartu koleksi baru', kelas: 'baik', html: `<p>Ketuk kartu untuk melihat cara mengingatnya. Semua kartu tersimpan di <b>Kartu</b> pada peta.</p><div class="rak kocok">${s.id.map(i => muka(i, 1)).join('')}</div>`, tombol: ['Lanjut'] }); isiIkon(); await p;
 };
-GM.album = () => { const S = GM.simpan, l = Object.keys(GM.kartu), n = l.filter(i => S.kartu.includes(i)).length, p = panel({ lebar: 1, judul: `Kartu koleksi: ${n} dari ${l.length}`, html: `<p>${n ? 'Ketuk kartu untuk mengulang cara mengingatnya.' : 'Selesaikan misi Sejarah pergerakan nasional untuk mendapat kartu pertama.'}</p><div class="rak">${l.map(i => muka(i, S.kartu.includes(i))).join('')}</div>`, tombol: ['Kembali ke peta'] }); isiIkon(); return p; };
+GM.album = () => { const S = GM.simpan, l = Object.keys(GM.kartu), n = l.filter(i => S.kartu.includes(i)).length, p = panel({ lebar: 1, judul: `Kartu koleksi: ${n} dari ${l.length}`, html: `<p>${n ? 'Ketuk kartu untuk mengulang cara mengingatnya.' : 'Selesaikan satu misi TWK untuk mendapat kartu pertama.'}</p><div class="rak">${l.map(i => muka(i, S.kartu.includes(i))).join('')}</div>`, tombol: ['Kembali ke peta'] }); isiIkon(); return p; };
 }
