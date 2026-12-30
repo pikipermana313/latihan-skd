@@ -41,7 +41,7 @@
   function topikStat(tid) { var refs = []; topikJenis(tid).forEach(function (j) { refs = refs.concat(jenisRefs(j.id)); }); return statOf(refs); }
   function tampil(r) { var j = JBY[SKD.jenisSoal(r)]; return !(j && j.simpan); }
   function wrongRefs() { return Object.keys(store).filter(function (r) { return store[r][0] < 1 && Q(r) && tampil(r); }); }
-  function lvCount(id) { var c = { setara: 0, sulit: 0 }; (pool()[id] || []).forEach(function (x) { c[x.lv] = (c[x.lv] || 0) + 1; }); return c; }
+  function lvCount(id) { var c = { faiz: 0, setara: 0, sulit: 0 }; (pool()[id] || []).forEach(function (x) { c[x.lv] = (c[x.lv] || 0) + 1; }); return c; }
 
   /* Ringkasan untuk kotak Status di Beranda */
   A.latStats = function () {
@@ -81,7 +81,14 @@
   /* ---------- Halaman ---------- */
   var ST = { b: 'TWK' };         // pilihan bagian di halaman utama
   var S = null;                  // sesi latihan yang berjalan
-  var cfg = { lv: 'semua', mode: 'baru', n: 10 };
+  var cfg = { lv: 'faiz', mode: 'baru', n: 10 };
+  var LV = { faiz: 'Al Faiz', setara: 'Setara', sulit: 'Lebih sulit' }, LV_CLS = { faiz: 'ok', setara: '', sulit: 'bad' };
+  /* Jenis soal yang tersedia. Pada campuran, Al Faiz baru muncul bila semua jenisnya sudah punya soal itu. */
+  function lvAda(id) {
+    var js = mixJenis(id);
+    return Object.keys(LV).filter(function (k) { return k === 'faiz' ? js.length && js.every(function (j) { return lvCount(j.id).faiz; }) : srcRefs(id, k).length; });
+  }
+  function lvPakai(id) { var a = lvAda(id); return a.indexOf(cfg.lv) >= 0 ? cfg.lv : a[0]; }
 
   function bar(p, cls) { return '<div class="bar thick ' + (cls || '') + '"><span style="width:' + (p || 0) + '%"></span></div>'; }
   function kisiBadge(ok) { return ok ? '<span class="badge ok">Sesuai patokan</span>' : '<span class="badge warn">Di luar kisi-kisi</span>'; }
@@ -139,7 +146,7 @@
     var rows = js.map(function (j) {
       var js2 = jenisStat(j.id), lc = lvCount(j.id), pr = js2.n ? Math.round(js2.done / js2.n * 100) : 0;
       return '<div class="card jenis-row b-' + m.b + '"><div class="jr-main"><h3>' + h(j.n) + ' ' + kisiBadge(m.kisi && !j.lama) + '</h3><p class="muted small">' + h(j.ciri) + '</p>' +
-        '<div class="jr-meta"><span class="badge">' + js2.n + ' soal</span>' + (lc.setara ? '<span class="badge">Setara ' + lc.setara + '</span>' : '') + (lc.sulit ? '<span class="badge bad">Sulit ' + lc.sulit + '</span>' : '') + accBadge(js2) + '</div>' + bar(pr) + '<div class="jr-pct">' + A.pctHtml(js2) + '</div></div>' +
+        '<div class="jr-meta"><span class="badge">' + js2.n + ' soal</span>' + (lc.faiz ? '<span class="badge ok">Al Faiz ' + lc.faiz + '</span>' : '') + (lc.setara ? '<span class="badge">Setara ' + lc.setara + '</span>' : '') + (lc.sulit ? '<span class="badge bad">Sulit ' + lc.sulit + '</span>' : '') + accBadge(js2) + '</div>' + bar(pr) + '<div class="jr-pct">' + A.pctHtml(js2) + '</div></div>' +
         '<div class="jr-act">' + (js2.n ? '<a class="btn primary" href="#/latihan/' + j.id + '">Latihan</a>' : '<span class="badge warn">segera hadir</span>') + '<a class="btn" href="#/materi/' + m.id + '/' + j.id + '">' + IC('buku') + ' Cara cepat</a></div></div>';
     }).join('');
     $a.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/latihan">← Latihan Soal</a><a class="btn sm" href="#/materi/' + m.id + '">' + IC('buku') + ' Baca materi topik ini</a></div>' +
@@ -207,15 +214,14 @@
     ensureAll(js, function () { renderMulai(id); });
   }
   function renderMulai(id) {
-    var $a = A.root(), si = srcInfo(id), all = srcRefs(id), lc = { setara: 0, sulit: 0 }, s = statOf(all);
-    all.forEach(function (r) { var x = info(r); if (x) lc[x.lv]++; });
-    var nWrong = all.filter(function (r) { return store[r] && store[r][0] < 1; }).length;
-    function chips(key, arr) { return '<div class="chips">' + arr.map(function (x) { return '<button class="chip' + (cfg[key] === x[0] ? ' on' : '') + '" data-k="' + key + '" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
-    var cnt = srcRefs(id, cfg.lv).length;
+    var $a = A.root(), si = srcInfo(id), all = srcRefs(id), lv = lvPakai(id), refs = srcRefs(id, lv), s = statOf(all);
+    var nWrong = refs.filter(function (r) { return store[r] && store[r][0] < 1; }).length;
+    function chips(key, arr) { return '<div class="chips">' + arr.map(function (x) { return '<button class="chip' + ((key === 'lv' ? lv : cfg[key]) === x[0] ? ' on' : '') + '" data-k="' + key + '" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
+    var cnt = refs.length;
     $a.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="' + si.back + '">← ' + h(si.backN) + '</a>' + (si.mat ? '<a class="btn sm" href="' + si.mat + '">' + si.matN + '</a>' : '') + '</div>' +
       '<div class="page-hero b-' + si.b + '"><div><span class="hero-ikon">' + si.ikon + '</span><span class="badge">' + h(si.tag) + '</span> ' + si.kisi + '<h1>' + h(si.n) + '</h1><p>' + h(si.ciri) + '</p></div></div>' +
-      '<div class="card start-card"><div class="kv"><span>Soal tersedia</span><b>' + s.n + ' (Setara ' + lc.setara + ' · Sulit ' + lc.sulit + ')</b></div><div class="kv"><span>Sudah dikerjakan</span><b>' + s.done + ' · ' + (s.acc == null ? 'belum ada nilai' : s.acc + '% tepat') + '</b></div>' +
-      '<label class="field" style="margin-top:14px">Tingkat</label>' + chips('lv', [['semua', 'Semua'], ['setara', 'Setara contoh'], ['sulit', 'Lebih sulit']]) +
+      '<div class="card start-card"><div class="kv"><span>Soal tersedia</span><b>' + s.n + '</b></div><div class="kv"><span>Sudah dikerjakan</span><b>' + s.done + ' · ' + (s.acc == null ? 'belum ada nilai' : s.acc + '% tepat') + '</b></div>' +
+      '<label class="field" style="margin-top:14px">Jenis soal</label>' + chips('lv', lvAda(id).map(function (k) { return [k, LV[k] + ' (' + srcRefs(id, k).length + ')']; })) +
       '<label class="field" style="margin-top:14px">Urutan</label>' + chips('mode', [['baru', 'Belum dikerjakan dulu'], ['acak', 'Acak'], ['salah', 'Yang salah saja' + (nWrong ? ' (' + nWrong + ')' : '')]]) +
       '<label class="field" style="margin-top:14px" for="nSel">Jumlah soal per sesi</label>' + nSelect(cnt) +
       '<div class="btn-row" style="margin-top:20px"><button class="btn primary big" id="goL"' + (cnt ? '' : ' disabled') + '>Mulai latihan' + (cnt ? ' →' : ' (tidak ada soal)') + '</button></div></div>' + A.footer();
@@ -260,7 +266,7 @@
     return sh.slice(0, n);
   }
   function mulai(id, refsOverride, judul, back) {
-    var si = id === 'salah' ? null : srcInfo(id), refs = refsOverride || pickSrc(id, cfg.lv, cfg.mode, cfg.n);
+    var si = id === 'salah' ? null : srcInfo(id), refs = refsOverride || pickSrc(id, lvPakai(id), cfg.mode, cfg.n);
     if (!refs.length) { A.toast('Tidak ada soal untuk pilihan ini.'); return; }
     S = { t: [], cum: 0, run: null, id: id, refs: refs, i: 0, ans: {}, benar: 0, skor: 0, runut: 0, terbaik: 0, judul: judul || (si && si.n) || 'Latihan', back: back || (si ? si.back : '#/latihan'), sel: null };
     if (location.hash === '#/latihan/' + id + '/main') renderSoal(); else location.hash = '#/latihan/' + id + '/main';
@@ -295,7 +301,7 @@
     $a.innerHTML = '<div class="lat-wrap"><div class="lat-top"><button class="btn sm" id="exitL">' + IC('silang') + ' Keluar</button><div class="lat-title">' + h(S.judul) + '</div><span class="lat-count">' + (S.i + 1) + '/' + n + '</span><button class="btn sm" id="pauseL" title="Jeda (P)">' + IC('jeda') + ' Jeda</button></div>' +
       '<div class="bar thick lat-bar"><span style="width:' + (S.i / n * 100) + '%"></span></div>' +
       '<div class="lat-timer"><span>' + IC('jam') + ' Soal ini <b id="tSoal">00:00</b></span><span>· Set ' + (Math.floor(S.i / 5) + 1) + ' (soal ' + (Math.floor(S.i / 5) * 5 + 1) + '–' + Math.min(Math.floor(S.i / 5) * 5 + 5, n) + ') <b id="tSet">00:00</b></span></div>' +
-      '<div class="card lat-card b-' + q.b + '"><div class="qnum"><span class="badge ' + q.b + '">' + q.b + '</span><span class="badge" style="background:var(--bg);color:var(--muted)">' + h(tLabel) + '</span>' + (lv ? '<span class="badge ' + (lv.lv === 'sulit' ? 'bad' : '') + '">' + (lv.lv === 'sulit' ? 'Lebih sulit' : 'Setara') + '</span>' : '') + (S.runut >= 2 && !rev ? '<span class="badge ok">' + IC('api') + ' ' + S.runut + '</span>' : '') + '</div>' +
+      '<div class="card lat-card b-' + q.b + '"><div class="qnum"><span class="badge ' + q.b + '">' + q.b + '</span><span class="badge" style="background:var(--bg);color:var(--muted)">' + h(tLabel) + '</span>' + (lv ? '<span class="badge ' + LV_CLS[lv.lv] + '">' + LV[lv.lv] + '</span>' : '') + (S.runut >= 2 && !rev ? '<span class="badge ok">' + IC('api') + ' ' + S.runut + '</span>' : '') + '</div>' +
       '<div class="qtext">' + q.q + (q.fig ? Figural.stem(q.fig) : '') + '</div><div class="opts">' + opts + '</div>' + fb +
       '</div><p class="muted small kbd-hint" style="text-align:center">Pintasan: <kbd>A</kbd>–<kbd>E</kbd> jawab · <kbd>Enter</kbd> lanjut · <kbd>P</kbd> jeda</p>' +
       (S.jeda ? '<div class="lat-pause"><div class="lat-pause-box"><div style="font-size:3rem">' + IC('jeda') + '</div><h2>Latihan dijeda</h2><p class="muted">Stopwatch berhenti di <b>' + fmtMs(S.ans[S.i] == null ? nowMs() : S.t[S.i]) + '</b> untuk soal ini. Soal disembunyikan sampai kamu lanjut.</p><button class="btn primary big" id="resumeL">▶ Lanjutkan</button><p class="muted small" style="margin-top:10px">Tekan <kbd>P</kbd>, <kbd>Spasi</kbd>, atau <kbd>Enter</kbd> untuk lanjut</p></div></div>' : '') + '</div>';
@@ -331,7 +337,7 @@
     wl += '<div class="wl set"><span>Total set ' + Math.ceil(n / 5) + '</span><span>' + fmtMs(setSum(n - 1)) + '</span></div>';
     S.refs.forEach(function (r, i) { if (skorOf(Q(r), S.ans[i]) < 1) salah.push(r); });
     var msg = p >= 90 ? IC('piala') + ' Luar biasa!' : p >= 70 ? IC('bintang') + ' Bagus sekali!' : p >= 50 ? IC('jempol') + ' Lumayan, terus asah.' : IC('roket') + ' Jangan menyerah, ulangi pelan-pelan.';
-    var tersisa = S.id !== 'salah' ? srcRefs(S.id, cfg.lv).filter(function (r) { return !store[r]; }).length : 0;
+    var tersisa = S.id !== 'salah' ? srcRefs(S.id, lvPakai(S.id)).filter(function (r) { return !store[r]; }).length : 0;
     var per = {}, perHtml = '';
     if (S.id === 'salah' || mixKey(S.id)) {
       S.refs.forEach(function (r, i) { var x = info(r), k = x ? x.j : '?'; per[k] = per[k] || { n: 0, sk: 0, ok: 0 }; per[k].n++; var c = skorOf(Q(r), S.ans[i]); per[k].sk += c; if (c === 1) per[k].ok++; });

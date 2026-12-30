@@ -7,7 +7,7 @@
  *   kataKunci : regex (huruf kecil) untuk memetakan soal lama ke jenis ini; kosong = hanya lewat opsi 'd'
  *   opsi    : 'd' = jenis bawaan topik (menampung soal yang tidak cocok kata kunci), 'l' = di luar kisi-kisi 674
  *   contoh  : contoh singkat (boleh HTML)
- * Soal tambahan per jenis (Tahap B) dimuat dari data/j/<id>.js sebagai SKD.soal['j-<id>'] dengan tanda {lv:'setara'|'sulit'}.
+ * Soal tambahan per jenis (Tahap B) dimuat dari data/j/<id>.js sebagai SKD.soal['j-<id>'] dengan tanda {lv:'faiz'|'setara'|'sulit'}.
  */
 (function () {
   SKD.jenis = [];

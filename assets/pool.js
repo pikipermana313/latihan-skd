@@ -63,15 +63,15 @@
       });
     });
     /* Batas per jenis: TWK dan TKP 30 setara + 70 sulit, TIU 50 setara + 70 sulit. Soal khusus jenis (data/j) didahulukan,
-       lalu soal latihan lama, terakhir soal paket yang dipetakan lewat kata kunci. */
+       lalu soal latihan lama, terakhir soal paket yang dipetakan lewat kata kunci. Tingkat 'faiz' (pola TO Al Faiz) di luar batas ini. */
     var bag = {}, setaraMaks = {};
     SKD.materi.forEach(function (m) { bag[m.id] = m.b; });
     SKD.jenis.forEach(function (j) { setaraMaks[j.id] = bag[j.topik] === 'TIU' ? SETARA_TIU : BATAS.setara; });
     Object.keys(pool).forEach(function (id) {
-      var c = { setara: 0, sulit: 0 };
+      var c = { faiz: 0, setara: 0, sulit: 0 };
       pool[id] = pool[id].map(function (x, n) { x.n = n; return x; })
         .sort(function (a, b) { return a.pr - b.pr || a.n - b.n; })
-        .filter(function (x) { return ++c[x.lv] <= (x.lv === 'sulit' ? BATAS.sulit : setaraMaks[id]); })
+        .filter(function (x) { return x.lv === 'faiz' || ++c[x.lv] <= (x.lv === 'sulit' ? BATAS.sulit : setaraMaks[id]); })
         .sort(function (a, b) { return a.n - b.n; })
         .map(function (x) { return { ref: x.ref, lv: x.lv }; });
     });
