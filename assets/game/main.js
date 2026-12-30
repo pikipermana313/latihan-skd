@@ -68,7 +68,7 @@ async function misi(id) {
   const n = await jalankan(m), dulu = pangkat(total()); if (n > dapat(id)) { simpan.bintang[id] = n; catat(); } const kini = pangkat(total());
   $('balik').textContent = 'Misi';
   const p = panel({ lebar: 1, judul: 'Misi selesai', kelas: 'baik', html: `${kini !== dulu ? `<p>Pangkat Anda naik menjadi <b>${kini}</b>.</p>` : ''}<div class="ringkas">${m.ringkas.map(r => `<div><span>${r[1]}</span></div>`).join('')}</div>`,
-    tombol: [...(lanjut ? [{ teks: 'Misi berikutnya', utama: 1 }] : [{ teks: 'Kembali ke peta', utama: 1 }]), { teks: 'Latihan soal bab ini', href: 'index.html#/latihan/' + (m.bab || id) }, { teks: 'Ulangi misi' }] });
+    tombol: [...(lanjut ? [{ teks: 'Misi berikutnya', utama: 1 }] : [{ teks: 'Kembali ke peta', utama: 1 }]), { teks: 'Lihat materi', href: 'index.html#/belajar/' + (m.bab || id) }, { teks: 'Latihan soal bab ini', href: 'index.html#/latihan/' + (m.bab || id) }, { teks: 'Ulangi misi' }] });
   document.querySelectorAll('.ringkas div').forEach((d, i) => d.prepend(ikon(m.ringkas[i][0]))); document.querySelector('#teks h2').append(' ', bintang(n));
   const i = await p; if (i === 0) location.hash = lanjut ? lanjut.id : K.alamat; else rute();
 }

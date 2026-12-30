@@ -95,7 +95,7 @@
     return A.babTopik(id).map(function (j) {
       var s = A.jenisStat(j.id);
       return '<li><label><input type="checkbox" class="cek" data-j="' + j.id + '"' + (A.jenisCek(j.id) ? ' checked' : '') + '><span><b>' + h(j.n) + '</b><small>' + (s.done ? s.done + ' soal · ' + s.acc + '% tepat' : 'belum dilatih') + '</small></span></label>' +
-        '<a href="#/belajar/' + j.id + '" aria-label="Materi ' + h(j.n) + '">Materi</a><a href="#/latihan/' + j.id + '" aria-label="Latih ' + h(j.n) + '">Latih</a></li>';
+        '<span class="fh-aksi"><a href="#/belajar/' + j.id + '" aria-label="Materi ' + h(j.n) + '">Materi</a><a href="#/latihan/' + j.id + '" aria-label="Latih ' + h(j.n) + '">Latih</a><a href="game.html#' + j.id + '" aria-label="Mini Game ' + h(j.n) + '">Mini Game</a></span></li>';
     }).join('');
   }
   function fokusIsi() {
