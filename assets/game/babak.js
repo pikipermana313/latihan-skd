@@ -2,7 +2,7 @@
  *   { t: 'babak', no, tahun, judul, adegan }        layar pembuka babak dengan tahun berputar, lalu pindah ruangan
  *   { t: 'aksi', nama, judul, teks, sesudah, foto, kait }   animasi info.aksi[nama] milik adegan, lalu penjelasan berfoto
  *   { t: 'kilat', judul, soal: [[tanya, [benar, salah, ...], alasan, id foto], ...] }   kuis kilat; yang salah diulang dan disimpan untuk misi berikutnya
- *   { t: 'kartu', id: [...] }                       kartu koleksi; isi di GM.kartu[id] = [nama, tahun, id foto atau null, ikon, cara ingat]
+ *   { t: 'kartu', id: [...] }                       kartu koleksi; isi di GM.kartu[id] = [nama, tahun, id foto atau null, ikon, cara ingat, 'TIU' bila kartu TIU]
  * Pembantu html: GM.kait('teks') = kotak Cara ingat, GM.htmlFoto(id) = foto dengan sumbernya.
  */
 {
@@ -49,6 +49,9 @@ GM.titikLanjut = async (m, i, salah) => {
 
 LANGKAH.aksi = async s => { panel({ siapa: s.siapa || GM.pmd(), judul: s.judul, html: `<p>${s.teks}</p>` }); await GM.info().aksi[s.nama](); await panel({ siapa: s.siapa || GM.pmd(), mood: 'senang', judul: s.judul, lebar: !!s.foto, html: `<div class="${s.foto ? 'berfoto' : ''}">${s.foto ? GM.htmlFoto(s.foto) : ''}<div><p>${s.sesudah}</p>${s.kait ? GM.kait(s.kait) : ''}</div></div>`, tombol: ['Lanjut'] }); GM.lepas(); };
 
+/* { t: 'jurus', ikon, nama, tanda, ingat, jebak } ciri soal, cara ingat, dan jebakannya; dipakai misi TIU sebelum coba sendiri */
+LANGKAH.jurus = async s => { GM.lepas(); await panel({ gambar: s.ikon, lebar: 1, judul: `Jurus: ${s.nama}`, html: `<p><b>Kenali soalnya.</b> ${s.tanda}</p>${GM.kait(s.ingat)}<p class="jebak"><b>Awas jebakan.</b> ${s.jebak}</p>`, tombol: ['Mengerti'] }); };
+
 /* ---------- Kuis kilat ---------- */
 async function tanya(q, judul) {
   const op = GM.acak(q[1]), foto = q[3], p = panel({ lebar: 1, judul, html: `<div class="${foto ? 'berfoto tebak' : ''}">${foto ? GM.htmlFoto(foto, 1) : ''}<p class="soal">${q[0]}</p></div>`, tombol: op.map(t => ({ teks: t, kelas: 'jawab' })) }), k = await p, betul = op[k] === q[1][0];
@@ -78,5 +81,5 @@ LANGKAH.kartu = async s => {
   const S = GM.simpan; S.kartu = [...new Set([...S.kartu, ...s.id])]; GM.catat(); GM.bunyi('kartu'); GM.percik(GM.anda().g.position, 40);
   const p = panel({ lebar: 1, judul: 'Kartu koleksi baru', kelas: 'baik', html: `<p>Ketuk kartu untuk melihat cara mengingatnya. Semua kartu tersimpan di <b>Kartu</b> pada peta.</p><div class="rak kocok">${s.id.map(i => muka(i, 1)).join('')}</div>`, tombol: ['Lanjut'] }); isiIkon(); await p;
 };
-GM.album = () => { const S = GM.simpan, l = Object.keys(GM.kartu), n = l.filter(i => S.kartu.includes(i)).length, p = panel({ lebar: 1, judul: `Kartu koleksi: ${n} dari ${l.length}`, html: `<p>${n ? 'Ketuk kartu untuk mengulang cara mengingatnya.' : 'Selesaikan satu misi TWK untuk mendapat kartu pertama.'}</p><div class="rak">${l.map(i => muka(i, S.kartu.includes(i))).join('')}</div>`, tombol: ['Kembali ke peta'] }); isiIkon(); return p; };
+GM.album = () => { const S = GM.simpan, l = Object.keys(GM.kartu), n = l.filter(i => S.kartu.includes(i)).length, p = panel({ lebar: 1, judul: `Kartu koleksi: ${n} dari ${l.length}`, html: `<p>${n ? 'Ketuk kartu untuk mengulang cara mengingatnya.' : 'Selesaikan satu misi TWK atau TIU untuk mendapat kartu pertama.'}</p>${['TWK', 'TIU'].map(k => { const a = l.filter(i => (GM.kartu[i][5] || 'TWK') === k); return `<h3>${k}: ${a.filter(i => S.kartu.includes(i)).length} dari ${a.length}</h3><div class="rak">${a.map(i => muka(i, S.kartu.includes(i))).join('')}</div>`; }).join('')}`, tombol: ['Kembali ke peta'] }); isiIkon(); return p; };
 }
