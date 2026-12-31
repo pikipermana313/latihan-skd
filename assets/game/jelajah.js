@@ -33,6 +33,7 @@ const PECAH = {
   contoh: s => { let v; return s.tahap.map(([t, h], i) => { v = t || v; return { judul: `Contoh, langkah ${i + 1} dari ${s.tahap.length}`, html: `${s.soal ? `<p>${s.soal}</p>` : ''}<p class="cara">${h}</p>`, v, u: 1 }; }); },
   bersama: s => s.tahap.map((q, i) => soal(q, `Contoh terpandu ${i + 1} dari ${s.tahap.length}`, s.soal, 1)),
   sendiri: s => s.butir.map((q, i) => soal(q, `Soal dan pembahasan ${i + 1}`, '', 2)),
+  tipe: s => s.tipe.flatMap((t, i) => [{ judul: `Tipe ${i + 1}: ${t.nama}`, html: GM.htmlTipe(t), v: t.papan.vb || t.papan.v, u: 1 }, { ...soal(t.coba, `Soal tipe ${i + 1}: ${t.nama}`, '', 1), id: 'hias1' }]),
   otret: s => [{ gambar: 'catat', judul: 'Cara mengotret', html: `<p>${s.soal}</p>${GM.kertas(s.langkah)}`, u: 2 }, { gambar: 'catat', judul: 'Otretan soal kedua', html: `<p>${s.latih.soal}</p>${s.latih.s ? `<p class="bantu"><b>Petunjuk:</b> ${s.latih.s}</p>` : ''}${GM.kertas(s.latih.langkah)}`, u: 2 }],
   lihat: s => [{ gambar: 'bicara', judul: 'Satu kejadian, tiga tindakan', html: `<p>${s.s}</p><ul class="tanggaPoin">${s.b.map(([t, a], i) => `<li class="${i === 2 ? 'pilih' : ''}"><i>${i * 2 + 1}</i><div><b>${t}</b><span>${a}</span></div></li>`).reverse().join('')}</ul>`, u: 1 }],
   tangga: s => [{ gambar: 'nilai', judul: 'Tangga poin', html: `<p>${s.s}</p><p class="bantu"><b>Petunjuk:</b> ${s.p}</p>${poin(s.b)}`, u: 1 }],
@@ -43,11 +44,11 @@ const PECAH = {
 const soal = (q, judul, awal, u) => ({ judul, html: `${awal ? `<p>${awal}</p>` : ''}<p><b>${q.q}</b></p>${q.p ? `<p class="bantu"><b>Petunjuk:</b> ${q.p}</p>` : ''}<p><b>Jawaban: ${jawab(q.o[0])}</b></p><p>${q.j}</p>${q.ot ? GM.kertas(q.ot) : ''}`, v: q.v, vb: q.vb, u });
 /* ruang TIU dan TKP isinya seragam, jadi tiap jenis langkah punya benda tetap */
 const TETAP = {
-  TIU: { kenali: 'papan', jurus: 'papan', contoh: 'hias0', otret: 'hias0', bersama: 'hias1', sendiri: 'hias1', kilat: 'papan' },
+  TIU: { kenali: 'papan', jurus: 'papan', tipe: 'hias0', sendiri: 'hias1', kilat: 'papan' },
   TKP: { kenali: 'papan', jurus: 'papan', lihat: 'alat', bentur: 'alat', tangga: 'hias0', coba: 'hias1', kilat: 'papan' }
 };
 const LABEL = { TIU: { hias0: 'Cara mengerjakan', hias1: 'Soal dan pembahasan' }, TKP: { hias0: 'Tangga poin', hias1: 'Kasus dan poinnya' } };
-const jenisRuang = m => m.langkah.some(s => s.t === 'contoh') ? 'TIU' : m.langkah.some(s => s.t === 'coba') ? 'TKP' : '';
+const jenisRuang = m => m.langkah.some(s => s.t === 'tipe') ? 'TIU' : m.langkah.some(s => s.t === 'coba') ? 'TKP' : '';
 
 /* seluruh halaman misi, sudah berisi r (adegan) dan id (benda). isiRuang(adegan) = { id: label } */
 GM.halamanJelajah = (m, isiRuang) => {

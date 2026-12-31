@@ -185,6 +185,7 @@ async function tanya(q, kepala, soal) {
     GM.catatSalah(); await GM.keliru(l[i].s || q.s || q.p);
   }
 }
+GM.tanya = (q, kepala) => { siap([q.v, q.vb]); return tanya(q, kepala); };
 Object.assign(LANGKAH, {
   /* { soal, tahap: [[tampilan, teks], ...] } */
   async contoh(s) {

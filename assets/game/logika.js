@@ -1,6 +1,6 @@
 /* Kota Logika (materi TIU): perabot tambahan, peta kota, dan perakit misi.
  * GM.logika(gedung, topik, id, judul, { buka, kenali, contoh, bersama, main, sendiri, ringkas, kotak })
- *   judul harus sama dengan nama jenis di data/jenis.js; kotak = { id: [label, tulisan, warna] } untuk langkah pilah (paling banyak tiga).
+ *   judul harus sama dengan nama jenis di data/jenis.js; langkah contoh, bersama, dan main digantikan oleh langkah tipe (assets/game/tipe.js), jadi kotak pilahnya tidak dipasang lagi.
  *   main = langkah tambahan (pilah, urut, cocok, cari) di antara coba bersama dan coba sendiri.
  */
 {
@@ -30,7 +30,6 @@ const SIMPAN = ['num-pangkat', 'num-statistik', 'num-bilangan', 'kuan-bangun', '
 GM.logika = (gedung, topik, id, n, o) => {
   if (SIMPAN.includes(id)) return;
   const K = KOTA[gedung], l = GM.misi[gedung] = GM.misi[gedung] || [], u = l.length % 2, siapa = K.siapa, benda = { papan: [K.papan, 'A', 'Papan pelajaran', { j: topik, k: [[W.r], [W.y], [W.b]] }] };
-  Object.entries(o.kotak || {}).forEach(([i, [label, s, w]], k) => benda[i] = ['kotak', 'DGF'[k], label, { s, w }]);
   GM.ruang(id, { tema: K.tema[u], pintu: K.pintu, siapa, benda, hias: [K.hias[u * 2], K.hias[u * 2 + 1]] });
   l.push({ id, n, topik, adegan: id, ringkas: o.ringkas, langkah: [{ t: 'dialog', siapa, mood: 'senang', teks: o.buka, tombol: 'Mulai' }, { t: 'kenali', istilah: o.kenali }, { t: 'contoh', ...o.contoh }, { t: 'bersama', ...o.bersama }, ...(o.main || []), { t: 'sendiri', butir: o.sendiri }] });
 };

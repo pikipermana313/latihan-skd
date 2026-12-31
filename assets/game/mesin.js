@@ -631,7 +631,7 @@ async function rangkum(s) {
 }
 async function jalankan(m) {
   salah = 0; skor = null; ambang = m.batas || [1, 3]; GM.gantiNilai(3); let awal = 0; pasang(m.adegan); pembuka(); if (GM.ingatLagi) await GM.ingatLagi(m); if (m.langkah.some(s => s.t === 'babak')) { [awal, salah] = await GM.titikLanjut(m); GM.gantiNilai(nilai()); }
-  for (let i = awal; i < m.langkah.length; i++) { if (GM.titikLanjut) GM.titikLanjut(m, i, salah); $('maju').innerHTML = m.langkah.map((_, j) => `<i class="${j < i ? 'ok' : ''}"></i>`).join(''); if (GM.tutupPeraga && !['contoh', 'bersama', 'sendiri'].includes(m.langkah[i].t)) GM.tutupPeraga(); do await LANGKAH[m.langkah[i].t](m.langkah[i]); while (await rangkum(m.langkah[i])); }
+  for (let i = awal; i < m.langkah.length; i++) { if (GM.titikLanjut) GM.titikLanjut(m, i, salah); $('maju').innerHTML = m.langkah.map((_, j) => `<i class="${j < i ? 'ok' : ''}"></i>`).join(''); if (GM.tutupPeraga && !['contoh', 'bersama', 'sendiri', 'tipe'].includes(m.langkah[i].t)) GM.tutupPeraga(); do await LANGKAH[m.langkah[i].t](m.langkah[i]); while (await rangkum(m.langkah[i])); }
   $('maju').innerHTML = m.langkah.map(() => '<i class="ok"></i>').join(''); if (GM.tutupPeraga) GM.tutupPeraga(); prop(); lepas(); GM.bunyi('menang'); GM.percik(anda.g.position, 70); anda.mood('senang'); anda.loncat = 1; if (pemandu) { pemandu.mood('senang'); pemandu.loncat = 1; }
   return nilai();
 }

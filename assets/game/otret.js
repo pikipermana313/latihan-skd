@@ -13,7 +13,7 @@
 const { LANGKAH, panel, acak } = GM, OT = GM.OTRET = {};
 const aman = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), bil = s => +('' + s).replace(/\./g, ''), ribu = n => ('' + n).replace(/\B(?=(\d{3})+$)/g, '.');
 const pecah = (a, b) => `<span class="pc"><span>${a}</span><span>${b}</span></span>`;
-const rumus = s => aman(s).replace(/\[([^\]]+)\]\/\[([^\]]+)\]/g, (_, a, b) => pecah(a, b)).replace(/(^|[^\d.>])(\d[\d.]*)\/(\d[\d.]*)/g, (_, x, a, b) => x + pecah(a, b)).replace(/~([^~^]+)(?:\^([^~]+))?~/g, (_, a, b) => `<span class="cr">${b ? `<i>${b}</i>` : ''}<s>${a}</s></span>`).replace(/\*([^*]+)\*/g, '<b class="jw">$1</b>');
+const rumus = s => aman(s).replace(/\[([^\]]+)\]\/\[([^\]]+)\]/g, (_, a, b) => pecah(a, b)).replace(/(^|[^\d.>])(\d[\d.]*)\/(\d[\d.]*)/g, (_, x, a, b) => x + pecah(a, b)).replace(/~([^~^]+)(?:\^([^~]+))?~/g, (_, a, b) => `<span class="cr${b ? '' : ' polos'}">${b ? `<i>${b}</i>` : ''}<s>${a}</s></span>`).replace(/\*([^*]+)\*/g, (_, a) => `<b class="jw${a.length > 16 ? ' pj' : ''}">${a}</b>`);
 /* kisi: baris = [teks rata kanan, bergaris bawah?]; satu angka satu kotak */
 const kisi = (baris, l) => `<table class="ks">${baris.map(([t, g, kiri = 0]) => { const h = [...t.padStart(l, ' ')]; return `<tr>${h.map((c, i) => `<td${g && i >= kiri ? ' class="g"' : ''}>${c === ' ' ? '' : c}</td>`).join('')}</tr>`; }).join('')}</table>`;
 const HITUNG = {
