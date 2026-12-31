@@ -62,7 +62,7 @@
       tile('#/paket', 'paket', 'Try Out', '110 soal, atau per materi saja', 't-paket', A.availablePaket().length + ' paket') +
       tile('game.html', 'game', 'Mini Game', 'Satu kota 3D untuk TWK, TIU, TKP', 't-game', bintangGame()) +
       tile('#/panduan', 'panduan', 'Panduan', 'Aturan dan ambang batas', 't-panduan', 'TWK · TIU · TKP') + '</div>' + A.footer();
-    A.bindCountdown(); window.SKDPemandangan.hidupkan($a.querySelector('.pmd'));
+    pasangRekom(document.getElementById('fhTO')); A.bindCountdown(); window.SKDPemandangan.hidupkan($a.querySelector('.pmd'));
     var d = document.getElementById('dropActive');
     if (d) d.onclick = function () { A.confirmBox('Buang sesi?', 'Jawaban pada sesi ini akan hilang.', 'Buang', function () { A.dropActive(); A.route(); }, true); };
   }
@@ -88,7 +88,66 @@
   function fokusHtmlBeranda() {
     var tiga = urutan().filter(function (id) { return !tuntas(id); }).slice(0, 3);
     return '<section class="fokus fokus-hari" aria-label="Fokus hari ini"><span class="fh-jepit" aria-hidden="true"></span><div class="fh-kertas"><a class="fh-kepala" href="#/fokus"><span class="fokus-t"><b>Fokus hari ini</b><span>' + (tiga.length ? 'Prioritas teratas' : 'Semua subtema sudah diceklis') + '</span></span><span class="fh-atur">Atur ›</span></a><ol class="fh-tiga">' +
-      tiga.map(function (id, i) { var x = A.materiById[id], c = hitungCek(id); return '<li class="b-' + x.b + '"><span class="fh-no">' + (i + 1) + '</span><a href="#/fokus/' + id + '"><b>' + h(x.n) + '</b><small>' + ketTopik(id) + ' · ' + c.k + '/' + c.n + ' jenis</small></a><a class="fh-latih" href="#/latihan/' + id + '" aria-label="Latih soal ' + h(x.n) + '">Latih</a></li>'; }).join('') + '</ol></div></section>';
+      tiga.map(function (id, i) { var x = A.materiById[id], c = hitungCek(id); return '<li class="b-' + x.b + '"><span class="fh-no">' + (i + 1) + '</span><a href="#/fokus/' + id + '"><b>' + h(x.n) + '</b><small>' + ketTopik(id) + ' · ' + c.k + '/' + c.n + ' jenis</small></a><a class="fh-latih" href="#/latihan/' + id + '" aria-label="Latih soal ' + h(x.n) + '">Latih</a></li>'; }).join('') + '</ol><div class="fh-to" id="fhTO"></div></div></section>';
+  }
+  /* ---------- Rekomendasi dari hasil TO ----------
+     Memakai 3 TO terakhir tiap bagian (TO per Materi dan try out 110 soal). Jenis yang diceklis sesudah TO itu dianggap sudah diperbaiki. */
+  function toTerakhir() {
+    var hit = { TWK: 0, TIU: 0, TKP: 0 }, o = [];
+    A.history().slice().sort(function (a, b) { return new Date(b.date) - new Date(a.date); }).forEach(function (r) {
+      var bg = r.bag ? [r.bag] : r.full ? A.SEC : []; bg = bg.filter(function (b) { return hit[b] < 3; });
+      if (bg.length) { bg.forEach(function (b) { hit[b]++; }); o.push({ r: r, bg: bg }); }
+    });
+    return o;
+  }
+  /* skd-to-ring = { idTO: { idJenis: [banyak dijawab, poin] } }: ringkasan tersimpan supaya Beranda tidak memuat berkas soal berulang kali */
+  function ringTO(list) {
+    var lama = A.load('skd-to-ring', {}), baru = {}, ubah = false;
+    list.forEach(function (x) {
+      if (lama[x.r.id]) { baru[x.r.id] = lama[x.r.id]; return; }
+      var o = baru[x.r.id] = {}; ubah = true;
+      window.SKDAnalisis.olah([x.r]).soal.forEach(function (q) { if (q.a == null) return; var y = o[q.j.id] || (o[q.j.id] = [0, 0]); y[0]++; y[1] += q.pt; });
+    });
+    if (ubah) try { localStorage.setItem('skd-to-ring', JSON.stringify(baru)); } catch (e) {}
+    return baru;
+  }
+  /* 0 = semua salah, 1 = sempurna. Poin TKP mulai dari 1, jadi disetarakan dulu supaya adil dibanding TWK dan TIU. */
+  function mutu(b, jw, pt) { return b === 'TKP' ? (pt / jw - 1) / 4 : pt / jw / 5; }
+  function lemahTO(b, jw, pt) { return pt / jw / 5 < (b === 'TKP' ? .9 : .8); }
+  function rekomTO(list) {
+    var ring = ringTO(list), ck = A.load('skd-cek', {}), ada = {}, per = {};
+    topikAda().forEach(function (m) { ada[m.id] = m; });
+    list.forEach(function (x) {
+      var o = ring[x.r.id], tgl = new Date(x.r.date).getTime();
+      Object.keys(o).forEach(function (id) {
+        var j = A.jenisById[id], m = j && ada[j.topik]; if (!m || x.bg.indexOf(m.b) < 0) return;
+        if (ck[id] && ck[id][0] && ck[id][1] > tgl) return;
+        var t = per[m.id] || (per[m.id] = { m: m, jw: 0, pt: 0, js: {} }), y = t.js[id] || (t.js[id] = { j: j, jw: 0, pt: 0 });
+        t.jw += o[id][0]; t.pt += o[id][1]; y.jw += o[id][0]; y.pt += o[id][1];
+      });
+    });
+    return Object.keys(per).map(function (k) { var t = per[k]; t.v = mutu(t.m.b, t.jw, t.pt); return t; })
+      .filter(function (t) { return t.jw >= 2 && lemahTO(t.m.b, t.jw, t.pt); })
+      .sort(function (a, b) { return a.v - b.v || b.jw - a.jw; }).slice(0, 3);
+  }
+  function rekomIsi(list) {
+    var l = rekomTO(list);
+    if (!l.length) return '<p class="fh-ket">Tidak ada materi lemah yang tersisa dari TO terakhirmu.</p>';
+    return '<ul class="fh-tiga">' + l.map(function (t) {
+      var b = t.m.b, n = h(t.m.n), js = Object.keys(t.js).map(function (k) { return t.js[k]; }).filter(function (y) { return lemahTO(b, y.jw, y.pt); })
+        .sort(function (a, c) { return mutu(b, a.jw, a.pt) - mutu(b, c.jw, c.pt) || c.jw - a.jw; }).slice(0, 2);
+      return '<li class="b-' + b + '"><a href="#/fokus/' + t.m.id + '"><b>' + n + '</b><small>' + b + ' · ' + (b === 'TKP' ? 'rata-rata ' + (Math.round(t.pt / t.jw * 10) / 10).toString().replace('.', ',') + ' poin' : t.pt / 5 + ' dari ' + t.jw + ' benar') + '</small>' +
+        (js.length ? '<small>Pelajari: ' + js.map(function (y) { return h(y.j.n); }).join('; ') + '</small>' : '') + '</a><a class="fh-latih" href="#/belajar/' + (js.length && A.adaBab(js[0].j) ? js[0].j.id : t.m.id) + '" aria-label="Materi ' + n + '">Materi</a></li>';
+    }).join('') + '</ul>';
+  }
+  function pasangRekom(el) {
+    if (!el) return;
+    var list = toTerakhir(), kep = '<div class="fh-sub"><b>Dari hasil TO</b><span>' + (list.length ? 'Materi terlemah di TO terakhir' : '') + '</span></div>';
+    if (!list.length) { el.innerHTML = kep + '<p class="fh-ket">Belum ada hasil. <a href="#/to-materi">Kerjakan TO per Materi</a> untuk tahu materi yang perlu dipelajari.</p>'; return; }
+    function isi() { el.innerHTML = kep + rekomIsi(list); }
+    var ring = A.load('skd-to-ring', {}), refs = []; list.forEach(function (x) { if (!ring[x.r.id]) refs = refs.concat(x.r.refs); });
+    if (A.muatRefs(refs, function (ok) { if (!el.isConnected) return; if (ok) isi(); else el.innerHTML = kep + '<p class="fh-ket">Belum bisa dimuat. Periksa internet, lalu buka lagi halaman ini.</p>'; })) isi();
+    else el.innerHTML = kep + '<p class="fh-ket">Memuat hasil TO…</p>';
   }
   var terbuka = {};   // subtema yang sedang dibuka di halaman Fokus
   function jenisHtml(id) {
@@ -111,9 +170,9 @@
   function pageFokus(tid) {
     A.setNav('home');
     if (tid && A.materiById[tid]) { terbuka = {}; terbuka[tid] = true; }
-    A.root().innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/">← Beranda</a></div><div class="page-hero"><div><span class="hero-ikon">' + IC('target') + '</span><h1>Fokus hari ini</h1><p>Seret untuk mengurutkan, ketuk untuk melihat jenisnya, ceklis yang sudah dikuasai.</p></div></div><div class="fh-isi" id="fokusHari"></div>' + A.footer();
+    A.root().innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/">← Beranda</a></div><div class="page-hero"><div><span class="hero-ikon">' + IC('target') + '</span><h1>Fokus hari ini</h1><p>Seret untuk mengurutkan, ketuk untuk melihat jenisnya, ceklis yang sudah dikuasai.</p></div></div><div class="card fh-to fh-to-hal" id="fhTO"></div><div class="fh-isi" id="fokusHari"></div>' + A.footer();
     document.body.dataset.page = 'fokus';   // supaya tombol rumah di HP tetap tampil
-    pasangFokus();
+    pasangFokus(); pasangRekom(document.getElementById('fhTO'));
     var li = tid && document.querySelector('.fh-topik[data-id="' + tid + '"]');
     if (li) setTimeout(function () { li.scrollIntoView({ block: 'center' }); }, 60);
   }
