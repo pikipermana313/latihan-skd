@@ -62,17 +62,19 @@ async function lembaga(t) {
 async function daftar(t) {
   const K = kotaDari(t), T = K.tempat.find(x => x[0] === t), l = GM.misi[t]; kepala(T[1], K.bidang, '#' + K.alamat); peta();
   diGedung(t);
-  const i = await panel({ lebar: 1, judul: `Misi ${T[2]}`, html: '<p>Dapatkan minimal satu bintang untuk membuka misi berikutnya.</p>', tombol: l.map((m, k) => ({ sub: m.topik && (!k || l[k - 1].topik !== m.topik) ? m.topik : '', teks: `${k + 1}. ${m.n}`, isi: buka(l, k) ? bintang(dapat(m.id)) : 'Terkunci', mati: !buka(l, k), kelas: 'misi' + (buka(l, k) ? '' : ' tutup') })) });
+  const i = await panel({ lebar: 1, judul: `Misi ${T[2]}`, html: `<p>Dapatkan minimal satu bintang untuk membuka misi berikutnya.${l.some(m => dapat(m.id) === 3) ? ' Misi <b>berbintang tiga</b> terbuka sebagai ruangan yang bebas dijelajahi.' : ''}</p>`, tombol: l.map((m, k) => ({ sub: m.topik && (!k || l[k - 1].topik !== m.topik) ? m.topik : '', teks: `${k + 1}. ${m.n}`, isi: buka(l, k) ? bintang(dapat(m.id)) : 'Terkunci', mati: !buka(l, k), kelas: 'misi' + (buka(l, k) ? '' : ' tutup') })) });
   location.hash = l[i].id;
 }
+let dipandu = null;   // misi berbintang tiga yang sengaja dimainkan ulang dengan panduan
 async function misi(id) {
   const t = tempatMisi(id), l = GM.misi[t], k = l.findIndex(m => m.id === id), m = l[k], lanjut = l[k + 1], K = kotaDari(t); kepala(m.n, 'Keluar', '#' + (m.lewat ? (m.lewat.includes(gedungAkhir) ? gedungAkhir : m.lewat[0]) : t)); diPeta = false;
-  const n = await jalankan(m), dulu = pangkat(total()); delete simpan.babak[id]; if (n > dapat(id)) simpan.bintang[id] = n; catat(); const kini = pangkat(total());
+  if (dapat(id) === 3 && dipandu !== id) { $('balik').textContent = 'Misi'; GM.gantiNilai(3); if (await GM.jelajah(m) === 'ulang') { dipandu = id; $('balik').textContent = 'Keluar'; } }
+  dipandu = null; const n = await jalankan(m), dulu = pangkat(total()); delete simpan.babak[id]; if (n > dapat(id)) simpan.bintang[id] = n; catat(); const kini = pangkat(total());
   $('balik').textContent = 'Misi';
   const p = panel({ lebar: 1, judul: 'Misi selesai', kelas: 'baik', html: `${kini !== dulu ? `<p>Pangkat Anda naik menjadi <b>${kini}</b>.</p>` : ''}<div class="ringkas">${m.ringkas.map(r => `<div><span>${r[1]}</span></div>`).join('')}</div>`,
     tombol: [...(lanjut ? [{ teks: 'Misi berikutnya', utama: 1 }] : [{ teks: 'Kembali ke peta', utama: 1 }]), { teks: 'Lihat materi', href: 'index.html#/belajar/' + (m.bab || id) }, { teks: 'Latihan soal bab ini', href: 'index.html#/latihan/' + (m.bab || id) }, { teks: 'Ulangi misi' }] });
   document.querySelectorAll('.ringkas div').forEach((d, i) => d.prepend(ikon(m.ringkas[i][0]))); document.querySelector('#teks h2').append(' ', bintang(n));
-  const i = await p; if (i === 0) location.hash = lanjut ? lanjut.id : K.alamat; else rute();
+  const i = await p; if (i === 0) location.hash = lanjut ? lanjut.id : K.alamat; else { dipandu = id; rute(); }
 }
 async function album() { kepala('Kartu', 'Peta', '#'); peta(); await GM.album(); location.hash = ''; }
 $('album').onclick = () => { GM.bunyi('klik'); location.hash = 'kartu'; };

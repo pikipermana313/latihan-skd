@@ -358,13 +358,13 @@ addEventListener('pointercancel', angkat); addEventListener('pointerup', angkat)
 stage.addEventListener('pointerup', e => {
   const q = tekan; if (!q || q.g || q.tombol || jari.size > 1 || !jari.has(e.pointerId) || !pilih) return; const r = stage.getBoundingClientRect();
   sinar.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, cam);
-  const k = sinar.intersectObject(R, true)[0]; let o = k && k.object; while (o && !o.userData.id) o = o.parent; if (k) pilih(o && o.userData.id, k.point);
+  const k = sinar.intersectObjects(info.bebas && pemandu ? [R, pemandu.g] : [R], true)[0]; let o = k && k.object; while (o && !o.userData.id) o = o.parent; if (k) pilih(o && o.userData.id, k.point);
 });
 
 /* ---------- Tokoh dikendalikan pemain (hanya di map besar) ---------- */
 /* tuas = arah di layar, panjang 0..1; berasal dari lingkaran kanan bawah, seretan pada tokoh, atau papan tik */
 const tuas = { x: 0, y: 0 }, tombolArah = new Set(), ARAH = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0] };
-let melangkah = false, dekatId = null;
+let melangkah = false, dekatId = null, rute = null;
 function setTuas(x, y) { const n = Math.max(1, Math.hypot(x, y)); tuas.x = x / n; tuas.y = y / n; $('tombolTuas').style.transform = `translate(${tuas.x * 34}px,${tuas.y * 34}px)`; }
 /* jarak tokoh ke gedung, dihitung dari sisi mana pun yang terdekat (atau dari titik di depan pintu) */
 function jarakGedung(id) {
@@ -372,20 +372,39 @@ function jarakGedung(id) {
   return Math.min(Math.hypot(Math.max(h[0] - p.x, 0, p.x - h[1]), Math.max(h[2] - p.z, 0, p.z - h[3])), Math.hypot(q.berdiri[0] - p.x, q.berdiri[1] - p.z));
 }
 function kendali(dt) {
-  const boleh = !!(info.geser && pilih && anda); $('tuas').hidden = !boleh;
-  if (!boleh) { if (melangkah) { melangkah = false; setTuas(0, 0); } if (dekatId) { dekatId = null; $('masuk').hidden = true; } return; }
+  const boleh = !!((info.geser || info.bebas) && pilih && anda); $('tuas').hidden = !boleh;
+  if (!boleh) { if (melangkah) { melangkah = false; setTuas(0, 0); } if (dekatId) { dekatId = null; $('masuk').hidden = true; } if (rute) { rute = null; if (anda) anda.jalan = 0; } return; }
   let { x, y } = tuas; for (const t of tombolArah) { x += ARAH[t][0]; y += ARAH[t][1]; }
   const n = Math.hypot(x, y), p = anda.g.position;
   if (n > .15) {
     const a = .74 + yaw, v = Math.min(1, n) * 7 * dt / n, dx = (x * Math.cos(a) + y * Math.sin(a)) * v, dz = (y * Math.cos(a) - x * Math.sin(a)) * v;
     /* menabrak: coba bergeser menyusuri salah satu sumbu; kalau sudah terjepit, boleh keluar asal tetap di darat */
-    const jepitan = kena(p.x, p.z), bisa = (i, j) => jepitan ? !info.darat || info.darat(i, j) : !kena(i, j);
+    const jepitan = kena(p.x, p.z), bisa = (i, j) => (!info.bebas || dalam(i, j)) && (jepitan ? !info.darat || info.darat(i, j) : !kena(i, j)); rute = null;
     if (bisa(p.x + dx, p.z + dz)) { p.x += dx; p.z += dz; } else if (bisa(p.x + dx, p.z)) p.x += dx; else if (bisa(p.x, p.z + dz)) p.z += dz;
     let d = (Math.atan2(dx, dz) - anda.g.rotation.y) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; anda.g.rotation.y += d * Math.min(1, dt * 12);
-    if (ke.l > info.dekat) { ke.l = 18; ke.t = 16; } ke.x = p.x; ke.y = .8; ke.z = p.z; anda.jalan = 1; melangkah = true;
-  } else if (melangkah) { anda.jalan = 0; melangkah = false; }
+    if (info.geser) { if (ke.l > info.dekat) { ke.l = 18; ke.t = 16; } ke.x = p.x; ke.y = .8; ke.z = p.z; } anda.jalan = 1; melangkah = true;
+  } else if (rute) ikutRute(dt); else if (melangkah) { anda.jalan = 0; melangkah = false; }
+  /* di ruangan jelajah kamera sedikit mengikuti tokoh; di pulau yang luas mengikuti penuh */
+  if (info.bebas) { const luas = awalFok.l > 20, f = luas ? 1 : .3; ke.x = awalFok.x + (p.x - awalFok.x) * f; ke.z = awalFok.z + (p.z - awalFok.z) * f; ke.y = awalFok.y; ke.l = luas ? 17 : awalFok.l; ke.t = luas ? 15 : awalFok.t; }
   let id = null, j = 1.4; for (const el of tanda) if (!el.classList.contains('pulau')) { const r = jarakGedung(el.dataset.id); if (r < j) { j = r; id = el.dataset.id; } }
-  if (id !== dekatId) { dekatId = id; $('masuk').hidden = !id; if (id) $('masuk').setAttribute('aria-label', 'Masuk ke ' + benda[id].label); }
+  if (id !== dekatId) { dekatId = id; $('masuk').hidden = !id; if (id) { $('masuk').textContent = info.bebas ? 'Buka' : 'Masuk'; $('masuk').setAttribute('aria-label', (info.bebas ? 'Buka ' : 'Masuk ke ') + benda[id].label); } if (info.bebas) tanda.forEach(e => e.classList.toggle('dekat', e.dataset.id === id)); }
+}
+/* ---------- Jelajah bebas di ruangan ---------- */
+const dalam = (x, z) => info.pijak ? info.pijak(x, z) : Math.abs(x) < batas[0] - .55 && Math.abs(z) < batas[1] - .55;
+function ikutRute(dt) {
+  const p = anda.g.position, [x, z] = rute.t[0], dx = x - p.x, dz = z - p.z, j = Math.hypot(dx, dz), v = (awalFok.l > 20 ? 9 : 5.5) * dt; anda.jalan = 1; melangkah = true;
+  let d = (Math.atan2(dx, dz) - anda.g.rotation.y) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; if (j > .02) anda.g.rotation.y += d * Math.min(1, dt * 12);
+  if (j > v) { p.x += dx / j * v; p.z += dz / j * v; return; } p.x = x; p.z = z; rute.t.shift(); if (rute.t.length) return;
+  const q = benda[rute.id]; rute = null; anda.jalan = 0; melangkah = false; if (q) hadap(anda, q.g.position.x, q.g.position.z);
+}
+/* daftar seperti ketuk(). Benda hanya terbuka bila tokoh sudah di dekatnya; benda yang jauh didatangi dulu, lantai yang diketuk dituju. */
+function bebas(daftar) {
+  copot(); info.bebas = 1; dekatId = null; rute = null;
+  return new Promise(ok => {
+    const ke1 = (x, z, id) => { const p = anda.g.position; rute = { t: jalur([p.x, p.z], [x, z]), id }; };
+    pilih = (id, p) => { if (daftar.some(d => d[0] === id)) { if (id !== dekatId) { ke1(...benda[id].berdiri, id); return; } copot(); ok(id); } else if (p && dalam(p.x, p.z) && !kena(p.x, p.z)) ke1(p.x, p.z); };
+    tanda = daftar.map(([id, label, kelas]) => { const e = document.createElement('button'); e.className = 'tanda titik ' + (kelas || ''); e.dataset.id = id; e.textContent = label; e.onclick = () => pilih && pilih(id); stage.appendChild(e); return e; });
+  });
 }
 $('masuk').onclick = () => { if (dekatId && pilih) pilih(dekatId); };
 {
@@ -396,7 +415,7 @@ $('masuk').onclick = () => { if (dekatId && pilih) pilih(dekatId); };
   for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(t, e => { if (e.pointerId === jariTuas) { jariTuas = null; setTuas(0, 0); } });
 }
 addEventListener('keydown', e => {
-  if (!info.geser || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!(info.geser || info.bebas) || e.ctrlKey || e.metaKey || e.altKey) return;
   if (ARAH[e.code]) { if (pilih) { tombolArah.add(e.code); e.preventDefault(); } } else if (e.code === 'Enter' && dekatId && pilih && document.activeElement === document.body) pilih(dekatId);
 });
 addEventListener('keyup', e => tombolArah.delete(e.code)); addEventListener('blur', () => tombolArah.clear());
@@ -617,5 +636,5 @@ async function jalankan(m) {
   return nilai();
 }
 GM.bunyi = GM.percik = () => {};
-Object.assign(GM, { diam, angin, kanvas, tekstur, pembuka, prop, jeda, keBenda, mt, nilai, setHalang: () => halangan, pmdGanti: id => { pmd = id; }, b, tulis, grup, halang, tokoh, ketuk, panel, pasang, padatkan, geser, henti, bersih, jalankan, RANGKUM, jalan, jalur, jarakGedung, zum, hadap, sorot, lepas, ikon, bintang, copot, W, sc, cariTokoh, buang, acak, tween, benar, keliru, catatSalah, pmd: () => pmd, pemandu: () => pemandu, info: () => info, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
+Object.assign(GM, { diam, angin, kanvas, tekstur, pembuka, prop, jeda, bebas, keBenda, mt, nilai, setHalang: () => halangan, pmdGanti: id => { pmd = id; }, b, tulis, grup, halang, tokoh, ketuk, panel, pasang, padatkan, geser, henti, bersih, jalankan, RANGKUM, jalan, jalur, jarakGedung, zum, hadap, sorot, lepas, ikon, bintang, copot, W, sc, cariTokoh, buang, acak, tween, benar, keliru, catatSalah, pmd: () => pmd, pemandu: () => pemandu, info: () => info, R: () => R, anda: () => anda, benda: () => benda, mulai: () => requestAnimationFrame(bingkai) });
 }

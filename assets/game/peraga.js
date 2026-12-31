@@ -169,6 +169,7 @@ function tampil(v) {
   }
   Object.values(ada).forEach(q => buangButir(q.g)); ada = baru;
 }
+GM.adaPeraga = () => !!papan;
 GM.tampilPeraga = v => { siap([v]); tampil(v); };
 
 /* ---------- Langkah ---------- */

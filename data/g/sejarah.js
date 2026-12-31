@@ -64,7 +64,7 @@ GM.adegan['sj-1957'] = () => {
   const kapal = gerakan(0, -1.05, 0, q => { b(q, '#5b6670', 0, 0, 0, .7, .4, 1.7); b(q, '#e8eef2', 0, .4, -.2, .5, .4, .7); b(q, W.a, 0, .8, -.2, .2, .4, .2); }); let usir = 0, jalur = 0;
   b(R, '#a9683b', -.3, -.3, 4.4, 7.4, .3, 2.2); for (const x of [-3.6, 3]) for (const z of [3.6, 5.3]) b(R, '#6d4327', x, -2, z, .25, 2.3, .25);
   const q = grup('djuanda', 1.9, 4.2, [.5, 4.5], 3.1, 'Djuanda'); q.rotation.y = -.1; GM.benda().djuanda.tinggi = GM.perabot.bingkai(q, { f: 'djuanda', tegak: 1 }); halang(1.9, 4.2, 1.3, .6);
-  return { mulai: [-.9, 4.5, .3], pemandu: [-2.6, 4.4, .8], tangga: [0, 4.4], batas: [3.2, 5.3], siapa, tanpaAwan: 1, cepat: 1, langit: '#3fb2df', fok: { x: 0, y: .2, z: .9, l: 15.5, t: 13 },
+  return { mulai: [-.9, 4.5, .3], pemandu: [-2.6, 4.4, .8], tangga: [0, 4.4], batas: [3.2, 5.3], pijak: (x, z) => Math.abs(x + .3) < 3.4 && z > 3.5 && z < 5.4, siapa, tanpaAwan: 1, cepat: 1, langit: '#3fb2df', fok: { x: 0, y: .2, z: .9, l: 15.5, t: 13 },
     tiap(wk, dt) { jalur += dt * .16; if (usir) { usir += dt; kapal.position.x += dt * 1.6; kapal.position.z -= dt * 1.3; kapal.rotation.y = 2.25; kapal.visible = usir < 7; return; } const t = jalur * Math.PI * 2; kapal.position.set(.18 + Math.sin(t) * .12, -1.05 + Math.sin(wk * 2) * .05, -1.6 - Math.cos(t) * 1.8); kapal.rotation.y = Math.sin(t) > 0 ? 0 : Math.PI; },
     aksi: { async satukan() { GM.lepas(); GM.bunyi('waktu'); satu.visible = true; await tween(1800, t => { satu.position.y = -1.6 + .3 * t; satu.scale.set(.4 + .6 * t, 1, .4 + .6 * t); cincin.forEach(c => { c.position.y = -1.2 - t * .7; }); }); usir = .01; GM.percik({ x: 0, z: 0 }, 60); GM.bunyi('benar'); await GM.jeda(900); } } };
 };
