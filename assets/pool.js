@@ -7,7 +7,7 @@
   var TKP_T = { 'Pelayanan publik': 'pelayanan', 'Jejaring kerja': 'jejaring', 'Sosial budaya': 'sosbud', 'Teknologi informasi': 'tik', 'Profesionalisme': 'profesionalisme', 'Anti-radikalisme': 'antiradikal' };
   var TIU_T = { 'Silogisme': 'silogisme', 'Logika': 'silogisme', 'Penalaran induktif': 'induktif', 'Penalaran analitis': 'analitis', 'Soal cerita': 'cerita', 'Analogi': 'analogi-kata', 'Penalaran verbal': 'verbal', 'Kecukupan data': 'kecukupan' };
   var BATAS = { setara: 30, sulit: 70 };
-  var SETARA_TIU = 50;                              // TIU: 50 setara + 70 sulit = 120 soal per jenis
+  var SETARA_TIU = 80;                              // TIU: 80 setara + 70 sulit = 150 soal per jenis
   var KAJI_E ={ 'deret': 1, 'deret-huruf': 1, 'fig-serial': 1, 'fig-analogi': 1, 'fig-matriks': 1, 'berhitung': 1, 'perbandingan': 1 };
 
   function topikOf(q, setId) {
@@ -63,7 +63,7 @@
         pool[j.id].push({ ref: sid + ':' + i, pr: isJ ? 0 : (sid.indexOf('lat-') === 0 ? 1 : 2), lv: isJ ? (q.lv || 'setara') : (sid.indexOf('lat-') === 0 ? 'setara' : (packLv[sid] || 'setara')) });
       });
     });
-    /* Batas per jenis: TWK dan TKP 30 setara + 70 sulit, TIU 50 setara + 70 sulit. Soal khusus jenis (data/j) didahulukan,
+    /* Batas per jenis: TWK dan TKP 30 setara + 70 sulit, TIU 80 setara + 70 sulit. Soal khusus jenis (data/j) didahulukan,
        lalu soal latihan lama, terakhir soal paket yang dipetakan lewat kata kunci. Tingkat 'faiz' (pola TO Al Faiz) di luar batas ini. */
     var bag = {}, setaraMaks = {};
     SKD.materi.forEach(function (m) { bag[m.id] = m.b; });
