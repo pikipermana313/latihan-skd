@@ -52,6 +52,7 @@
     var packLv = {};
     SKD.paket.forEach(function (p) { packLv[p.id] = p.level === 'Sulit' ? 'sulit' : 'setara'; });
     Object.keys(SKD.soal).forEach(function (sid) {
+      if (sid.indexOf('to-') === 0) return;       // soal khusus TO per materi: tidak muncul di Latihan
       var isJ = sid.indexOf('j-') === 0;
       (SKD.soal[sid] || []).forEach(function (q, i) {
         var j;

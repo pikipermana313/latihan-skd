@@ -93,6 +93,7 @@
   function startSession(opt) {
     var start = function () {
       active = { id: 'S' + Date.now(), mode: opt.mode, title: opt.title, pid: opt.pid || null, refs: opt.refs, ans: {}, ragu: {}, cur: 0, start: Date.now(), deadline: opt.mode === 'simulasi' ? Date.now() + (opt.durasi || DURASI) : null, seen: {} };
+      if (opt.bag) { active.bag = opt.bag; active.tipe = opt.tipe; active.batas = opt.durasi || 0; if (!opt.durasi) active.deadline = null; }   // TO per materi
       saveActive(); location.hash = '#/ujian';
     };
     if (active) confirmBox('Ada sesi yang belum selesai', 'Sesi "' + h(active.title) + '" akan dihapus jika kamu memulai sesi baru.', 'Mulai baru', start, true);
@@ -120,6 +121,7 @@
     var sc = score(active.refs, active.ans), full = isFull(active.refs);
     var rec = { id: active.id, date: Date.now(), mode: active.mode, title: active.title, pid: active.pid, refs: active.refs, ans: active.ans, ragu: active.ragu, tm: detikRec(active.tm), dur: Date.now() - active.start,
       sc: { TWK: sc.sec.TWK.skor, TIU: sc.sec.TIU.skor, TKP: sc.sec.TKP.skor, total: sc.total }, full: full, lulus: full ? lulus(sc, pgOf(active.pid)) : null };
+    if (active.bag) { rec.bag = active.bag; rec.tipe = active.tipe; rec.batas = active.batas; }
     history.unshift(rec); if (history.length > 60) history.length = 60;
     save('skd-history', history); active = null; save('skd-active', null);
     location.hash = '#/hasil/' + rec.id;
@@ -131,7 +133,7 @@
     document.body.classList.add('exam-mode');
     catat();
     var s = active, n = s.refs.length;
-    if (s.paused) { var jd = Date.now() - s.pausedAt; s.deadline = Date.now() + s.sisa; s.start += jd; s.paused = false; delete s.sisa; delete s.pausedAt; saveActive(); }
+    if (s.paused) { var jd = Date.now() - s.pausedAt; if (s.sisa != null) s.deadline = Date.now() + s.sisa; s.start += jd; s.paused = false; delete s.sisa; delete s.pausedAt; if (s.bag && P.segarkanTO) P.segarkanTO(s); saveActive(); }
     if (s.cur >= n) s.cur = n - 1;
     var q = Q(s.refs[s.cur]), a = s.ans[s.cur], latihan = s.mode === 'latihan', revealed = latihan && a != null;
     s.seen[s.cur] = 1; mulaiCatat();
@@ -169,7 +171,7 @@
       : '<span><i style="background:var(--ok)"></i>Dijawab</span><span><i style="background:var(--warn)"></i>Ragu-ragu</span><span><i></i>Belum</span>';
 
     $app.innerHTML =
-      '<div class="exam-head"><span class="badge">' + (latihan ? 'Mode Latihan' : 'Simulasi CAT') + '</span><span class="title">' + h(s.title) + '</span>' +
+      '<div class="exam-head"><span class="badge">' + (latihan ? 'Mode Latihan' : s.bag ? 'TO per Materi' : 'Simulasi CAT') + '</span><span class="title">' + h(s.title) + '</span>' +
       '<span class="muted small">' + answered + '/' + n + ' dijawab</span>' +
       '<span class="timer" id="timer">--:--</span>' +
       '<button class="btn sm" id="exitBtn" title="' + (s.deadline ? 'Hentikan waktu, simpan, lalu keluar' : 'Simpan & keluar') + '">' + (s.deadline ? IC('jeda') + ' Jeda & keluar' : 'Keluar') + '</button>' +
@@ -193,7 +195,8 @@
     if ((el = document.getElementById('raguBtn'))) el.onclick = toggleRagu;
     document.getElementById('exitBtn').onclick = function () {
       catat();
-      if (s.deadline) { s.sisa = Math.max(1000, s.deadline - Date.now()); s.pausedAt = Date.now(); s.paused = true; clearInterval(timerId); saveActive(); location.hash = '#/'; toast('Try Out dijeda. Sisa waktu ' + fmtTime(s.sisa) + ' tersimpan; lanjutkan dari Beranda.'); }
+      if (s.bag && !s.deadline) { s.pausedAt = Date.now(); s.paused = true; clearInterval(timerId); saveActive(); location.hash = '#/'; toast('TO disimpan. Lanjutkan kapan saja dari Beranda.'); }
+      else if (s.deadline) { s.sisa = Math.max(1000, s.deadline - Date.now()); s.pausedAt = Date.now(); s.paused = true; clearInterval(timerId); saveActive(); location.hash = '#/'; toast('Try Out dijeda. Sisa waktu ' + fmtTime(s.sisa) + ' tersimpan; lanjutkan dari Beranda.'); }
       else { saveActive(); location.hash = '#/'; toast('Sesi disimpan. Lanjutkan kapan saja dari Beranda.'); }
     };
     document.getElementById('finishBtn').onclick = askFinish;
@@ -249,13 +252,14 @@
   function histHead() { return '<tr><th>Tanggal</th><th>Sesi</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th></th></tr>'; }
   function histRow(r) {
     var pg = pgOf(r.pid);
-    function c(b) { var v = r.sc[b]; return r.full ? '<span style="color:' + (v >= pg[b] ? 'var(--ok)' : 'var(--bad)') + ';font-weight:700">' + v + '</span>' : v; }
-    return '<tr><td class="small muted">' + fmtDate(r.date) + '</td><td>' + h(r.title) + '<div class="small muted">' + (r.mode === 'simulasi' ? 'Simulasi' : 'Latihan') + ' · ' + r.refs.length + ' soal</div></td><td>' + c('TWK') + '</td><td>' + c('TIU') + '</td><td>' + c('TKP') + '</td><td><b>' + r.sc.total + '</b> ' + (r.lulus === true ? '<span class="badge ok">Lulus</span>' : r.lulus === false ? '<span class="badge bad">TL</span>' : '') + '</td><td style="white-space:nowrap"><a class="btn sm" href="#/hasil/' + r.id + '">Hasil</a> <a class="btn sm" href="#/bahas/' + r.id + '">Bahas</a></td></tr>';
+    function c(b) { if (r.bag && r.bag !== b) return '–'; var v = r.sc[b]; return r.full ? '<span style="color:' + (v >= pg[b] ? 'var(--ok)' : 'var(--bad)') + ';font-weight:700">' + v + '</span>' : v; }
+    return '<tr><td class="small muted">' + fmtDate(r.date) + '</td><td>' + h(r.title) + '<div class="small muted">' + (r.bag ? 'TO per materi' : r.mode === 'simulasi' ? 'Simulasi' : 'Latihan') + ' · ' + r.refs.length + ' soal</div></td><td>' + c('TWK') + '</td><td>' + c('TIU') + '</td><td>' + c('TKP') + '</td><td><b>' + r.sc.total + '</b> ' + (r.lulus === true ? '<span class="badge ok">Lulus</span>' : r.lulus === false ? '<span class="badge bad">TL</span>' : '') + '</td><td style="white-space:nowrap"><a class="btn sm" href="#/hasil/' + r.id + '">Hasil</a> <a class="btn sm" href="#/bahas/' + r.id + '">Bahas</a></td></tr>';
   }
 
   function pagePaket() {
     setNav('paket');
     $app.innerHTML = '<div class="page-hero"><div><span class="hero-ikon">' + IC('target') + '</span><h1>Try Out</h1><p>110 soal seperti SKD sungguhan: TWK 30, TIU 35, TKP 45.</p></div></div>' +
+      '<a class="card salah-card mix-card" style="margin:0 0 16px" href="#/to-materi"><span class="tc-ikon">' + IC('target') + '</span><div style="flex:1"><h3 style="margin:0">TO per Materi</h3><span class="muted small">Tidak perlu 110 soal. Pilih TWK, TIU, atau TKP saja, tentukan tipe soal dan waktunya, lalu lihat materi yang lemah.</span></div><b class="small">Pilih →</b></a>' +
       '<div class="dua-mode"><div>' + IC('jam') + '<span><b>Simulasi CAT</b>100 menit, nilai dan pembahasan di akhir</span></div><div>' + IC('lampu') + '<span><b>Mode Latihan</b>tanpa batas waktu, pembahasan langsung muncul</span></div></div>' +
       '<div class="grid g2">' + availablePaket().map(paketCard).join('') + '</div>' +
       '<div class="card" style="margin-top:16px"><h3>Simulasi acak campuran</h3><p class="muted">110 soal diambil acak dari semua paket CPNS (paket kedinasan tidak ikut) dengan komposisi resmi. Cocok untuk try out ulang tanpa hafal urutan.</p><button class="btn primary" id="mixBtn">Mulai simulasi acak</button></div>' + footer();
@@ -271,6 +275,7 @@
   function pageHasil(id) {
     setNav('');
     var r = findRec(id); if (!r) { $app.innerHTML = '<div class="empty">Hasil tidak ditemukan.</div>'; return; }
+    if (r.bag) return P.hasilTO(r, score(r.refs, r.ans));
     var sc = score(r.refs, r.ans), full = r.full, PG = pgOf(r.pid);
     var secCards = SEC.filter(function (b) { return sc.sec[b].n; }).map(function (b) {
       var s = sc.sec[b], color = 'var(--' + b.toLowerCase() + ')';
@@ -315,6 +320,7 @@
       return '<div class="card review-item"><div class="qnum">No. ' + (x.i + 1) + ' <span class="badge ' + q.b + '">' + q.b + '</span><span class="badge" style="background:var(--bg);color:var(--muted)">' + h(q.t) + '</span>' + status + (r.ragu && r.ragu[x.i] ? '<span class="badge warn">ragu</span>' : '') + '</div><div class="qtext">' + q.q + (q.fig ? Figural.stem(q.fig) : '') + '</div><div class="opts">' + opts + '</div><div class="explain"><h4>Pembahasan</h4><div class="body">' + q.e + '</div></div></div>';
     }).join('');
     var fl = [['semua', 'Semua'], ['salah', 'Salah / kosong'], ['ragu', 'Ragu-ragu'], ['TWK', 'TWK'], ['TIU', 'TIU'], ['TKP', 'TKP']];
+    if (r.bag) fl = fl.slice(0, 3);
     $app.innerHTML = '<div class="btn-row" style="margin-bottom:12px"><a class="btn sm" href="#/hasil/' + r.id + '">← Kembali ke hasil</a></div><h1>Pembahasan</h1><p class="muted">' + h(r.title) + '. Jawaban hijau adalah kunci (pada TKP, opsi berpoin 5). Untuk TKP, angka di kanan menunjukkan poin tiap opsi.</p>' +
       '<div class="filters">' + fl.map(function (x) { return '<button class="chip ' + (f.v === x[0] ? 'on' : '') + '" data-f="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       (html || '<div class="empty">Tidak ada soal untuk filter ini.</div>') + footer();
@@ -353,14 +359,30 @@
 
   /* ---------- Router ---------- */
   var P = {};   // halaman tambahan dari berkas lain: P.home, P.materi, P.latihan
+  /* Soal yang dibutuhkan satu halaman (sesi TO per materi memakai berkas data/j yang dimuat saat perlu). */
+  function refsHalaman(parts) {
+    function gabung(rs) { var o = []; rs.forEach(function (r) { if (r && r.bag) o = o.concat(r.refs); }); return o; }
+    if (parts[0] === 'ujian') return gabung([active]);
+    if (parts[0] === 'hasil' || parts[0] === 'bahas') { var r = findRec(parts[1]); return gabung(r && parts[0] === 'hasil' && r.bag ? history.filter(function (x) { return x.bag === r.bag; }) : [r]); }
+    if (['analisis', 'kemajuan', 'capaian', 'banding'].indexOf(parts[0]) >= 0) return gabung(history);
+    return [];
+  }
   function route() {
     var hs = location.hash || '#/', parts = hs.slice(2).split('/');
     if (tampil) { catat(); if (active) saveActive(); }
     clearInterval(timerId); document.body.classList.remove('exam-mode'); closeModal(); $app.classList.remove('tenang');
     if (P.leave) { P.leave(); }
+    var perlu = refsHalaman(parts);
+    if (perlu.length && !window.SKDApp.muatRefs(perlu, function (ok) {
+      if ((location.hash || '#/') !== hs) return;
+      if (ok) return route();
+      $app.innerHTML = '<div class="card empty"><h3>Soal belum bisa dimuat</h3><p class="muted">Periksa internet, lalu coba lagi. Jawabanmu tetap tersimpan.</p><button class="btn primary" id="ulangMuat">Coba lagi</button></div>';
+      document.getElementById('ulangMuat').onclick = route;
+    })) { $app.innerHTML = '<div class="card empty">' + IC('jam', 'besar') + '<h3>Memuat soal…</h3></div>'; return; }
     switch (parts[0]) {
       case 'ujian': return renderExam();
       case 'paket': return pagePaket();
+      case 'to-materi': return P.toMateri(parts[1]);
       case 'topik': location.replace('#/latihan'); return;
       case 'analisis': return parts[2] ? P.jenisTO(parts[1], parts[2]) : P.kemajuan('analisis');
       case 'kemajuan': return P.kemajuan(parts[1]);
@@ -388,7 +410,7 @@
   /* ---------- Dipakai berkas lain (beranda.js, latihan.js) ---------- */
   window.SKDApp = {
     P: P, route: route, h: h, toast: toast, load: load, save: save, shuffle: shuffle, ring: ring, footer: footer, setNav: setNav,
-    modal: modal, closeModal: closeModal, confirmBox: confirmBox, fmtTime: fmtTime, fmtDate: fmtDate, histHead: histHead, histRow: histRow, isiAnalisis: isiAnalisis,
+    modal: modal, closeModal: closeModal, confirmBox: confirmBox, fmtTime: fmtTime, fmtDate: fmtDate, startSession: startSession, histHead: histHead, histRow: histRow, isiAnalisis: isiAnalisis,
     SEC: SEC, SEC_NAME: SEC_NAME, PG: PG, L: L, Q: Q, pointsFor: pointsFor, isRight: isRight, availablePaket: availablePaket, allRefs: allRefs,
     root: function () { return $app; }, history: function () { return history; }, active: function () { return active; }, dropActive: function () { active = null; save('skd-active', null); },
     /* Dipanggil sync.js setelah data dari perangkat lain digabung ke localStorage */

@@ -60,15 +60,27 @@
   };
 
   /* ---------- Berkas soal per jenis (Tahap B) ---------- */
-  var loaded = {};
+  var loaded = {}, antre = {};      // antre: id -> yang menunggu berkas selesai diunduh
   function ensure(id, cb) {
     if (!SKD.jenisBerkas[id] || loaded[id]) return cb();
-    loaded[id] = 1;
+    if (antre[id]) { antre[id].push(cb); return; }
+    antre[id] = [cb];
+    function beres() { var a = antre[id]; delete antre[id]; a.forEach(function (f) { f(); }); }
     var s = document.createElement('script'); s.src = 'data/j/' + id + '.js';
-    s.onload = function () { POOL = null; cb(); };
-    s.onerror = function () { loaded[id] = 0; A.toast('Soal jenis ini belum bisa dimuat. Periksa internet.'); cb(); };
+    s.onload = function () { loaded[id] = 1; POOL = null; beres(); };
+    s.onerror = function () { s.remove(); A.toast('Soal jenis ini belum bisa dimuat. Periksa internet.'); beres(); };
     document.head.appendChild(s);
   }
+  /* Sesi TO per materi memakai soal dari data/j. Berkasnya dimuat dulu sebelum halaman dibuka.
+     Mengembalikan true bila semua sudah ada; bila belum, cb(berhasil) dipanggil setelah selesai. */
+  A.muatRefs = function (refs, cb) {
+    var ids = {}; refs.forEach(function (r) { var s = r.split(':')[0]; if (s.indexOf('j-') === 0 && SKD.jenisBerkas[s.slice(2)] && !loaded[s.slice(2)]) ids[s.slice(2)] = 1; });
+    ids = Object.keys(ids); var n = ids.length; if (!n) return true;
+    ids.forEach(function (id) { ensure(id, function () { if (--n === 0) cb(ids.every(function (x) { return loaded[x]; })); }); });
+    return false;
+  };
+  A.pernahLatihan = function (ref) { return !!store[ref]; };      // pernah dijawab di menu Latihan, kapan pun
+  A.jenisRefs = function (id, lv) { return jenisRefs(id, lv); };
 
   /* ---------- Efek perayaan ---------- */
   A.confetti = function (n) {

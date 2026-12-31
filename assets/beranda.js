@@ -46,7 +46,7 @@
   function pageHome() {
     A.setNav('home');
     var active = A.active(), $a = A.root(), t = ringkasTO(), ls = A.latStats(), cap = A.capaianRingkas(), kini = new Date(), jam = kini.getHours();
-    var resume = active ? '<div class="card resume"><div style="flex:1"><b>' + (active.paused ? IC('jeda') + ' Try Out dijeda:' : IC('jam') + ' Sesi belum selesai:') + '</b> ' + h(active.title) + '<div class="muted small">' + Object.keys(active.ans).length + '/' + active.refs.length + ' dijawab' + (active.paused ? ' · sisa waktu ' + A.fmtTime(active.sisa) : active.deadline ? ' · sisa waktu ' + A.fmtTime(active.deadline - Date.now()) : '') + '</div></div><a class="btn primary" href="#/ujian">Lanjutkan</a><button class="btn ghost" id="dropActive">Buang</button></div>' : '';
+    var resume = active ? '<div class="card resume"><div style="flex:1"><b>' + (active.paused ? IC('jeda') + ' Try Out dijeda:' : IC('jam') + ' Sesi belum selesai:') + '</b> ' + h(active.title) + '<div class="muted small">' + Object.keys(active.ans).length + '/' + active.refs.length + ' dijawab' + (active.paused ? (active.sisa != null ? ' · sisa waktu ' + A.fmtTime(active.sisa) : ' · tanpa batas waktu') : active.deadline ? ' · sisa waktu ' + A.fmtTime(active.deadline - Date.now()) : '') + '</div></div><a class="btn primary" href="#/ujian">Lanjutkan</a><button class="btn ghost" id="dropActive">Buang</button></div>' : '';
     function tile(href, lukis, judul, isi, cls, metrik) {
       return '<a class="card tile ' + cls + '" href="' + href + '"><span class="tile-lukis">' + window.SKDPemandangan.lukis[lukis] + '</span><span class="tile-t"><h3>' + judul + '</h3><p class="muted small">' + isi + '</p><span class="tile-metrik">' + metrik + '</span></span></a>';
     }
@@ -59,7 +59,7 @@
       '<div class="tiles">' +
       tile('#/belajar', 'materi', 'Materi', 'Bacaan, cara cepat, dan trik', 't-belajar', 'TWK, TIU, TKP · ' + SKD.jenis.filter(A.adaBab).length + '&nbsp;bab') +
       tile('#/latihan', 'latihan', 'Latihan Soal', 'Langsung tahu benar atau salah', 't-latihan', ls.done + ' dikerjakan') +
-      tile('#/paket', 'paket', 'Try Out', 'Simulasi CAT 100 menit', 't-paket', A.availablePaket().length + ' paket') +
+      tile('#/paket', 'paket', 'Try Out', '110 soal, atau per materi saja', 't-paket', A.availablePaket().length + ' paket') +
       tile('game.html', 'game', 'Mini Game', 'Satu kota 3D untuk TWK, TIU, TKP', 't-game', bintangGame()) +
       tile('#/panduan', 'panduan', 'Panduan', 'Aturan dan ambang batas', 't-panduan', 'TWK · TIU · TKP') + '</div>' + A.footer();
     A.bindCountdown(); window.SKDPemandangan.hidupkan($a.querySelector('.pmd'));

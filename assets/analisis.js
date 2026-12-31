@@ -172,6 +172,8 @@
 
   function html(recs, sc, pg, lipat) {
     var o = olah(recs), kurang = {};
+    var satu = recs.length && recs[0].bag && recs.every(function (r) { return r.bag === recs[0].bag; }) ? recs[0].bag : '', SEC = satu ? [satu] : A.SEC;   // TO per materi: hanya bagian itu
+    if (satu) o.list = o.list.filter(function (x) { return x.b === satu; });
     if (sc && pg) SEC.forEach(function (b) { if (sc.sec[b].skor < pg[b]) kurang[b] = 1; });
     var pr = prioritas(o, kurang), dalam = o.list.filter(function (x) { return x.kisi; }), nUji = dalam.filter(function (x) { return x.jw; }).length;
     var catatan = '<p class="small muted">' + nUji + ' dari ' + dalam.length + ' jenis soal Latihan sudah diuji. Soal kosong tidak dihitung sebagai kelemahan. ' + (recs.length === 1 ? 'Satu try out hanya memuat 1–3 soal per jenis, jadi anggap ini petunjuk awal. Gambarannya makin tepat setelah beberapa try out.' : 'Gabungan ' + recs.length + ' sesi, termasuk paket yang diulang.') + (o.waktu ? '' : ' <b>Waktu per soal belum tercatat pada sesi ini</b> karena pencatatannya baru dimulai; try out berikutnya akan tercatat.') + '</p>';
@@ -193,7 +195,7 @@
     return '<div class="an">' +
       '<div class="section-title"><h2>Kesimpulan</h2></div><div class="card">' + kesimpulan(o, kurang, pr) + wk + catatan + '</div>' +
       (lipat ? '<details class="card lipat" id="anRinci"><summary>' + IC('kaca') + '<b>Rincian tiap jenis soal</b><span class="small muted">ketuk untuk membuka</span></summary><p class="small muted">Klik satu jenis untuk melihat soal dan analisisnya.</p>' : '<div class="section-title"><h2>Semua jenis soal</h2><span class="muted small">klik satu jenis untuk melihat soal dan analisisnya</span></div>') +
-      '<div class="filters an-f">' + chip('anb', 'semua', 'Semua bagian') + SEC.map(function (b) { return chip('anb', b, b); }).join('') + '</div><div class="filters">' + f.map(function (x) { return chip('anf', x[0], x[1] + ' <span></span>'); }).join('') + '</div><p class="muted" id="anKosong" hidden>Tidak ada jenis soal untuk pilihan ini.</p><div class="stack">' + tab + (recs.length === 1 ? tabelSoal(o) : '') + '</div>' +
+      (satu ? '' : '<div class="filters an-f">' + chip('anb', 'semua', 'Semua bagian') + SEC.map(function (b) { return chip('anb', b, b); }).join('') + '</div>') + '<div class="filters">' + f.map(function (x) { return chip('anf', x[0], x[1] + ' <span></span>'); }).join('') + '</div><p class="muted" id="anKosong" hidden>Tidak ada jenis soal untuk pilihan ini.</p><div class="stack">' + tab + (recs.length === 1 ? tabelSoal(o) : '') + '</div>' +
       '<p class="small muted">Kuat: TWK/TIU minimal 80% benar, TKP rata-rata minimal 4,5 poin. Di bawah itu dihitung lemah. Waktu berwarna merah berarti lebih dari 1,25 kali saran. Saran waktu dibuat situs ini dengan membagi 100 menit menurut beban tiap jenis soal, bukan ketentuan BKN.</p>' + (lipat ? '</details>' : '') + '</div>';
   }
 
