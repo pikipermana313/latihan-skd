@@ -11,7 +11,9 @@
   var SETARA_LEBIH = { 'cer-kerja': 130, 'cer-jarak': 100,   // tipe pola Al Faiz diperbanyak (tangki, stok habis, selisih waktu)
     'kc-data': 115, 'der-tabel': 100, 'sil-kondisi': 90, 'sil-kuantor': 90, 'ind-sebab': 85, 'ind-argumen': 95, 'ind-generalisasi': 85, 'fa-transform': 90,   // tambahan pola TO JadiASN 6
     'nas-persatuan': 50, 'nas-cinta': 35, 'nas-identitas': 35, 'nas-sejarah': 35, 'nas-global': 35, 'int-data': 35, 'int-teladan': 40, 'int-gratifikasi': 35, 'int-konflik': 35,
-    'bn-nilai': 40, 'bn-peran': 40, 'bn-ancaman': 35, 'pil-uud': 35, 'pil-pancasila': 45, 'pil-nkri': 35, 'bhs-paragraf': 40, 'bhs-efektif': 35 };
+    'bn-nilai': 40, 'bn-peran': 40, 'bn-ancaman': 35, 'pil-uud': 35, 'pil-pancasila': 45, 'pil-nkri': 35, 'bhs-paragraf': 40, 'bhs-efektif': 35,
+    'pel-etika': 40, 'pel-inklusi': 35, 'pel-sistem': 40, 'pel-keluhan': 50, 'jej-mitra': 55, 'jej-lintas': 45, 'jej-konflik': 45, 'jej-relasi': 40, 'sos-adat': 50, 'sos-mediasi': 40,
+    'tik-hoaks': 40, 'tik-ai': 40, 'tik-adopsi': 40, 'tik-aman': 35, 'prof-tenggat': 35, 'prof-salah': 56, 'prof-etika': 55, 'rad-simbol': 35, 'rad-benci': 35, 'rad-ajakan': 35 };
   var KAJI_E ={ 'deret': 1, 'deret-huruf': 1, 'fig-serial': 1, 'fig-analogi': 1, 'fig-matriks': 1, 'berhitung': 1, 'perbandingan': 1 };
 
   function topikOf(q, setId) {
