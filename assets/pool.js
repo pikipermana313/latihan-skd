@@ -9,7 +9,9 @@
   var BATAS = { setara: 30, sulit: 70 };
   var SETARA_TIU = 80;                              // TIU: 80 setara + 70 sulit = 150 soal per jenis
   var SETARA_LEBIH = { 'cer-kerja': 130, 'cer-jarak': 100,   // tipe pola Al Faiz diperbanyak (tangki, stok habis, selisih waktu)
-    'kc-data': 115, 'der-tabel': 100, 'sil-kondisi': 90, 'sil-kuantor': 90, 'ind-sebab': 85, 'ind-argumen': 95, 'ind-generalisasi': 85, 'fa-transform': 90 };   // tambahan pola TO JadiASN 6
+    'kc-data': 115, 'der-tabel': 100, 'sil-kondisi': 90, 'sil-kuantor': 90, 'ind-sebab': 85, 'ind-argumen': 95, 'ind-generalisasi': 85, 'fa-transform': 90,   // tambahan pola TO JadiASN 6
+    'nas-persatuan': 50, 'nas-cinta': 35, 'nas-identitas': 35, 'nas-sejarah': 35, 'nas-global': 35, 'int-data': 35, 'int-teladan': 40, 'int-gratifikasi': 35, 'int-konflik': 35,
+    'bn-nilai': 40, 'bn-peran': 40, 'bn-ancaman': 35, 'pil-uud': 35, 'pil-pancasila': 45, 'pil-nkri': 35, 'bhs-paragraf': 40, 'bhs-efektif': 35 };
   var KAJI_E ={ 'deret': 1, 'deret-huruf': 1, 'fig-serial': 1, 'fig-analogi': 1, 'fig-matriks': 1, 'berhitung': 1, 'perbandingan': 1 };
 
   function topikOf(q, setId) {
