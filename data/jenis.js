@@ -325,7 +325,7 @@
   J('cer-kerja', 'cerita', 'Pekerjaan dan debit',
     'Beberapa pekerja, pompa, atau keran bekerja sama dan ditanya waktu selesai.',
     'Ubah ke laju per satuan waktu (1/waktu).|Jumlahkan laju yang bekerja bersama, kurangi laju pembuangan.|Waktu = 1 dibagi laju total.',
-    'A 6 jam dan B 4 jam: bersama 1/6 + 1/4 = 5/12 → 2,4 jam.|Total pekerjaan = pekerja × hari.',
+    'A 6 jam dan B 4 jam: bersama 1/6 + 1/4 = 5/12 → 2,4 jam.|Total pekerjaan = pekerja × hari.|Persen isi tangki: bandingkan selisih persennya, bukan isinya.|Stok habis: pemakai × hari selalu tetap.',
     'pekerja|pompa|keran|mengisi|menyelesaikan pekerjaan|bak|kolam|debit|renovasi', '', 'Pekerjaan dengan 12 orang 20 hari = 240 hari-orang.');
   J('cer-untung', 'cerita', 'Untung, rugi, diskon, dan bunga',
     'Harga, diskon bertingkat, bunga, atau keuntungan pedagang.',

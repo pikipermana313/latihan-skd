@@ -29,7 +29,10 @@ T('cer-jarak', '0 1 2', [
     'Dua motor berangkat berlawanan arah, 45 dan 55 km/jam. Setelah 2 jam, berapa km jaraknya?', ['200', '20', '100', '190'], ['(45 + 55) × 2 = 100 × 2 = *200*']],
   ['Jarak sama, kecepatan berubah', 'Jalannya sama, tetapi kecepatan atau waktunya diganti.', '<b>Lama × lama, bagi yang baru.</b> Jaraknya tidak perlu dihitung.', 'v lama × t lama / v baru',
     'Dengan 45 km/jam perlu 2 jam. Dengan 60 km/jam perlu berapa jam?', ['[~45^3~ × 2]/[~60^4~] = 6/4 = *1,5*'],
-    'Dengan 60 km/jam perlu 4 jam. Supaya tiba dalam 3 jam, berapa km/jam kecepatannya?', ['80', '75', '45', '90'], ['[~60^20~ × 4]/[~3^1~] = *80*']]
+    'Dengan 60 km/jam perlu 4 jam. Supaya tiba dalam 3 jam, berapa km/jam kecepatannya?', ['80', '75', '45', '90'], ['[~60^20~ × 4]/[~3^1~] = *80*']],
+  ['Selisih waktu dua kendaraan', 'Jalannya sama, kecepatannya berbeda, ditanya selisih waktunya dalam menit.', 'Cari jaraknya, hitung <b>waktu masing-masing</b>, lalu kurangkan. Terakhir, kali 60 agar menjadi menit.', '(s / v1 − s / v2) × 60',
+    'Bus melaju 60 km/jam selama 3 jam. Mobil lewat jalan yang sama 72 km/jam. Selisih waktunya berapa menit?', ['60 × 3 = 180', '180 ÷ 72 = 2,5', '(3 − 2,5) × 60 = *30*'],
+    'Jarak 100 km. Truk melaju 40 km/jam dan mobil 50 km/jam. Selisih waktunya berapa menit?', ['30', '20', '25', '40'], ['100 ÷ 40 = 2,5', '100 ÷ 50 = 2', '(2,5 − 2) × 60 = *30*']]
 ]);
 
 T('cer-umur', '0 1 2', [
@@ -128,7 +131,16 @@ T('cer-kerja', '0 1 3', [
     'Lima penjahit bekerja 4 hari menghasilkan 60 baju. Delapan penjahit bekerja 6 hari menghasilkan berapa?', ['144', '120', '96', '160'], ['[~60^3~ × 8 × 6]/[~5^1~ × ~4^1~] = 3 × 48 = *144*']],
   ['Debit air dengan bocoran', 'Satuannya liter per menit.', 'Cari <b>debit bersih</b>: masuk dikurangi keluar. Lalu isi bak dibagi debit bersih.', 'isi / (masuk − keluar)',
     'Bak 240 liter diisi 15 liter per menit, tetapi bocor 3 liter per menit. Penuh dalam berapa menit?', ['15 − 3 = 12', '240 ÷ 12 = *20*'],
-    'Bak 360 liter diisi 20 liter per menit, tetapi bocor 5 liter per menit. Penuh dalam berapa menit?', ['24', '18', '20', '30'], ['20 − 5 = 15', '360 ÷ 15 = *24*']]
+    'Bak 360 liter diisi 20 liter per menit, tetapi bocor 5 liter per menit. Penuh dalam berapa menit?', ['24', '18', '20', '30'], ['20 − 5 = 15', '360 ÷ 15 = *24*']],
+  ['Persen isi tangki', 'Isi tangki naik dari sekian persen ke sekian persen dengan sekian liter.', 'Bandingkan <b>kenaikannya</b>, bukan isinya: selisih persen yang ditanya dibagi selisih persen yang diketahui, lalu kali liternya. Cara ini juga berlaku kalau yang ditanya luas lahan atau jarak tempuh.', 'selisih tanya / selisih tahu × liter',
+    'Tangki naik dari 10% ke 30% dengan 400 liter. Dari 10% ke 70% perlu berapa liter?', ['30 − 10 = 20', '70 − 10 = 60', '[~60^3~ × 400]/[~20^1~] = *1.200*', '> Jebakan: memakai 70, bukan 60'],
+    'Tangki naik dari 25% ke 40% dengan 300 liter. Dari 25% ke 85% perlu berapa liter?', ['1.200', '1.700', '900', '1.500'], ['40 − 25 = 15', '85 − 25 = 60', '[~60^4~ × 300]/[~15^1~] = *1.200*']],
+  ['Kapasitas penuh tangki', 'Kenaikan persen dan liternya diketahui, ditanya isi saat penuh.', 'Penuh berarti <b>100%</b>. Jadi 100 dibagi selisih persen, lalu kali liternya.', '100 / selisih × liter',
+    'Tangki naik dari 35% ke 60% dengan 200 liter. Berapa liter isi penuhnya?', ['60 − 35 = 25', '[~100^4~ × 200]/[~25^1~] = *800*'],
+    'Tangki naik dari 15% ke 35% dengan 90 liter. Berapa liter isi penuhnya?', ['450', '360', '600', '315'], ['35 − 15 = 20', '[~100^5~ × 90]/[~20^1~] = *450*']],
+  ['Stok habis, pemakainya berubah', 'Persediaan cukup untuk sekian mesin atau orang selama sekian hari, lalu jumlah pemakainya berubah sebelum mulai.', 'Sama seperti orang dan hari: <b>pemakai × hari selalu tetap</b>. Hitung dulu jumlah pemakai yang baru.', 'pemakai lama × hari / pemakai baru',
+    'Pakan cukup untuk 20 sapi selama 30 hari. Sebelum dipakai, 5 sapi dijual. Cukup berapa hari?', ['20 − 5 = 15', '[20 × ~30^2~]/[~15^1~] = *40*', '> Pemakai berkurang, harinya harus bertambah'],
+    'Beras cukup untuk 40 orang selama 15 hari. Sebelum dimasak, datang 10 orang. Cukup berapa hari?', ['12', '18', '10', '14'], ['40 + 10 = 50', '[~40^4~ × 15]/[~50^5~] = 60/5 = *12*']]
 ]);
 
 T('cer-untung', '0 1 3', [
