@@ -28,7 +28,10 @@ T('sil-kuantor', '2 3 4', [
     'Sebagian mahasiswa bukan pengurus. Sebagian mahasiswa adalah penerima hibah. Simpulannya?', [X, 'Sebagian penerima hibah bukan pengurus', 'Sebagian pengurus adalah penerima hibah', 'Semua penerima hibah bukan pengurus'], ['> Dua “sebagian”, orangnya belum tentu sama', '*Tidak ada kesimpulan yang pasti*']],
   ['Tiga premis', 'Ada tiga kalimat dalam satu cerita.', 'Rangkai <b>dua kalimat “semua” dulu</b> menjadi satu, baru gabungkan dengan yang “sebagian”.', 'semua dulu, sebagian terakhir',
     'Semua pelajar adalah relawan. Semua relawan adalah peserta kelas. Sebagian peminjam novel bukan peserta kelas.', ['pelajar → ~relawan~ → peserta kelas', 'sebagian peminjam novel di luar ~peserta kelas~', '*Sebagian peminjam novel bukan pelajar*'],
-    'Sebagian pemilik toko adalah anggota asosiasi. Semua pemilik toko adalah peserta pameran. Semua anggota asosiasi adalah perajin. Simpulannya?', ['Sebagian peserta pameran adalah perajin', 'Semua peserta pameran adalah perajin', 'Semua perajin adalah pemilik toko', X], ['> Ada pemilik toko yang juga anggota asosiasi', '~pemilik toko~ → peserta pameran', '~anggota asosiasi~ → perajin', '*Sebagian peserta pameran adalah perajin*']]
+    'Sebagian pemilik toko adalah anggota asosiasi. Semua pemilik toko adalah peserta pameran. Semua anggota asosiasi adalah perajin. Simpulannya?', ['Sebagian peserta pameran adalah perajin', 'Semua peserta pameran adalah perajin', 'Semua perajin adalah pemilik toko', X], ['> Ada pemilik toko yang juga anggota asosiasi', '~pemilik toko~ → peserta pameran', '~anggota asosiasi~ → perajin', '*Sebagian peserta pameran adalah perajin*']],
+  ['Catatan yang pasti keliru', 'Ada dua aturan, lalu lima catatan tentang orang atau benda.', 'Cari catatan yang <b>memenuhi syarat aturan tetapi melanggar akibatnya</b>. Yang tidak memenuhi syarat belum tentu salah.', 'syarat ya, akibat tidak = keliru',
+    'Semua anjing yang belum divaksin masuk ruang khusus. Hewan di ruang khusus tidak boleh ke halaman.', ['belum divaksin → ~ruang khusus~', '~ruang khusus~ → tidak ke halaman', '*Anjing yang belum divaksin bermain di halaman: pasti keliru*'],
+    'Semua pembawa kamera bergelang merah. Yang bergelang merah tidak boleh masuk ruang lukisan. Mana yang pasti keliru?', ['Ani membawa kamera dan masuk ruang lukisan', 'Budi tanpa kamera, tetapi bergelang merah', 'Citra tanpa gelang masuk ruang lukisan', 'Dodi membawa kamera dan tidak masuk ruang lukisan'], ['kamera → ~gelang merah~', '~gelang merah~ → tidak masuk ruang lukisan', '*Ani membawa kamera dan masuk ruang lukisan*']]
 ]);
 
 T('sil-kondisi', '0 1 2', [
@@ -55,7 +58,10 @@ T('sil-kondisi', '0 1 2', [
     'Jika Budi rajin, ia lulus. Budi tidak rajin. Simpulannya?', [X, 'Budi tidak lulus', 'Budi lulus', 'Budi pasti gagal'], ['rajin → lulus', '> Tidak rajin pun masih bisa lulus', '*Tidak ada kesimpulan yang pasti*']],
   ['Ada kata “atau”', 'Salah satu premisnya memakai “atau”.', '<b>Coret pilihan yang gagal.</b> Yang tersisa pasti terjadi.', 'A atau B, bukan A: B',
     'Bendungan dibuka atau peringatan dikeluarkan. Peringatan tidak dikeluarkan.', ['bendungan dibuka atau ~peringatan~', '*Bendungan dibuka*'],
-    'Semua peserta hadir atau notulen dibagikan. Ada peserta yang tidak hadir. Simpulannya?', ['Notulen dibagikan', 'Notulen tidak dibagikan', 'Semua peserta hadir', X], ['~semua peserta hadir~ atau notulen dibagikan', '*Notulen dibagikan*']]
+    'Semua peserta hadir atau notulen dibagikan. Ada peserta yang tidak hadir. Simpulannya?', ['Notulen dibagikan', 'Notulen tidak dibagikan', 'Semua peserta hadir', X], ['~semua peserta hadir~ atau notulen dibagikan', '*Notulen dibagikan*']],
+  ['Cerita panjang: mundur dari belakang', 'Soalnya satu paragraf penuh, dan kalimat terakhirnya “tidak”.', '<b>Abaikan latar cerita.</b> Tulis hanya kalimat “jika” sebagai panah, lalu mundur dari yang gagal.', 'A → B → C → D, bukan D: bukan A',
+    'Jika kotak rapat, maka suhu stabil. Jika suhu stabil, maka bukti ditandatangani. Bukti tidak ditandatangani.', ['kotak rapat → suhu stabil → bukti ditandatangani', 'tidak ~ditandatangani~ → tidak ~stabil~', '*Kotak tidak rapat*'],
+    'Jika hujan, maka barang dibungkus dua lapis. Jika dibungkus dua lapis, maka truk kedua disewa. Truk kedua tidak disewa. Simpulannya?', ['Tidak hujan', 'Hujan, tetapi truknya penuh', 'Barang dibungkus dua lapis', X], ['hujan → dua lapis → truk kedua', 'tidak ada ~truk kedua~ → tidak ~dua lapis~', '*Tidak hujan*']]
 ]);
 
 T('sil-atau', '0 1 3', [
@@ -207,7 +213,10 @@ T('ind-generalisasi', '0 3 4', [
     'Survei di toko olahraga: 9 dari 10 pembeli rutin berolahraga. Simpulan yang tepat?', ['Hasil ini belum mewakili seluruh warga', 'Sebagian besar warga rutin berolahraga', 'Semua pembeli berolahraga', 'Warga pasti gemar berolahraga'], ['> Pembeli toko olahraga bukan warga biasa', '*Hasil ini belum mewakili seluruh warga*']],
   ['Dua keadaan dibandingkan', 'Ada dua kelompok: dengan A dan tanpa A, hasilnya berbeda dan berulang.', 'Simpulannya <b>“cenderung … jika …”</b>. Coret opsi yang memakai hal di luar data.', 'cenderung … jika …',
     'Bahan rapat dibagi sehari sebelumnya: 9 pertanyaan. Dibagi saat rapat: 3 pertanyaan. Berulang pada 12 rapat.', ['~Rapat menjadi lebih bermutu~', '> mutu tidak diukur', '*Peserta cenderung lebih banyak bertanya jika bahan dibagi lebih awal*'],
-    'Kain yang dijemur di tempat teduh tetap cerah. Yang dijemur di terik memudar. Berulang pada tiga jenis pewarna. Simpulannya?', ['Warna cenderung lebih awet di tempat teduh', 'Semua kain pasti memudar', 'Pewarna mahal lebih awet', 'Kain teduh lebih lama kering'], ['~harga pewarna~ dan ~lama kering~ tidak ada datanya', '*Warna cenderung lebih awet di tempat teduh*']]
+    'Kain yang dijemur di tempat teduh tetap cerah. Yang dijemur di terik memudar. Berulang pada tiga jenis pewarna. Simpulannya?', ['Warna cenderung lebih awet di tempat teduh', 'Semua kain pasti memudar', 'Pewarna mahal lebih awet', 'Kain teduh lebih lama kering'], ['~harga pewarna~ dan ~lama kering~ tidak ada datanya', '*Warna cenderung lebih awet di tempat teduh*']],
+  ['Tabel dan pernyataan bernomor', 'Ada tabel, lalu pernyataan (1) sampai (4).', 'Kerjakan <b>yang paling mudah dulu</b>, langsung coret opsinya. Jangan menjumlahkan semua baris sejak awal.', 'satu pernyataan, coret opsi',
+    'Dusun A: senam 20, posyandu 14. Dusun B: senam 15, posyandu 25. (1) Posyandu terbanyak di B. (2) Jumlah peserta A lebih besar.', ['> (1) 25 > 14: benar', '20 + 14 = 34', '15 + 25 = 40', '> (2) 34 tidak lebih besar: salah', '*Hanya (1) yang benar*'],
+    'Senin: teh 30, susu 20. Selasa: teh 25, susu 35. (1) Teh selalu lebih laku. (2) Penjualan Selasa lebih banyak. Mana yang benar?', ['Hanya (2)', 'Hanya (1)', '(1) dan (2)', 'Tidak ada'], ['> (1) Selasa: 25 < 35, jadi salah', '30 + 20 = 50', '25 + 35 = 60', '> (2) benar', '*Hanya (2)*']]
 ]);
 
 T('ind-sebab', '0 1 2 3', [
@@ -234,7 +243,10 @@ T('ind-sebab', '0 1 2 3', [
     'Setelah toko direnovasi, penjualan naik. Apa yang melemahkan dugaan bahwa renovasi penyebabnya?', ['Toko pesaing di sebelahnya tutup', 'Pembeli memuji tampilan baru', 'Renovasi memakan waktu sebulan', 'Pencatatan penjualan tetap sama'], ['pesaing tutup → pembeli pindah', '*Toko pesaing di sebelahnya tutup*']],
   ['Fakta yang memperkuat dugaan', 'Ditanya temuan yang paling memperkuat dugaan sebab.', 'Pilih fakta <b>“ada sebab ada akibat, tidak ada sebab tidak ada akibat”</b>.', 'ada–ada, tidak–tidak',
     'Limbah pabrik diduga mematikan ikan. Apa yang memperkuat?', ['hilir: kena limbah, ikan mati', 'hulu: tidak kena, ikan hidup', '*Ikan mati hanya di hilir saluran pabrik*'],
-    'Pupuk baru diduga menyuburkan padi. Apa yang memperkuat?', ['Petak tanpa pupuk baru tidak ikut subur', 'Harga pupuk baru lebih mahal', 'Semua petak sama suburnya', 'Hujan turun lebih sering'], ['dengan pupuk: subur', 'tanpa pupuk: tidak subur', '*Petak tanpa pupuk baru tidak ikut subur*']]
+    'Pupuk baru diduga menyuburkan padi. Apa yang memperkuat?', ['Petak tanpa pupuk baru tidak ikut subur', 'Harga pupuk baru lebih mahal', 'Semua petak sama suburnya', 'Hujan turun lebih sering'], ['dengan pupuk: subur', 'tanpa pupuk: tidak subur', '*Petak tanpa pupuk baru tidak ikut subur*']],
+  ['Membuktikan bagian tengahnya', 'Dugaannya menyebut alasan: A membuat B, sehingga terjadi C.', 'Tulis <b>tiga kotak</b>. Pilih opsi yang menunjukkan kotak tengah benar-benar terjadi.', 'A → B → C: buktikan B',
+    'Jerami menutup tanah, cabai lebih segar. Petani: jerami membuat air tidak cepat menguap.', ['jerami → ~air tidak cepat menguap~ → cabai segar', '*Tanah di bawah jerami tetap lembap sampai sore*'],
+    'Lampu dipasang, orang jarang tersandung. Dugaannya: lampu membuat tangga lebih terlihat. Apa yang memperkuat?', ['Orang melambat di dekat tangga hanya saat lampu menyala', 'Lampunya hemat listrik', 'Tangganya juga diperbaiki', 'Lampunya indah untuk difoto'], ['lampu → ~tangga terlihat~ → tidak tersandung', '*Orang melambat di dekat tangga hanya saat lampu menyala*']]
 ]);
 
 T('ind-prediksi', '0 1 3', [
@@ -276,7 +288,13 @@ T('ind-argumen', '0 1 2 3', [
     'Argumen 1: contoh surat di papan mengurangi salah isi. Argumen 2: tanda tangan elektronik mempercepat surat. Fakta: hanya contoh surat yang dipasang, dan berkas salah isi turun separuh.', ['Memperkuat argumen 1', 'Memperkuat argumen 2', 'Memperkuat keduanya', 'Tidak berkaitan dengan keduanya'], ['tabel  & Dijalankan & Hasil ; Argumen 1 & sudah & turun ; ~Argumen 2~ & belum & –', '*Memperkuat argumen 1*']],
   ['Fakta yang tidak berkaitan', 'Faktanya tentang hal lain, atau baru menyebut pelaksanaan tanpa hasil.', 'Tidak ada <b>angka hasil</b> untuk kedua argumen? Pilih “tidak berkaitan”.', 'tanpa hasil = tidak berkaitan',
     'Argumen 1: pajangan buku baru. Argumen 2: masa pinjam lebih lama. Fakta: setelah atap diperbaiki, buku rusak berkurang.', ['> Yang dibahas atap dan buku rusak', '> Jumlah pinjaman tidak disebut', '*Tidak berkaitan*'],
-    'Argumen 1: jadwal lentur mengurangi pengunduran diri. Argumen 2: pelatihan mengurangi pertengkaran. Fakta: keduanya baru dimulai pekan ini.', ['Tidak berkaitan dengan keduanya', 'Memperkuat argumen 1', 'Memperkuat argumen 2', 'Memperlemah keduanya'], ['> Sudah dijalankan, tetapi belum ada hasilnya', '*Tidak berkaitan dengan keduanya*']]
+    'Argumen 1: jadwal lentur mengurangi pengunduran diri. Argumen 2: pelatihan mengurangi pertengkaran. Fakta: keduanya baru dimulai pekan ini.', ['Tidak berkaitan dengan keduanya', 'Memperkuat argumen 1', 'Memperkuat argumen 2', 'Memperlemah keduanya'], ['> Sudah dijalankan, tetapi belum ada hasilnya', '*Tidak berkaitan dengan keduanya*']],
+  ['Tidak ditemukan, berarti tidak ada?', 'Ada pemeriksaan yang hasilnya kosong, lalu disimpulkan tidak ada.', 'Tanya satu hal: <b>apakah alat ujinya mampu menemukannya?</b> Mampu berarti memperkuat, tidak mampu berarti memperlemah.', 'hasil kosong + alat mampu = kuat',
+    'Detektor logam tidak berbunyi. Penjaga: tidak ada koin di dalam tas.', ['alat diuji dengan koin → selalu berbunyi', 'tidak berbunyi → memang tidak ada', '*Detektor itu selalu berbunyi saat diuji dengan koin*'],
+    'Jaring tidak menangkap udang. Nelayan: tidak ada udang di kolam itu. Apa yang memperlemah?', ['Lubang jaringnya lebih besar daripada udang', 'Jaring itu baru dibeli', 'Kolamnya milik kelompok tani', 'Jaring yang sama selalu menangkap udang di kolam lain'], ['> Udang bisa ada, tetapi lolos', '*Lubang jaringnya lebih besar daripada udang*']],
+  ['Bedanya sudah ada sejak awal', 'Dua kelompok dibandingkan setelah salah satunya diberi sesuatu.', 'Cari opsi tentang <b>keadaan sebelumnya</b>. Jika bedanya sudah ada, perlakuannya belum terbukti berpengaruh.', 'sebelum = sesudah → bukan karena itu',
+    'Buku di meja depan lebih laku. Pemilik: meja depan menaikkan penjualan.', ['sebelum dipindah: ~sudah paling laku~', 'sesudah dipindah: ~tetap paling laku~', '*Buku itu sudah paling laku sebelum dipindahkan*'],
+    'Kelas yang memakai tablet nilainya lebih tinggi. Guru: tablet menaikkan nilai. Apa yang memperlemah?', ['Nilai kelas itu sudah lebih tinggi sebelum ada tablet', 'Tablet dipakai setiap hari', 'Gurunya sama untuk semua kelas', 'Siswa lebih rajin berlatih dengan tablet'], ['> Selisihnya sudah ada sejak awal', '*Nilai kelas itu sudah lebih tinggi sebelum ada tablet*']]
 ]);
 
 /* ---------- Analogi kata ---------- */

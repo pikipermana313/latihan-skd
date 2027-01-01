@@ -246,7 +246,22 @@ T('kc-data', '0 1 2 3', [
     'Siapa paling tinggi di antara Ani, Budi, dan Citra? (1) Ani lebih tinggi daripada Budi. (2) Citra lebih tinggi daripada Budi.', K(4), ['> Ani > Budi dan Citra > Budi', '> Ani dan Citra belum dibandingkan', '*Digabung pun tidak cukup*']],
   ['Jarak, kecepatan, dan waktu', 'Ditanya salah satu dari jarak, kecepatan, atau waktu.', 'Rumusnya berisi tiga hal, jadi <b>perlu dua yang lain</b>.', '3 hal, perlu 2',
     'Setelah berapa jam dua mobil yang saling mendekat berpapasan? (1) Kecepatannya 40 dan 60 km/jam. (2) Jaraknya 300 km.', [...tb('jaraknya?', 'kecepatannya?', '300 ÷ 100 = 3'), '*Harus digabung*'],
-    'Berapa kecepatan mobil itu? (1) Mobil menempuh 240 km. (2) Mobil melaju selama 4 jam.', K(3), [...tb('waktunya?', 'jaraknya?', '240 ÷ 4 = 60'), '*Harus digabung*']]
+    'Berapa kecepatan mobil itu? (1) Mobil menempuh 240 km. (2) Mobil melaju selama 4 jam.', K(3), [...tb('waktunya?', 'jaraknya?', '240 ÷ 4 = 60'), '*Harus digabung*']],
+  ['Nilai mutlak', 'Ada tanda | |, misalnya |x − 4| = 6.', 'Nilai mutlak memberi <b>dua jawaban</b>: maju dan mundur dari titik tengahnya. Hanya |…| = 0 yang memberi satu jawaban.', '|x − 4| = 6 → 10 atau −2',
+    'Berapa x? (1) |x − 4| = 6. (2) x positif.', ['4 + 6 = 10', '4 − 6 = −2', ...tb('10 atau −2', x, '10'), '*Harus digabung*'],
+    'Berapa x? (1) |x − 1| = 5. (2) 2x = 12.', K(1), ['1 + 5 = 6', '1 − 5 = −4', '12 ÷ 2 = 6', ...tb('6 atau −4', y), '*(2) saja cukup*']],
+  ['FPB dan KPK', 'Diketahui FPB atau KPK dari dua bilangan.', 'Ingat <b>a × b = FPB × KPK</b>. Hasil kalinya pasti, tetapi jumlahnya belum tentu: coba dua pasangan.', 'a × b = FPB × KPK',
+    'Berapa a + b? (1) FPB-nya 6. (2) KPK-nya 72.', ['a × b = 6 × 72 = 432', '> Bisa 6 dan 72', '6 + 72 = 78', '> Bisa juga 18 dan 24', '18 + 24 = 42', '*Digabung pun tidak cukup*'],
+    'Berapa a × b? (1) FPB-nya 3. (2) KPK-nya 30.', K(3), [...tb('KPK?', 'FPB?', '3 × 30 = 90'), '*Harus digabung*']],
+  ['Apakah FPB-nya tepat sekian', 'Ditanya “apakah FPB dari n dan 30 sama dengan 6?”', 'Uji <b>dua contoh n</b>. Selalu ya atau selalu tidak berarti cukup.', 'FPB(n, 30) = 6?',
+    'Apakah FPB dari n dan 30 sama dengan 6? (1) n kelipatan 6. (2) n bukan kelipatan 5.', ['> n = 6 ya, n = 30 tidak', '> n = 6 ya, n = 2 tidak', '> Gabungan: n memuat 6, tidak memuat 5', '*Harus digabung*'],
+    'Apakah FPB dari n dan 10 sama dengan 5? (1) n genap. (2) n kelipatan 5.', K(0), ['> (1) n dan 10 genap, FPB-nya genap: selalu tidak', '> (2) n = 5 ya, n = 10 tidak', '*(1) saja cukup*']],
+  ['Lintasan melingkar', 'Dua orang mulai bersama di lintasan berbentuk lingkaran.', 'Berlawanan arah perlu <b>jumlah kecepatan</b>. Searah perlu <b>selisih kecepatan</b>. Panjang lintasan selalu perlu.', 'berlawanan: jumlah | searah: selisih',
+    'Lintasan 400 m, berlawanan arah. Kapan berpapasan? (1) Jumlah kecepatannya 8 m/detik. (2) Yang satu 5 m/detik.', ['400 ÷ 8 = 50', ...tb(y, 'yang lain?'), '*(1) saja cukup*'],
+    'Lintasan 400 m, searah. Kapan yang cepat menyusul? (1) Jumlah kecepatannya 9 m/detik. (2) Selisih kecepatannya 1 m/detik.', K(1), ['> Searah memakai selisih', '400 ÷ 1 = 400', '*(2) saja cukup*']],
+  ['Ongkos kirim dan anggaran', 'Ada banyak paket, potongan, dan batas uang.', 'Hitung <b>keadaan paling mahal</b>. Kalau itu pun masih muat, jawabannya pasti ya.', 'uji yang paling mahal',
+    '10 paket, potongan 20%. Apakah bayarnya paling banyak Rp100.000? (1) Tiap paket paling mahal Rp12.000. (2) Tiap paket lebih dari Rp9.000.', ['10 × 12.000 = 120.000', '80% × 120.000 = 96.000', '96.000 < 100.000', '*(1) saja cukup*'],
+    '5 paket, potongan 10%. Apakah bayarnya paling banyak Rp90.000? (1) Tiap paket lebih dari Rp15.000. (2) Tiap paket paling mahal Rp20.000.', K(1), ['5 × 20.000 = 100.000', '90% × 100.000 = 90.000', '> Paling mahal pun masih muat', '*(2) saja cukup*']]
 ]);
 }
 
@@ -409,7 +424,13 @@ T('der-tabel', '0 2 3', [
     'Suku pertama 4 dan suku ke-12 = 48. Jumlah 12 suku pertama?', ['312', '288', '300', '624'], ['[~12^6~]/[~2^1~] × (4 + 48) = 6 × 52 = *312*']],
   ['Selisih dua suku', 'Ditanya suku ke-15 dikurangi suku ke-7.', 'Suku pertamanya tidak perlu dicari. <b>Selisih nomor × beda.</b>', '(15 − 7) × beda',
     'Bedanya 6. Berapa suku ke-15 dikurangi suku ke-7?', ['(15 − 7) × 6 = 8 × 6 = *48*'],
-    'Suku ke-4 = 11 dan suku ke-10 = 35. Berapa suku ke-20 dikurangi suku ke-12?', ['32', '48', '24', '36'], ['[35 − 11]/[10 − 4] = 4', '(20 − 12) × 4 = *32*']]
+    'Suku ke-4 = 11 dan suku ke-10 = 35. Berapa suku ke-20 dikurangi suku ke-12?', ['32', '48', '24', '36'], ['[35 − 11]/[10 − 4] = 4', '(20 − 12) × 4 = *32*']],
+  ['Berputar ke tengah', 'Tabel 3 × 3, tetapi baris dan kolomnya tidak berpola.', 'Baca <b>melingkar seperti rumah siput</b>: atas, kanan, bawah, kiri, lalu tengah. Coba searah jarum jam dulu.', '→ ↓ ← ↑ tengah',
+    'Baris 1: 2, 7, 12. Baris 2: 37, …, 17. Baris 3: 32, 27, 22.', ['deret 2 7 12 17 22 27 32 37 ? ; +5 +5 +5 +5 +5 +5 +5 +5', '37 + 5 = *42*'],
+    'Baris 1: 50, 46, 42. Baris 2: 22, …, 38. Baris 3: 26, 30, 34. Isi kotak tengah?', ['18', '20', '14', '26'], ['deret 50 46 42 38 34 30 26 22 ? ; −4 −4 −4 −4 −4 −4 −4 −4', '22 − 4 = *18*']],
+  ['Pangkat tiga, dibaca ke bawah', 'Baris ketiga jauh lebih besar daripada dua baris di atasnya.', 'Hafalkan <b>1, 8, 27, 64, 125</b>. Cari yang terdekat dengan baris ketiga, lalu lihat sisanya.', '1 8 27 64 125',
+    'Kolom dibaca ke bawah: (2, 3) → 11; (4, 5) → 69; (3, 7) → …', ['2³ + 3 = 11', '4³ + 5 = 69', '3³ + 7 = *34*'],
+    'Kolom dibaca ke bawah: (3, 2) → 25; (2, 7) → 1; (4, 10) → …', ['54', '74', '6', '64'], ['3³ − 2 = 25', '2³ − 7 = 1', '4³ − 10 = *54*']]
 ]);
 }
 
