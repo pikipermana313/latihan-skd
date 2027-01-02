@@ -62,13 +62,19 @@ async function lembaga(t) {
 async function daftar(t) {
   const K = kotaDari(t), T = K.tempat.find(x => x[0] === t), l = GM.misi[t]; kepala(T[1], K.bidang, '#' + K.alamat); peta();
   diGedung(t);
-  const i = await panel({ lebar: 1, judul: `Misi ${T[2]}`, html: `<p>Dapatkan minimal satu bintang untuk membuka misi berikutnya.${l.some(m => dapat(m.id) === 3) ? ' Misi <b>berbintang tiga</b> terbuka sebagai ruangan yang bebas dijelajahi.' : ''}</p>`, tombol: l.map((m, k) => ({ sub: m.topik && (!k || l[k - 1].topik !== m.topik) ? m.topik : '', teks: `${k + 1}. ${m.n}`, isi: buka(l, k) ? bintang(dapat(m.id)) : 'Terkunci', mati: !buka(l, k), kelas: 'misi' + (buka(l, k) ? '' : ' tutup') })) });
+  const i = await panel({ lebar: 1, judul: `Misi ${T[2]}`, html: `<p>Dapatkan minimal satu bintang untuk membuka misi berikutnya.${l.some(m => dapat(m.id) === 3) ? ' Misi <b>berbintang tiga</b> bisa dikerjakan ulang atau dilihat ruangannya.' : ''}</p>`, tombol: l.map((m, k) => ({ sub: m.topik && (!k || l[k - 1].topik !== m.topik) ? m.topik : '', teks: `${k + 1}. ${m.n}`, isi: buka(l, k) ? bintang(dapat(m.id)) : 'Terkunci', mati: !buka(l, k), kelas: 'misi' + (buka(l, k) ? '' : ' tutup') })) });
   location.hash = l[i].id;
+}
+/* misi berbintang tiga dibuka lagi: 0 = kerjakan ulang, 1 = lihat ruangan */
+function pilihan(m) {
+  GM.pasang(m.adegan); GM.pembuka();
+  return panel({ siapa: GM.pmd(), mood: 'senang', judul: 'Misi ini sudah berbintang tiga', html: '<p>Mau <b>mengerjakan ulang</b> misinya dari awal, atau <b>melihat ruangan</b> dan membaca semua info di dalamnya? Bintang Anda tidak akan berkurang.</p>',
+    tombol: [{ teks: 'Kerjakan ulang misi', utama: 1 }, { teks: 'Lihat ruangan', utama: 1 }] });
 }
 let dipandu = null;   // misi berbintang tiga yang sengaja dimainkan ulang dengan panduan
 async function misi(id) {
   const t = tempatMisi(id), l = GM.misi[t], k = l.findIndex(m => m.id === id), m = l[k], lanjut = l[k + 1], K = kotaDari(t); kepala(m.n, 'Keluar', '#' + (m.lewat ? (m.lewat.includes(gedungAkhir) ? gedungAkhir : m.lewat[0]) : t)); diPeta = false;
-  if (dapat(id) === 3 && dipandu !== id) { $('balik').textContent = 'Misi'; GM.gantiNilai(3); if (await GM.jelajah(m) === 'ulang') { dipandu = id; $('balik').textContent = 'Keluar'; } }
+  if (dapat(id) === 3 && dipandu !== id) { $('balik').textContent = 'Misi'; GM.gantiNilai(3); if (await pilihan(m) === 0 || await GM.jelajah(m) === 'ulang') { dipandu = id; $('balik').textContent = 'Keluar'; } }
   dipandu = null; const n = await jalankan(m), dulu = pangkat(total()); delete simpan.babak[id]; if (n > dapat(id)) simpan.bintang[id] = n; catat(); const kini = pangkat(total());
   $('balik').textContent = 'Misi';
   const p = panel({ lebar: 1, judul: 'Misi selesai', kelas: 'baik', html: `${kini !== dulu ? `<p>Pangkat Anda naik menjadi <b>${kini}</b>.</p>` : ''}<div class="ringkas">${m.ringkas.map(r => `<div><span>${r[1]}</span></div>`).join('')}</div>`,

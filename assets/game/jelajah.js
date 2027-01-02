@@ -1,4 +1,4 @@
-/* Mode jelajah: misi yang sudah berbintang tiga dibuka sebagai ruangan bebas. Pemain berjalan sendiri, mendekati benda, lalu mengetuknya.
+/* Mode jelajah: misi yang sudah berbintang tiga dibuka sebagai ruangan bebas bila pemain memilih "Lihat ruangan". Pemain berjalan sendiri, mendekati benda, lalu mengetuknya.
  * Semua isi misi (istilah, pembahasan, kasus, soal, kartu) dibagi menjadi halaman dan ditautkan ke satu benda yang berkaitan:
  *   1. benda yang memang disebut di data langkah (belajar, pilah, bawa, cari, antar, kenali dengan id benda)
  *   2. GM.taut[id misi] di data/g/jelajah.js (penentuan dengan tangan)
@@ -97,7 +97,7 @@ GM.jelajah = async m => {
   for (;;) {
     if (baru) { GM.pasang(r); GM.pembuka(); baru = 0; const o = GM.pemandu(); if (o) { const p = o.g.position; o.g.userData.id = 'pemandu'; GM.benda().pemandu = { g: o.g, label: 'Ringkasan misi', tinggi: 3, berdiri: [p.x + .95, p.z + .5] }; } for (const i in L) if (GM.benda()[i]) GM.benda()[i].label = L[i]; }
     const disini = semua.filter(h => h.r === r), id = [...new Set(disini.map(h => h.id))], n = id.filter(i => sudah.has(r + '/' + i)).length;
-    const lain = ruang.filter(x => x !== r), waktu = lain.length > 1 && GM.benda().mesin ? [['mesin', GM.benda().mesin.label, 'sudah']] : [], pintu = lain.length > 1 ? ['Pindah ruangan'] : lain.map(x => judulRuang[x]), tombol = [...pintu.map(x => ({ teks: x, kelas: 'pendek' })), { teks: 'Main lagi dengan panduan', kelas: 'pendek' }, { teks: 'Lihat materi', kelas: 'pendek', href: 'index.html#/belajar/' + (m.bab || m.id) }];
+    const lain = ruang.filter(x => x !== r), waktu = lain.length > 1 && GM.benda().mesin ? [['mesin', GM.benda().mesin.label, 'sudah']] : [], pintu = lain.length > 1 ? ['Pindah ruangan'] : lain.map(x => judulRuang[x]), tombol = [...pintu.map(x => ({ teks: x, kelas: 'pendek' })), { teks: 'Kerjakan ulang misi', kelas: 'pendek' }, { teks: 'Lihat materi', kelas: 'pendek', href: 'index.html#/belajar/' + (m.bab || m.id) }];
     const p = panel({ siapa: GM.pmd(), mood: 'senang', judul: n === id.length ? lain.every(beres) ? 'Semua benda sudah dibuka' : 'Semua benda di sini sudah dibuka' : `Jelajahi ruangan: ${n} dari ${id.length}`, html: `<p>Berjalanlah dengan tuas atau ketuk lantai. Dekati benda bertitik kuning, lalu ketuk namanya.${lain.length ? ` Misi ini punya <b>${ruang.length} ruangan</b>.` : ''}</p>`, tombol });
     const k = await Promise.race([p, GM.bebas([...id.map(i => [i, GM.benda()[i].label, sudah.has(r + '/' + i) ? 'sudah' : '']), ...waktu])]);
     if (typeof k === 'number' || k === 'mesin' && waktu.length) {
